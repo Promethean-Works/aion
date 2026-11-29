@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,7 +33,10 @@ class SystemsScreen extends ConsumerWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(s.name, style: Theme.of(context).textTheme.displayMedium),
+                        Text(
+                          s.name,
+                          style: Theme.of(context).textTheme.displayMedium,
+                        ),
                         const SizedBox(height: 8),
                         Text(s.fullName),
                       ],
