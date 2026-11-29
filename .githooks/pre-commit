@@ -1,0 +1,4 @@
+#!/bin/sh
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip once: git commit --no-verify (or AION_ALLOW_MAIN_COMMIT=1 git commit ...)
+exec bash "$(git rev-parse --show-toplevel)/scripts/pre-commit.sh" "$@"

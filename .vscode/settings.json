@@ -1,0 +1,8 @@
+{
+  "dart.flutterSdkPath": "/opt/homebrew/share/flutter",
+  "dart.sdkPath": "/opt/homebrew/share/flutter/bin/cache/dart-sdk",
+  "dart.env": {
+    "JAVA_HOME": "/opt/homebrew/opt/openjdk@17",
+    "ANDROID_HOME": "/opt/homebrew/share/android-commandlinetools"
+  }
+}

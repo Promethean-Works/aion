@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  flutter:
+    name: flutter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # TODO: pin to a commit SHA like the checkout step, and pin flutter-version to match .fvmrc
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Skip until the Flutter project exists
+        id: exists
+        run: echo "pubspec=$([ -f pubspec.yaml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.exists.outputs.pubspec == 'true'
+        run: scripts/check.sh --quick --strict
+        env:
+          CI: "true"
+
+  # The one required check: auto-merge waits for this and pr-title.
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [flutter]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [ "${{ needs.flutter.result }}" = "success" ] || { echo "flutter: ${{ needs.flutter.result }}"; exit 1; }
