@@ -1,0 +1,51 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+*.iml
+*.ipr
+*.iws
+.idea/
+.fvm/flutter_sdk
+# Platform build output
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
+**/DerivedData/
+android/.gradle/
+android/local.properties
+android/**/GeneratedPluginRegistrant.*
+# Signing and secrets
+.env
+.env.*
+!.env.example
+env/*.json
+!env/example.json
+*.jks
+*.keystore
+key.properties
+*.p8
+*.p12
+*.mobileprovision
+*.pem
+google-services.json
+GoogleService-Info.plist
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+# Agent-local files (shared agent config is committed; see AGENTS.md)
+.claude/settings.local.json
+.claude/worktrees/
+.agents/state/
+.worktrees/
+CLAUDE.local.md
