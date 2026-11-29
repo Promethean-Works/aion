@@ -21,6 +21,6 @@ done
 
 if grep -qE '(^lib/|^test/|^integration_test/|^pubspec\.|^analysis_options\.yaml|\.dart$|\.arb$)' <<<"$changed"; then
   echo "pre-push: running scripts/check.sh --quick (skip with git push --no-verify)"
-  exec scripts/check.sh --quick
+  exec env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE scripts/check.sh --quick
 fi
 exit 0
