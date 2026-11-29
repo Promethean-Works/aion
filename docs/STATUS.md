@@ -14,7 +14,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 1. Flutter scaffold exists (`works.promethean.aion`); confirm target platforms, prune unused platform folders, commit it.
 2. Decide state management, routing, networking, codegen; record in `docs/design/decisions.md`; fill the TODOs in `.agents/skills/aion-recipes/SKILL.md`.
-3. Create the GitHub repo, set branch protection (required checks: `ci-ok`, `pr-title`), `git config core.hooksPath .githooks`.
+3. Done: GitHub repo, branch protection and auto-merge (see `docs/agents/tooling.md` → GitHub repo setup). Per clone: `git config core.hooksPath .githooks`.
 
 ## Open questions
 
