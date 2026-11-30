@@ -46,9 +46,8 @@ Add the key to `lib/l10n/app_en.arb` (with `@key` description) and every other `
 ## G. Platform integration (permission, plugin, channel)
 
 1. Define an interface in `core/platform/`; implementations per platform; a fake for tests.
-2. Update `ios/Runner/Info.plist` usage descriptions and `android/app/src/main/AndroidManifest.xml` in the same PR, with the reason in the PR body.
-3. Guard web with conditional imports; never import `dart:io` in shared code if web is a target.
-4. Verify on each supported platform (`aion-ui-verify`); list the ones you ran.
+2. Update `android/app/src/main/AndroidManifest.xml` in the same PR, with the reason in the PR body.
+3. Verify on Android (`aion-ui-verify`).
 
 ## H. A big feature (spec first)
 
