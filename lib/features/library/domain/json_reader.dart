@@ -46,6 +46,9 @@ class JsonReader {
     ];
   }
 
+  List<String>? optionalStringList(String key) =>
+      _map[key] == null ? null : stringList(key);
+
   List<JsonReader> objectList(String key, {bool allowEmpty = false}) {
     final value = _map[key];
     if (value is! List<Object?>) {

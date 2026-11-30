@@ -8,7 +8,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 ## In progress
 
-- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` approved. Parts 1 (catalogue, #10) done; part 2 (adapter interface + detection, minSdk 26) is up as a PR. Part 3 (launch adapters, fakes only) is up as a PR; **not verified on a device** (no adb/SDK on the dev machine). Next: run it on a device with RetroArch + one other emulator and fix the seed launch templates (marked UNVERIFIED), then decide the RetroArch path-vs-SAF risk (see spec, end) before part 4. Seed catalogue launch templates are unverified; verify in parts 3 and 6.
+- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` approved. Parts 1 (catalogue, #10) done; part 2 (adapter interface + detection, minSdk 26) is up as a PR. Part 4 (library scan: SAF platform, scanner, drift DB, data layer only) is up as a PR. **Not verified on a device** (no adb/SDK on the dev machine): launch intents (seed templates marked UNVERIFIED), the SAF picker/listing in Kotlin, and RetroArch reading a derived path. Next: part 5 (library UI, `aion-ui-verify`), and a device run of parts 3 and 4.
 - Agent workflow adapted from Athena (AGENTS.md, skills, hooks, scripts). Not yet run end to end: needs a git remote, `flutter create .`, and `gh` auth.
 
 ## Next

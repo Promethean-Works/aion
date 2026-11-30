@@ -11,6 +11,7 @@ class System {
     required this.group,
     required this.extensions,
     required this.emulatorIds,
+    this.folders = const [],
   });
 
   factory System.fromJson(JsonReader r) {
@@ -21,6 +22,10 @@ class System {
       group: r.enumValue('group', SystemGroup.values),
       extensions: [for (final e in r.stringList('extensions')) e.toLowerCase()],
       emulatorIds: r.stringList('emulators', allowEmpty: true),
+      folders: [
+        for (final f in r.optionalStringList('folders') ?? const <String>[])
+          f.toLowerCase(),
+      ],
     );
   }
 
@@ -34,4 +39,8 @@ class System {
 
   /// Ordered references to [EmulatorEntry.id]; first is the default.
   final List<String> emulatorIds;
+
+  /// Extra folder names (lower case) that hint a file belongs to this system,
+  /// besides [id]. Used to resolve ambiguous extensions.
+  final List<String> folders;
 }
