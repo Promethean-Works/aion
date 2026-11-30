@@ -4,53 +4,208 @@
       "id": "retroarch",
       "name": "RetroArch",
       "kind": "retroarchCore",
-      "packageNames": ["com.retroarch", "com.retroarch.aarch64"],
-      "launch": {"activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"},
+      "packageNames": [
+        "com.retroarch",
+        "com.retroarch.aarch64"
+      ],
+      "launch": {
+        "component": "{package}/com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{path}",
+          "LIBRETRO": "{corePath}"
+        },
+        "cores": {
+          "nes": "nestopia_libretro_android.so",
+          "snes": "snes9x_libretro_android.so",
+          "gb": "gambatte_libretro_android.so",
+          "gba": "mgba_libretro_android.so",
+          "nds": "melonds_libretro_android.so",
+          "megadrive": "genesis_plus_gx_libretro_android.so",
+          "mastersystem": "genesis_plus_gx_libretro_android.so"
+        }
+      },
       "status": "stable",
       "homepage": "https://www.retroarch.com",
-      "notes": "Launch template and core names to be verified in part 3/6."
+      "notes": "UNVERIFIED on device: component, extras and core file names follow docs.libretro.com/guides/cli-intro. Stable builds appear to need a real file path (not a SAF URI). Verify in a device run."
     },
     {
       "id": "ppsspp",
       "name": "PPSSPP",
       "kind": "standalone",
-      "packageNames": ["org.ppsspp.ppsspp"],
-      "launch": {"action": "android.intent.action.VIEW"},
+      "packageNames": [
+        "org.ppsspp.ppsspp"
+      ],
+      "launch": {
+        "action": "android.intent.action.VIEW",
+        "package": true,
+        "data": "{uri}"
+      },
       "status": "stable",
       "homepage": "https://www.ppsspp.org",
-      "notes": "Intent to be verified in part 3."
+      "notes": "UNVERIFIED on device: generic VIEW intent with the game's content URI, pinned to the package."
     },
     {
       "id": "dolphin",
       "name": "Dolphin",
       "kind": "standalone",
-      "packageNames": ["org.dolphinemu.dolphinemu"],
-      "launch": {"action": "android.intent.action.VIEW"},
+      "packageNames": [
+        "org.dolphinemu.dolphinemu"
+      ],
+      "launch": {
+        "action": "android.intent.action.VIEW",
+        "package": true,
+        "data": "{uri}"
+      },
       "status": "stable",
       "homepage": "https://dolphin-emu.org",
-      "notes": "Intent to be verified in part 3."
+      "notes": "UNVERIFIED on device: generic VIEW intent with the game's content URI, pinned to the package."
     },
     {
       "id": "melonds",
       "name": "melonDS",
       "kind": "standalone",
-      "packageNames": ["me.magnum.melonds"],
-      "launch": {"action": "android.intent.action.VIEW"},
+      "packageNames": [
+        "me.magnum.melonds"
+      ],
+      "launch": {
+        "action": "android.intent.action.VIEW",
+        "package": true,
+        "data": "{uri}"
+      },
       "status": "stable",
       "homepage": "https://melonds.kuribo64.net",
-      "notes": "Intent to be verified in part 3."
+      "notes": "UNVERIFIED on device: generic VIEW intent with the game's content URI, pinned to the package."
     }
   ],
   "systems": [
-    {"id": "nes", "name": "Nintendo Entertainment System", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["nes", "unf", "unif"], "emulators": ["retroarch"]},
-    {"id": "snes", "name": "Super Nintendo", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["sfc", "smc"], "emulators": ["retroarch"]},
-    {"id": "gb", "name": "Game Boy", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["gb"], "emulators": ["retroarch"]},
-    {"id": "gba", "name": "Game Boy Advance", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["gba"], "emulators": ["retroarch"]},
-    {"id": "nds", "name": "Nintendo DS", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["nds"], "emulators": ["melonds", "retroarch"]},
-    {"id": "gamecube", "name": "GameCube", "manufacturer": "Nintendo", "group": "nintendo", "extensions": ["gcm", "rvz", "gcz"], "emulators": ["dolphin"]},
-    {"id": "psp", "name": "PlayStation Portable", "manufacturer": "Sony", "group": "sony", "extensions": ["cso", "pbp"], "emulators": ["ppsspp"]},
-    {"id": "megadrive", "name": "Mega Drive / Genesis", "manufacturer": "Sega", "group": "sega", "extensions": ["md", "gen", "smd"], "emulators": ["retroarch"]},
-    {"id": "mastersystem", "name": "Master System", "manufacturer": "Sega", "group": "sega", "extensions": ["sms"], "emulators": ["retroarch"]},
-    {"id": "dreamcast", "name": "Dreamcast", "manufacturer": "Sega", "group": "sega", "extensions": ["cdi", "gdi", "chd"], "emulators": []}
+    {
+      "id": "nes",
+      "name": "Nintendo Entertainment System",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "nes",
+        "unf",
+        "unif"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "snes",
+      "name": "Super Nintendo",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "sfc",
+        "smc"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "gb",
+      "name": "Game Boy",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "gb"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "gba",
+      "name": "Game Boy Advance",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "gba"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "nds",
+      "name": "Nintendo DS",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "nds"
+      ],
+      "emulators": [
+        "melonds",
+        "retroarch"
+      ]
+    },
+    {
+      "id": "gamecube",
+      "name": "GameCube",
+      "manufacturer": "Nintendo",
+      "group": "nintendo",
+      "extensions": [
+        "gcm",
+        "rvz",
+        "gcz"
+      ],
+      "emulators": [
+        "dolphin"
+      ]
+    },
+    {
+      "id": "psp",
+      "name": "PlayStation Portable",
+      "manufacturer": "Sony",
+      "group": "sony",
+      "extensions": [
+        "cso",
+        "pbp"
+      ],
+      "emulators": [
+        "ppsspp"
+      ]
+    },
+    {
+      "id": "megadrive",
+      "name": "Mega Drive / Genesis",
+      "manufacturer": "Sega",
+      "group": "sega",
+      "extensions": [
+        "md",
+        "gen",
+        "smd"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "mastersystem",
+      "name": "Master System",
+      "manufacturer": "Sega",
+      "group": "sega",
+      "extensions": [
+        "sms"
+      ],
+      "emulators": [
+        "retroarch"
+      ]
+    },
+    {
+      "id": "dreamcast",
+      "name": "Dreamcast",
+      "manufacturer": "Sega",
+      "group": "sega",
+      "extensions": [
+        "cdi",
+        "gdi",
+        "chd"
+      ],
+      "emulators": []
+    }
   ]
 }

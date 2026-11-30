@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 
 import 'emulator_platform.dart';
+import 'intent_spec.dart';
 
 const emulatorChannelName = 'works.promethean.aion/emulators';
 
@@ -18,4 +19,8 @@ class MethodChannelEmulatorPlatform implements EmulatorPlatform {
     });
     return result ?? false;
   }
+
+  @override
+  Future<void> startIntent(IntentSpec intent) =>
+      _channel.invokeMethod<void>('startIntent', intent.toMap());
 }

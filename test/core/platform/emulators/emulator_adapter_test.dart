@@ -22,19 +22,19 @@ void main() {
 
   group('PackageEmulatorAdapter', () {
     test('installed when the first package is installed', () async {
-      final a = PackageEmulatorAdapter(FakeEmulatorPlatform({'com.retroarch'}));
+      final a = StandaloneAdapter(FakeEmulatorPlatform({'com.retroarch'}));
       expect(await a.detect(entry), InstallState.installed);
     });
 
     test('installed when only a later package is installed', () async {
-      final a = PackageEmulatorAdapter(
+      final a = StandaloneAdapter(
         FakeEmulatorPlatform({'com.retroarch.aarch64'}),
       );
       expect(await a.detect(entry), InstallState.installed);
     });
 
     test('not installed when none are installed', () async {
-      final a = PackageEmulatorAdapter(FakeEmulatorPlatform({'other.app'}));
+      final a = StandaloneAdapter(FakeEmulatorPlatform({'other.app'}));
       expect(await a.detect(entry), InstallState.notInstalled);
     });
   });
