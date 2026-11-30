@@ -8,6 +8,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 ## In progress
 
+- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) drafted, awaiting maintainer approval. Next: approve/adjust its open questions, then part 1 (catalogue models + loader).
 - Agent workflow adapted from Athena (AGENTS.md, skills, hooks, scripts). Not yet run end to end: needs a git remote, `flutter create .`, and `gh` auth.
 
 ## Next
@@ -18,7 +19,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 ## Open questions
 
-- Target platforms (iOS, Android, web, desktop)? Recommendation: iOS + Android first.
+- Target platforms? The emulator-frontend spec assumes Android only. Recommendation: Android only; prune other folders.
 - Release tooling: release-please (as in Athena) or manual tags? Recommendation: release-please.
 
 ## Blockers
