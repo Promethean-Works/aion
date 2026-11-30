@@ -1,6 +1,6 @@
 # Game metadata and artwork
 
-Status: Draft
+Status: Approved (2026-11-30, all open questions accepted)
 
 ## Goal
 
@@ -53,10 +53,10 @@ Pipeline: **scanner** (filename, system, file hash, region) -> **resolver** -> *
 - Works offline once cached; no network call on the UI isolate.
 - No credentials in the repo or APK; `docs/design/licenses.md` has a row per provider.
 
-## Open questions (each with a recommendation)
+## Decisions (2026-11-30)
 
-- First network provider: IGDB vs TheGamesDB? Recommend TheGamesDB if its terms allow free use; otherwise IGDB. Decide after the licence check.
-- Free open-source app or monetised later? This decides whether commercial terms (IGDB partnership, RAWG) matter. Recommend assume free now, keep the provider layer swappable.
-- User-supplied credentials vs a proxy backend? Recommend user-supplied for v1, backend only if distributed on a store.
-- Hash matching in v1? Recommend yes but after title matching (part 4), because large-file hashing needs care.
-- Videos? Recommend out of v1.
+- The app is free and open source under Apache-2.0. Commercial-only terms (IGDB partnership, RAWG commercial tier) do not apply, but dependencies and provider terms must stay compatible with Apache-2.0 redistribution of the code.
+- First network provider: TheGamesDB if its terms allow free use, otherwise IGDB; decided after the licence check in part 3.
+- User-supplied credentials in v1; a proxy backend only if the app goes on a store.
+- Hash matching after title matching (part 4).
+- Videos out of v1.

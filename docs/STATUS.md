@@ -8,7 +8,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 ## In progress
 
-- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` drafted, awaiting approval. Next: part 1 (catalogue models + loader), plus a `chore:` PR pruning iOS/web/desktop folders.
+- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` approved. Next: part 1 (catalogue models + loader), plus a `chore:` PR pruning iOS/web/desktop folders.
 - Agent workflow adapted from Athena (AGENTS.md, skills, hooks, scripts). Not yet run end to end: needs a git remote, `flutter create .`, and `gh` auth.
 
 ## Next
