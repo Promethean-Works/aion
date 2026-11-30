@@ -58,6 +58,6 @@ Catalogue content: our own, written from the research in the maintainer's brief.
 
 Recorded in `docs/design/decisions.md`: Android only; JSON catalogue; Riverpod + go_router; drift; minimum API 26 (confirm against SAF/intent needs in part 2); ES-DE as reference only; Switch forks excluded by default; artwork/metadata is a separate spec (`game-metadata.md`).
 
-## Open risk (2026-11-30, found in part 3)
+## Decision (2026-11-30, part 4): Play Store target, SAF only
 
-Stable RetroArch appears to launch content only from a real file path, not a SAF `content://` URI (libretro CLI docs; a Foldcade PR reports content URIs work only on nightly builds). The SAF-only library in part 4 may therefore not launch games in RetroArch. Decide before part 4: request "All files access" (Play Store policy impact) or accept SAF-only emulators plus a path-based mode for RetroArch. Needs a device test to confirm.
+Aion targets the Play Store, so it holds no all-files access. The library is SAF-only. Stable RetroArch appears to launch content only from a real file path (libretro CLI docs; a Foldcade PR reports content URIs work only on nightly builds), so Aion derives a real path from the SAF tree URI (external-storage provider only: `primary:` -> `/storage/emulated/0`, other volumes -> `/storage/<id>`) and passes it; RetroArch reads it with its own permission. Not yet confirmed on a device. Games on other providers have a null path and cannot launch in RetroArch.
