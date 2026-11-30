@@ -14,7 +14,7 @@ Read-only: report, don't edit.
    - **Correctness:** logic errors, unhandled errors and edge cases (empty, loading, error, offline, permission denied), race conditions in async code, `BuildContext` used across `await` gaps (`mounted` check), controllers/streams/subscriptions/focus nodes not disposed, work done in `build()`, missing `const`/keys on lists, unbounded rebuilds.
    - **State & architecture:** feature-first layering respected (presentation doesn't reach into data), state handled the project's way, no business logic in widgets, no globals/singletons added without reason.
    - **Security & privacy:** no secrets, keys or tokens in code, logs or assets; secure storage for credentials; no cleartext HTTP; user input validated; deep links and platform-channel arguments treated as untrusted; permissions requested minimally with rationale.
-   - **Platform:** platform code behind an interface; behavior checked on each shipped platform (iOS/Android/web/desktop: e.g. `dart:io` imports break web); Info.plist / AndroidManifest changes justified.
+   - **Platform:** platform code behind an interface; behavior checked on Android; AndroidManifest changes justified.
    - **UI:** theme tokens and l10n only (no hard-coded colors/strings), responsive at phone and tablet widths, dark mode, text scaling, accessibility (`Semantics`, tap target ≥ 48dp, contrast).
    - **APIs and dependencies:** every package call exists in the version in `pubspec.lock` (check the source, not memory). New or upgraded dependencies are justified, open source, and in `docs/design/licenses.md`; `pubspec.lock` changed only via the tool.
    - **Generated code:** no hand edits to `*.g.dart` / `*.freezed.dart`; sources and output agree.

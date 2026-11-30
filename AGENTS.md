@@ -1,6 +1,6 @@
 # Aion
 
-Flutter app by Promethean-Works. <!-- TODO: one line on what Aion does, target platforms (iOS/Android/web/desktop) --> 
+Flutter app by Promethean-Works. Android emulator frontend: organises a game library across many systems and launches games in the user's installed emulators. Android only. 
 
 The instructions for every coding agent; tool-specific files (`CLAUDE.md`) point here. Loaded every session, so it stays short: **read the rest only when the task needs it** ([Read when](#read-when)).
 

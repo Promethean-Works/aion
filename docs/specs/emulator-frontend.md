@@ -16,7 +16,7 @@ Aion is an Android frontend that organises a user's game library across as many 
 
 ## Platforms
 
-Android only (launch intents and SAF are Android-specific). iOS, web and desktop folders get pruned in a separate PR once the maintainer confirms.
+Android only (launch intents and SAF are Android-specific). The iOS folder was pruned (no web or desktop folders exist).
 
 ## Design
 

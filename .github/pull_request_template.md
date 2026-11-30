@@ -8,10 +8,7 @@
 
 Run on:
 
-- [ ] iOS
 - [ ] Android
-- [ ] Web
-- [ ] Desktop
 - [ ] Not platform-specific
 
 ## Checklist

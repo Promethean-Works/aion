@@ -8,7 +8,7 @@ description: Verifies an Aion UI change by running the app - simulator/emulator/
 Not for docs, comments or test-only changes. Report what you verified, what you couldn't and why, and bugs found.
 
 1. **Tests first:** `flutter test` (add or update a widget test for the new behavior; goldens only where the repo already uses them: `flutter test --update-goldens` only for an intended visual change, and say so).
-2. **Run it:** pick the cheapest target that shows the change: `flutter run -d chrome` (fast, web-safe code only), then an iOS simulator / Android emulator (`flutter devices`) for anything platform-specific. Use the Dart MCP server (`launch_app`, `get_app_logs`, `hot_reload`, `get_widget_tree`) when available. Use `--dart-define-from-file=env/dev.json` for config.
+2. **Run it:** pick the cheapest target that shows the change: an Android emulator or device (`flutter devices`). Use the Dart MCP server (`launch_app`, `get_app_logs`, `hot_reload`, `get_widget_tree`) when available. Use `--dart-define-from-file=env/dev.json` for config.
 3. **Exercise the change as a user:** the happy path, then empty, loading, error and offline states; rotate/resize.
 4. **Check across:**
    - light and dark theme;

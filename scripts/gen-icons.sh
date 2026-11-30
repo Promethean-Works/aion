@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerates the iOS and Android launcher icons from assets/icon/*.svg.
+# Regenerates the Android launcher icons from assets/icon/*.svg.
 # Needs Google Chrome (renders the SVGs) and sips (macOS, resizes). Run from anywhere.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,16 +16,6 @@ render() {
     --default-background-color=$bg --window-size="$3,$3" --screenshot="$2" "file://$tmp/r.html" >/dev/null 2>&1
 }
 
-# iOS: full-bleed, no alpha (iOS applies the corner mask)
-ios=ios/Runner/Assets.xcassets/AppIcon.appiconset
-render assets/icon/app_icon.svg "$tmp/ios.png" 1024 opaque
-sips -s format png -s formatOptions best "$tmp/ios.png" --out "$ios/Icon-App-1024x1024@1x.png" >/dev/null
-for f in "$ios"/Icon-App-*.png; do
-  n="${f##*/}"; [ "$n" = "Icon-App-1024x1024@1x.png" ] && continue
-  base="${n#Icon-App-}"; pt="${base%%x*}"; scale="${base##*@}"; scale="${scale%x.png}"
-  px=$(awk "BEGIN{printf \"%d\", $pt*$scale + 0.5}")
-  sips -z "$px" "$px" "$ios/Icon-App-1024x1024@1x.png" --out "$f" >/dev/null
-done
 
 # Android: legacy rounded icon + adaptive foreground (108dp canvas)
 res=android/app/src/main/res
