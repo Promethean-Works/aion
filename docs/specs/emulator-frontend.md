@@ -1,6 +1,6 @@
 # Emulator frontend
 
-Status: Draft
+Status: Approved (2026-11-30, all open questions accepted as recommended)
 
 ## Goal
 
@@ -54,13 +54,6 @@ Catalogue content: our own, written from the research in the maintainer's brief.
 - Scanner assigns files to systems by extension, including ambiguous extensions (e.g. `.bin`, `.iso`) via folder hint.
 - Every platform-specific call is behind `lib/core/platform/` and faked in tests.
 
-## Open questions (each with a recommendation)
+## Decisions (2026-11-30)
 
-- Android only? Recommend yes; prune other platform folders in a `chore:` PR.
-- Local DB: drift vs isar vs sqflite? Recommend drift; record in `decisions.md`.
-- State management and routing: still open in STATUS.md; recommend Riverpod + go_router.
-- Catalogue format: JSON vs YAML? Recommend JSON (no extra dependency).
-- ES-DE as data source: licence check before any reuse; recommend reference only.
-- Switch emulator forks: recommend excluded by default, user-addable later.
-- Artwork source: recommend a separate spec (ScreenScraper or libretro-thumbnails).
-- Minimum Android version? Recommend API 26+ (confirm against SAF/intent needs).
+Recorded in `docs/design/decisions.md`: Android only; JSON catalogue; Riverpod + go_router; drift; minimum API 26 (confirm against SAF/intent needs in part 2); ES-DE as reference only; Switch forks excluded by default; artwork/metadata is a separate spec (`game-metadata.md`).

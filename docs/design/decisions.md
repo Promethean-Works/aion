@@ -3,3 +3,11 @@
 | Date | Decision | Why | Alternatives |
 |---|---|---|---|
 | 2026-11-29 | Flutter app, agent workflow ported from Athena | Same worktree/PR/handoff discipline | - |
+| 2026-11-30 | Android only; prune iOS/web/desktop folders | Launch intents and SAF are Android-specific | iOS + Android |
+| 2026-11-30 | Catalogue as bundled JSON asset | No extra dependency | YAML |
+| 2026-11-30 | Riverpod + go_router | Common, testable defaults | Bloc, auto_route |
+| 2026-11-30 | drift for local DB | Typed, migrations, good for library queries | isar, sqflite |
+| 2026-11-30 | Minimum Android API 26 | Reasonable SAF/intent baseline; confirm in spec part 2 | Lower |
+| 2026-11-30 | ES-DE definitions are reference only | Licence unchecked; copy nothing | Bundle them |
+| 2026-11-30 | Switch emulator forks excluded from default catalogue | Contested legal status | Include |
+| 2026-11-30 | Artwork/metadata is a separate spec | Licensing and quota questions need their own design | Part of v1 |
