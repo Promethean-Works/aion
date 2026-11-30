@@ -13,3 +13,4 @@
 | 2026-11-30 | Artwork/metadata is a separate spec | Licensing and quota questions need their own design | Part of v1 |
 | 2026-11-30 | App is free, open source, Apache-2.0 | Maintainer decision | Commercial/closed |
 | 2026-11-30 | Metadata: user-supplied provider credentials in v1, videos out, hash matching after title matching | No secrets in APK; keep v1 small | Proxy backend |
+| 2026-11-30 | Catalogue models use plain classes with hand-written `fromJson`, no codegen | Small schema; strict parsing gives path-bearing errors without build_runner | freezed + json_serializable |
