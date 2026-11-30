@@ -11,3 +11,5 @@
 | 2026-11-30 | ES-DE definitions are reference only | Licence unchecked; copy nothing | Bundle them |
 | 2026-11-30 | Switch emulator forks excluded from default catalogue | Contested legal status | Include |
 | 2026-11-30 | Artwork/metadata is a separate spec | Licensing and quota questions need their own design | Part of v1 |
+| 2026-11-30 | App is free, open source, Apache-2.0 | Maintainer decision | Commercial/closed |
+| 2026-11-30 | Metadata: user-supplied provider credentials in v1, videos out, hash matching after title matching | No secrets in APK; keep v1 small | Proxy backend |
