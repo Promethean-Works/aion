@@ -14,3 +14,4 @@
 | 2026-11-30 | App is free, open source, Apache-2.0 | Maintainer decision | Commercial/closed |
 | 2026-11-30 | Metadata: user-supplied provider credentials in v1, videos out, hash matching after title matching | No secrets in APK; keep v1 small | Proxy backend |
 | 2026-11-30 | Catalogue models use plain classes with hand-written `fromJson`, no codegen | Small schema; strict parsing gives path-bearing errors without build_runner | freezed + json_serializable |
+| 2026-11-30 | minSdk pinned to 26; emulator packages declared in manifest `<queries>` (test keeps it in sync with the catalogue) | Spec asked to confirm in part 2; package visibility on Android 11+ | flutter default minSdk |

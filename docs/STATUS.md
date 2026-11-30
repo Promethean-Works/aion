@@ -8,7 +8,7 @@ Finished work is in `docs/HISTORY.md` (read it only when needed). When you finis
 
 ## In progress
 
-- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` approved. Part 1 (catalogue models + loader) is up as PR #10, hand-written `fromJson`, no codegen. Next: part 2 (adapter interface + Android detection). Seed catalogue launch templates are unverified; verify in parts 3 and 6.
+- Spec `docs/specs/emulator-frontend.md` (Android emulator frontend: catalogue, adapters, library) approved. `docs/specs/game-metadata.md` approved. Parts 1 (catalogue, #10) done; part 2 (adapter interface + detection, minSdk 26) is up as a PR. Next: part 3 (launch: standalone + RetroArch adapters, verify on a device with two real emulators). Seed catalogue launch templates are unverified; verify in parts 3 and 6.
 - Agent workflow adapted from Athena (AGENTS.md, skills, hooks, scripts). Not yet run end to end: needs a git remote, `flutter create .`, and `gh` auth.
 
 ## Next

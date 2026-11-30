@@ -37,6 +37,13 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <!-- Emulators the catalogue can detect (assets/catalogue/systems.json).
+             Keep in sync when adding catalogue packages; a test enforces it. -->
+        <package android:name="com.retroarch"/>
+        <package android:name="com.retroarch.aarch64"/>
+        <package android:name="org.ppsspp.ppsspp"/>
+        <package android:name="org.dolphinemu.dolphinemu"/>
+        <package android:name="me.magnum.melonds"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
