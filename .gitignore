@@ -13,6 +13,10 @@ coverage/
 .idea/
 .fvm/flutter_sdk
 # Platform build output
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
 **/DerivedData/
 android/.gradle/
 android/local.properties
