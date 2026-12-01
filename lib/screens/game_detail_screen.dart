@@ -1,0 +1,238 @@
+import 'dart:io';
+import 'dart:ui';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../database/app_database.dart';
+import '../models/config_models.dart';
+import '../providers/app_providers.dart';
+import '../services/audio_service.dart';
+import '../widgets/controller_legend_bar.dart';
+import '../widgets/game_cover.dart';
+import '../widgets/gamepad_focus_card.dart';
+import '../widgets/video_snap.dart';
+import '../widgets/add_to_collection_dialog.dart';
+
+class GameDetailScreen extends ConsumerStatefulWidget {
+  final int gameId;
+  const GameDetailScreen({super.key, required this.gameId});
+  @override
+  ConsumerState<GameDetailScreen> createState() => _GameDetailScreenState();
+}
+
+class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
+  String? _error;
+
+  Future<void> _play(Game game, List<SystemConfig> systems, List<EmulatorProfile> emus) async {
+    AudioService.instance.launch();
+    final launcher = ref.read(launcherServiceProvider);
+    final emu = launcher.resolveEmulator(game: game, systems: systems, emulators: emus);
+    if (emu == null) {
+      setState(() => _error = 'No emulator configured for this system.');
+      return;
+    }
+    try {
+      await launcher.launchGame(
+          game: game,
+          emulator: emu,
+          database: ref.read(databaseProvider),
+          systemExtensions: systems.where((s) => s.id == game.systemId).firstOrNull?.supportedExtensions ?? const []);
+      if (mounted) setState(() => _error = null);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'Could not launch ${emu.displayName}: $e');
+    }
+  }
+
+  void _cycleEmulator(Game game, List<EmulatorProfile> emus, EmulatorProfile? current) {
+    final options = emus.where((e) => e.systemIds.contains(game.systemId)).toList();
+    if (options.length < 2) return;
+    final i = options.indexWhere((e) => e.id == current?.id);
+    final next = options[(i + 1) % options.length];
+    ref.read(databaseProvider).setEmulatorOverride(game.id, next.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = Color(0xFF38BDF8);
+    final games = ref.watch(allGamesStreamProvider).value ?? const <Game>[];
+    final systems = ref.watch(systemsConfigProvider).value ?? const <SystemConfig>[];
+    final emus = ref.watch(emulatorsConfigProvider).value ?? const <EmulatorProfile>[];
+    final game = games.where((g) => g.id == widget.gameId).firstOrNull;
+    if (game == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    final system = systems.where((s) => s.id == game.systemId).firstOrNull;
+    final color = system?.accentColor ?? accent;
+    final emu = ref.read(launcherServiceProvider)
+        .resolveEmulator(game: game, systems: systems, emulators: emus);
+    final db = ref.read(databaseProvider);
+    final cover = game.coverPath;
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.gameButtonB): () => Navigator.of(context).maybePop(),
+        const SingleActivator(LogicalKeyboardKey.gameButtonY): () => db.toggleFavorite(game.id, game.isFavorite),
+      },
+      child: Scaffold(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (cover != null && File(cover).existsSync())
+              ImageFiltered(
+                imageFilter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                child: Image.file(File(cover), fit: BoxFit.cover),
+              )
+            else
+              Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [color.withValues(alpha: 0.35), const Color(0xFF0B0F19)],
+                  ),
+                ),
+              ),
+            Container(color: Colors.black.withValues(alpha: 0.55)),
+            SafeArea(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(28, 16, 28, 0),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: const Text('AION',
+                          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                    ),
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 16),
+                      child: Row(
+                        children: [
+                          AspectRatio(
+                            aspectRatio: 0.72,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(14),
+                              child: GameCover(coverPath: cover, title: game.title, color: color),
+                            ),
+                          ),
+                          const SizedBox(width: 48),
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(game.title,
+                                    style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w800)),
+                                const SizedBox(height: 14),
+                                Wrap(spacing: 10, runSpacing: 8, children: [
+                                  _Chip(game.releaseYear),
+                                  _Chip(game.developer),
+                                  _Chip('Played ${game.playCount}x'),
+                                  if (system != null) _Chip(system.name),
+                                ]),
+                                const SizedBox(height: 18),
+                                Text(game.synopsis,
+                                    maxLines: 6,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontSize: 18, height: 1.4, color: Colors.white70)),
+                                if (_error != null) ...[
+                                  const SizedBox(height: 12),
+                                  Text(_error!, style: const TextStyle(color: Colors.redAccent)),
+                                ],
+                                if (findVideoSnap(game.filePath) case final v?) ...[
+                                  const SizedBox(height: 14),
+                                  SizedBox(height: 150, child: Align(alignment: Alignment.centerLeft, child: VideoSnap(path: v))),
+                                ],
+                                const SizedBox(height: 22),
+                                Row(children: [
+                                  GamepadFocusCard(
+                                    autofocus: true,
+                                    accentColor: accent,
+                                    borderRadius: BorderRadius.circular(30),
+                                    onActivate: () => _play(game, systems, emus),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 16),
+                                      color: const Color(0xFF0E2A47),
+                                      child: const Row(children: [
+                                        Icon(Icons.play_arrow_rounded, color: accent),
+                                        SizedBox(width: 8),
+                                        Text('Play Game',
+                                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                                      ]),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  GamepadFocusCard(
+                                    accentColor: accent,
+                                    borderRadius: BorderRadius.circular(30),
+                                    onActivate: () => _cycleEmulator(game, emus, emu),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 16),
+                                      color: const Color(0xFF1B2335),
+                                      child: Text(emu?.displayName ?? 'No emulator',
+                                          style: const TextStyle(fontSize: 18)),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  GamepadFocusCard(
+                                    accentColor: accent,
+                                    borderRadius: BorderRadius.circular(30),
+                                    onActivate: () => db.toggleFavorite(game.id, game.isFavorite),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(16),
+                                      color: const Color(0xFF1B2335),
+                                      child: Icon(
+                                        game.isFavorite ? Icons.favorite : Icons.favorite_border,
+                                        color: game.isFavorite ? Colors.pinkAccent : Colors.white70,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  GamepadFocusCard(
+                                    accentColor: accent,
+                                    borderRadius: BorderRadius.circular(30),
+                                    onActivate: () => showAddToCollectionDialog(context, ref, game),
+                                    child: Container(
+                                      padding: const EdgeInsets.all(16),
+                                      color: const Color(0xFF1B2335),
+                                      child: const Icon(Icons.playlist_add, color: Colors.white70),
+                                    ),
+                                  ),
+                                ]),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const ControllerLegendBar(prompts: [
+                    LegendPrompt(buttonLabel: 'A', actionLabel: 'Confirm'),
+                    LegendPrompt(buttonLabel: 'Y', actionLabel: 'Favorite'),
+                    LegendPrompt(buttonLabel: 'B', actionLabel: 'Back to Library'),
+                  ]),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  final String text;
+  const _Chip(this.text);
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white10,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Text(text, style: const TextStyle(fontSize: 15, color: Colors.white70)),
+      );
+}

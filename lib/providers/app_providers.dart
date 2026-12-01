@@ -1,0 +1,166 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
+import '../database/app_database.dart';
+import '../models/config_models.dart';
+import '../services/audio_service.dart';
+import '../services/config_loader_service.dart';
+import '../services/emulator_launcher_service.dart';
+import '../services/metadata_scraper_service.dart';
+import '../services/rom_scanner_service.dart';
+import '../services/save_sync_service.dart';
+import '../services/saf_storage_service.dart';
+
+class ControllerConfig {
+  final double analogDeadzone;
+  final bool swapAcceptBack; // Nintendo B/A vs Xbox A/B layout
+
+  const ControllerConfig({this.analogDeadzone = 0.55, this.swapAcceptBack = false});
+
+  ControllerConfig copyWith({double? analogDeadzone, bool? swapAcceptBack}) =>
+      ControllerConfig(
+        analogDeadzone: analogDeadzone ?? this.analogDeadzone,
+        swapAcceptBack: swapAcceptBack ?? this.swapAcceptBack,
+      );
+}
+
+class AppearanceState {
+  final int gridColumns;
+  final bool oledPureBlack;
+  final bool showPlatformBadges;
+  final Color accentColor;
+  final String layoutMode; // grid | carousel | list
+
+  const AppearanceState({
+    this.gridColumns = 5,
+    this.oledPureBlack = false,
+    this.showPlatformBadges = true,
+    this.accentColor = const Color(0xFF38BDF8),
+    this.layoutMode = 'grid',
+  });
+
+  AppearanceState copyWith({
+    int? gridColumns,
+    bool? oledPureBlack,
+    bool? showPlatformBadges,
+    Color? accentColor,
+    String? layoutMode,
+  }) =>
+      AppearanceState(
+        gridColumns: gridColumns ?? this.gridColumns,
+        oledPureBlack: oledPureBlack ?? this.oledPureBlack,
+        showPlatformBadges: showPlatformBadges ?? this.showPlatformBadges,
+        accentColor: accentColor ?? this.accentColor,
+        layoutMode: layoutMode ?? this.layoutMode,
+      );
+}
+
+const kFavoritesFilter = '__favorites__';
+const kRecentFilter = '__recent__';
+const kUnplayedFilter = '__unplayed__';
+const kAndroidAppsFilter = '__android_apps__';
+const kCollectionPrefix = 'collection:';
+
+final databaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
+
+final launcherServiceProvider = Provider((ref) => AndroidEmulatorLauncherService());
+final scannerServiceProvider = Provider((ref) => RomScannerService());
+final scraperServiceProvider = Provider((ref) => MetadataScraperService());
+final saveSyncServiceProvider = Provider((ref) => SaveSyncService());
+final safStorageServiceProvider = Provider((ref) => SafStorageService());
+
+/// Bundled systems.json with per-system folder-name overrides (`folders_<id>` settings).
+final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
+  final base = await ConfigLoaderService.loadSystems();
+  final db = ref.watch(databaseProvider);
+  final out = <SystemConfig>[];
+  for (final s in base) {
+    final raw = await db.getSetting('folders_${s.id}');
+    final names = raw == null || raw.trim().isEmpty
+        ? s.folderNames
+        : raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    out.add(SystemConfig(
+      id: s.id,
+      name: s.name,
+      shortName: s.shortName,
+      folderNames: names,
+      accentColor: s.accentColor,
+      supportedExtensions: s.supportedExtensions,
+      defaultEmulatorId: s.defaultEmulatorId,
+    ));
+  }
+  return out;
+});
+
+final emulatorsConfigProvider = FutureProvider<List<EmulatorProfile>>(
+    (ref) => ConfigLoaderService.loadEmulators());
+
+final emulatorInstallStatusProvider =
+    FutureProvider<Map<String, bool>>((ref) async {
+  final emulators = await ref.watch(emulatorsConfigProvider.future);
+  return ref.read(launcherServiceProvider).checkAllEmulatorsInstalled(emulators);
+});
+
+final allGamesStreamProvider = StreamProvider<List<Game>>(
+    (ref) => ref.watch(databaseProvider).watchAllGames());
+
+/// `null` = All Games; otherwise one of the k*Filter constants or a SystemConfig.id.
+final selectedSystemFilterProvider = StateProvider<String?>((ref) => null);
+final searchQueryProvider = StateProvider<String>((ref) => '');
+final controllerConfigProvider =
+    StateProvider<ControllerConfig>((ref) => const ControllerConfig());
+final appearanceProvider =
+    StateProvider<AppearanceState>((ref) => const AppearanceState());
+
+final filteredGamesProvider = Provider<AsyncValue<List<Game>>>((ref) {
+  final gamesAsync = ref.watch(allGamesStreamProvider);
+  final selected = ref.watch(selectedSystemFilterProvider);
+  final query = ref.watch(searchQueryProvider).trim().toLowerCase();
+  final members = ref.watch(collectionMembersProvider).value ?? const <int, Set<int>>{};
+
+  return gamesAsync.whenData((games) {
+    final result = games.where((game) {
+      final matchesSystem = switch (selected) {
+        null => true,
+        kFavoritesFilter => game.isFavorite,
+        kRecentFilter => game.lastPlayedAt != null,
+        kUnplayedFilter => game.playCount == 0,
+        final String s when s.startsWith(kCollectionPrefix) =>
+          (members[int.tryParse(s.substring(kCollectionPrefix.length))] ?? const {}).contains(game.id),
+        _ => game.systemId == selected,
+      };
+      final matchesQuery = query.isEmpty || game.title.toLowerCase().contains(query);
+      return matchesSystem && matchesQuery;
+    }).toList();
+    if (selected == kRecentFilter) {
+      result.sort((a, b) => b.lastPlayedAt!.compareTo(a.lastPlayedAt!));
+    }
+    return result;
+  });
+});
+
+final collectionsStreamProvider = StreamProvider<List<Collection>>(
+    (ref) => ref.watch(databaseProvider).watchCollections());
+final collectionMembersProvider = StreamProvider<Map<int, Set<int>>>(
+    (ref) => ref.watch(databaseProvider).watchCollectionMembers());
+
+final audioInitProvider = FutureProvider<void>((ref) async {
+  final db = ref.watch(databaseProvider);
+  final sfx = await db.getSetting('sfx_enabled');
+  final bgm = await db.getSetting('bgm_enabled');
+  final path = await db.getSetting('bgm_path');
+  AudioService.instance.sfxEnabled = sfx != 'false';
+  await AudioService.instance.configureBgm(enabled: bgm == 'true', path: path);
+});
+
+final rootRomPathProvider = FutureProvider<String?>(
+    (ref) => ref.watch(databaseProvider).getSetting('root_rom_path'));
+
+final onboardingCompleteProvider = FutureProvider<bool>((ref) async {
+  final flag = await ref.watch(databaseProvider).getSetting('onboarding_complete');
+  return flag == 'true';
+});

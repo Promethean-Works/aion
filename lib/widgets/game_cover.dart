@@ -1,0 +1,43 @@
+import 'dart:io';
+import 'package:material_ui/material_ui.dart';
+
+/// Cover art from a local file, or a generated placeholder with the title.
+class GameCover extends StatelessWidget {
+  final String? coverPath;
+  final String title;
+  final Color color;
+  final BoxFit fit;
+  const GameCover({
+    super.key,
+    required this.coverPath,
+    required this.title,
+    required this.color,
+    this.fit = BoxFit.cover,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final path = coverPath;
+    if (path != null && File(path).existsSync()) {
+      return Image.file(File(path), fit: fit, errorBuilder: (_, _, _) => _placeholder());
+    }
+    return _placeholder();
+  }
+
+  Widget _placeholder() => Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [color.withValues(alpha: 0.55), const Color(0xFF151C2C)],
+          ),
+        ),
+        padding: const EdgeInsets.all(10),
+        alignment: Alignment.center,
+        child: Text(title,
+            textAlign: TextAlign.center,
+            maxLines: 5,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+      );
+}

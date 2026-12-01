@@ -1,0 +1,6 @@
+[
+  {"id":"ps2","name":"PlayStation 2","shortName":"PS2","folderNames":["ps2","playstation2"],"accentColor":"#2563EB","supportedExtensions":[".iso",".chd",".cso",".bin",".m3u"],"defaultEmulatorId":"nethersx2"},
+  {"id":"gc","name":"Nintendo GameCube","shortName":"GC","folderNames":["gc","gamecube"],"accentColor":"#7C3AED","supportedExtensions":[".rvz",".iso",".gcz",".m3u"],"defaultEmulatorId":"dolphin_gc"},
+  {"id":"psp","name":"PlayStation Portable","shortName":"PSP","folderNames":["psp"],"accentColor":"#0891B2","supportedExtensions":[".iso",".cso",".pbp"],"defaultEmulatorId":"ppsspp"},
+  {"id":"gba","name":"Game Boy Advance","shortName":"GBA","folderNames":["gba"],"accentColor":"#DB2777","supportedExtensions":[".gba"],"defaultEmulatorId":"retroarch_mgba"}
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "nethersx2",
+    "displayName": "NetherSX2 / AetherSX2",
+    "systemIds": [
+      "ps2"
+    ],
+    "packageName": "xyz.aethersx2.android",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "bootPath": "{file.path}"
+    },
+    "activity": "xyz.aethersx2.android.EmulationActivity"
+  },
+  {
+    "id": "dolphin_gc",
+    "displayName": "Dolphin Emulator",
+    "systemIds": [
+      "gc"
+    ],
+    "packageName": "org.dolphinemu.dolphinemu",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "AutoStartFile": "{file.path}"
+    },
+    "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity"
+  },
+  {
+    "id": "ppsspp",
+    "displayName": "PPSSPP",
+    "systemIds": [
+      "psp"
+    ],
+    "packageName": "org.ppsspp.ppsspp",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "org.ppsspp.ppsspp.PpssppActivity"
+  },
+  {
+    "id": "retroarch_mgba",
+    "displayName": "RetroArch (mGBA Core)",
+    "systemIds": [
+      "gba"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mgba_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  }
+]
