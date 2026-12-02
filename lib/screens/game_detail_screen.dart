@@ -112,6 +112,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
         if (mounted) setState(() => _error = 'Could not open install page: $e');
       }
     } else if (choice is EmulatorProfile) {
+      if (!mounted) return;
       await ref.read(databaseProvider).setEmulatorOverride(game.id, choice.id);
     }
   }

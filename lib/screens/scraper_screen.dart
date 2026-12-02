@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../database/app_database.dart';
 import '../providers/app_providers.dart';
+import '../providers/scraper_job_provider.dart';
 import '../services/metadata_scraper_service.dart';
 import '../widgets/add_to_collection_dialog.dart';
 import '../widgets/aion_scaffold.dart';
@@ -17,12 +18,6 @@ class ScraperScreen extends ConsumerStatefulWidget {
 }
 
 class _ScraperScreenState extends ConsumerState<ScraperScreen> {
-  bool _isRunning = false;
-  int _processed = 0;
-  int _total = 0;
-  String _current = '';
-  ScrapeCandidate? _latest;
-  Game? _latestGame;
   bool _screenScraper = false;
   bool _theGamesDb = true;
   bool _boxArt = true;
@@ -30,75 +25,44 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
   bool _fanart = false;
   bool _synopsis = true;
 
-  Future<void> _scrape(List<Game> games) async {
-    final targets = games.where((g) => g.coverPath == null).toList();
-    if (targets.isEmpty) return;
-    setState(() {
-      _isRunning = true;
-      _processed = 0;
-      _total = targets.length;
-    });
-    final scraper = ref.read(scraperServiceProvider);
-    final db = ref.read(databaseProvider);
-
-    for (final game in targets) {
-      if (!mounted || !_isRunning) break;
-      setState(() => _current = game.title);
-      final candidates = await _search(game.title, game.systemId);
-      if (candidates.isNotEmpty) {
-        final best = candidates.first;
-        await scraper.applyCandidateToGame(
-          game: game,
-          candidate: best,
-          database: db,
-        );
-        if (mounted) {
-          setState(() {
-            _latest = best;
-            _latestGame = game;
-          });
-        }
-      }
-      if (mounted) setState(() => _processed++);
-    }
-    if (mounted) setState(() => _isRunning = false);
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
   }
 
-  Future<List<ScrapeCandidate>> _search(String title, String systemId) async {
-    final scraper = ref.read(scraperServiceProvider);
+  Future<void> _loadSettings() async {
     final db = ref.read(databaseProvider);
-    final results = <ScrapeCandidate>[];
-    if (_screenScraper) {
-      final creds = ScreenScraperCreds(
-        await db.getSetting('ss_devid') ?? '',
-        await db.getSetting('ss_devpassword') ?? '',
-        await db.getSetting('ss_user') ?? '',
-        await db.getSetting('ss_pass') ?? '',
-      );
-      final systems = await ref.read(systemsConfigProvider.future);
-      final ssId = systems
-          .where((s) => s.id == systemId)
-          .firstOrNull
-          ?.screenscraperId;
-      results.addAll(
-        await scraper.searchScreenScraper(
-          gameTitle: title,
-          screenscraperId: ssId,
-          creds: creds,
-        ),
-      );
+    final v = await Future.wait([
+      db.getSetting('scrape_screenscraper'),
+      db.getSetting('scrape_thegamesdb'),
+      db.getSetting('scrape_boxart'),
+      db.getSetting('scrape_screenshots'),
+      db.getSetting('scrape_fanart'),
+      db.getSetting('scrape_synopsis'),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _screenScraper = v[0] == 'true';
+      _theGamesDb = v[1] != 'false';
+      _boxArt = v[2] != 'false';
+      _screenshots = v[3] == 'true';
+      _fanart = v[4] == 'true';
+      _synopsis = v[5] != 'false';
+    });
+  }
+
+  void _saveToggle(String key, bool value) {
+    ref.read(databaseProvider).setSetting(key, '$value');
+  }
+
+  void _toggleScrape(List<Game> games) {
+    final notifier = ref.read(scraperJobProvider.notifier);
+    if (ref.read(scraperJobProvider).isRunning) {
+      notifier.stop();
+    } else {
+      notifier.start(games);
     }
-    if (_theGamesDb) {
-      final key = await db.getSetting('tgdb_api_key');
-      results.addAll(
-        await scraper.searchCandidates(
-          gameTitle: title,
-          systemId: systemId,
-          apiKey: key,
-        ),
-      );
-    }
-    return results;
   }
 
   Future<void> _editKeys() async {
@@ -240,7 +204,7 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
   Future<void> _manualMatch(List<Game> games) async {
     if (games.isEmpty) return;
     final target =
-        _latestGame ??
+        ref.read(scraperJobProvider).latestGame ??
         games.firstWhere((g) => g.coverPath == null, orElse: () => games.first);
     final query = await promptForText(
       context,
@@ -248,7 +212,9 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
       initial: target.title,
     );
     if (query == null || query.isEmpty || !mounted) return;
-    final candidates = await _search(query, target.systemId);
+    final candidates = await ref
+        .read(scraperJobProvider.notifier)
+        .search(query, target.systemId);
     if (!mounted) return;
     if (candidates.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -307,17 +273,13 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
           candidate: picked,
           database: ref.read(databaseProvider),
         );
-    if (mounted) {
-      setState(() {
-        _latest = picked;
-        _latestGame = target;
-      });
-    }
+    ref.read(scraperJobProvider.notifier).setLatest(picked, target);
   }
 
   @override
   Widget build(BuildContext context) {
     final games = ref.watch(allGamesStreamProvider).value ?? const <Game>[];
+    final job = ref.watch(scraperJobProvider);
     final missing = games.where((g) => g.coverPath == null).length;
     const accent = Color(0xFF38BDF8);
 
@@ -333,15 +295,20 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
     return AionScaffold(
       title: 'Artwork & Metadata Scraper',
       extraBindings: {
+        const SingleActivator(LogicalKeyboardKey.gameButtonA): _toggleStart,
         const SingleActivator(LogicalKeyboardKey.gameButtonX): () =>
             _manualMatch(games),
         const SingleActivator(LogicalKeyboardKey.gameButtonY): _editKeys,
       },
-      legend: const [
-        LegendPrompt(buttonLabel: 'A', actionLabel: 'Start / Stop'),
-        LegendPrompt(buttonLabel: 'X', actionLabel: 'Manual Match'),
-        LegendPrompt(buttonLabel: 'Y', actionLabel: 'API Keys'),
-        LegendPrompt(buttonLabel: 'B', actionLabel: 'Back'),
+      legend: [
+        LegendPrompt(
+          buttonLabel: 'A',
+          actionLabel: 'Start / Stop',
+          onTap: () => _toggleScrape(games),
+        ),
+        const LegendPrompt(buttonLabel: 'X', actionLabel: 'Manual Match'),
+        const LegendPrompt(buttonLabel: 'Y', actionLabel: 'API Keys'),
+        const LegendPrompt(buttonLabel: 'B', actionLabel: 'Back'),
       ],
       body: Padding(
         padding: const EdgeInsets.all(24),
@@ -354,27 +321,47 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                   GamepadFocusCard(
                     autofocus: true,
                     accentColor: accent,
-                    onActivate: _isRunning
-                        ? () => setState(() => _isRunning = false)
-                        : () => _scrape(games),
+                    onActivate: () => _toggleScrape(games),
                     child: Container(
                       padding: const EdgeInsets.all(18),
                       color: const Color(0xFF151C2C),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            _isRunning
-                                ? 'Scraping ($_processed / $_total)'
-                                : 'Games missing box art: $missing / ${games.length}',
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  job.isRunning
+                                      ? 'Scraping (${job.processed} / ${job.total})'
+                                      : 'Games missing box art: $missing / ${games.length}',
+                                  style: const TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              FilledButton.icon(
+                                onPressed: () => _toggleScrape(games),
+                                icon: Icon(
+                                  job.isRunning ? Icons.stop : Icons.play_arrow,
+                                  size: 18,
+                                ),
+                                label: Text(job.isRunning ? 'Stop' : 'Start'),
+                                style: const ButtonStyle(
+                                  minimumSize: WidgetStatePropertyAll(
+                                    Size(96, 48),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 12),
                           LinearProgressIndicator(
-                            value: _total == 0 ? 0 : _processed / _total,
+                            value: job.total == 0
+                                ? 0
+                                : job.processed / job.total,
                             minHeight: 10,
                             borderRadius: BorderRadius.circular(8),
                             color: accent,
@@ -382,9 +369,11 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            _isRunning
-                                ? 'Fetching $_current...'
-                                : 'Press A to start',
+                            job.isRunning
+                                ? job.stopRequested
+                                      ? 'Stopping after this item...'
+                                      : 'Fetching ${job.current}...'
+                                : 'Press A or tap Start',
                             style: const TextStyle(color: Colors.white60),
                           ),
                         ],
@@ -412,36 +401,30 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                               ),
                             ),
                           ),
-                          toggle(
-                            'ScreenScraper API',
-                            _screenScraper,
-                            (v) => setState(() => _screenScraper = v),
-                          ),
-                          toggle(
-                            'TheGamesDB',
-                            _theGamesDb,
-                            (v) => setState(() => _theGamesDb = v),
-                          ),
-                          toggle(
-                            'Box Art',
-                            _boxArt,
-                            (v) => setState(() => _boxArt = v),
-                          ),
-                          toggle(
-                            'Screenshots',
-                            _screenshots,
-                            (v) => setState(() => _screenshots = v),
-                          ),
-                          toggle(
-                            'Fanart',
-                            _fanart,
-                            (v) => setState(() => _fanart = v),
-                          ),
-                          toggle(
-                            'Synopsis',
-                            _synopsis,
-                            (v) => setState(() => _synopsis = v),
-                          ),
+                          toggle('ScreenScraper API', _screenScraper, (v) {
+                            setState(() => _screenScraper = v);
+                            _saveToggle('scrape_screenscraper', v);
+                          }),
+                          toggle('TheGamesDB', _theGamesDb, (v) {
+                            setState(() => _theGamesDb = v);
+                            _saveToggle('scrape_thegamesdb', v);
+                          }),
+                          toggle('Box Art', _boxArt, (v) {
+                            setState(() => _boxArt = v);
+                            _saveToggle('scrape_boxart', v);
+                          }),
+                          toggle('Screenshots', _screenshots, (v) {
+                            setState(() => _screenshots = v);
+                            _saveToggle('scrape_screenshots', v);
+                          }),
+                          toggle('Fanart', _fanart, (v) {
+                            setState(() => _fanart = v);
+                            _saveToggle('scrape_fanart', v);
+                          }),
+                          toggle('Synopsis', _synopsis, (v) {
+                            setState(() => _synopsis = v);
+                            _saveToggle('scrape_synopsis', v);
+                          }),
                         ],
                       ),
                     ),
@@ -452,71 +435,78 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
             const SizedBox(width: 24),
             Expanded(
               flex: 6,
-              child: Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF151C2C),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white12),
-                ),
-                child: _latest == null
-                    ? const Center(
-                        child: Text(
-                          'Start scraping to preview fetched artwork & synopses.',
-                          style: TextStyle(color: Colors.white54),
+              child: ClipRect(
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF151C2C),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white12),
+                  ),
+                  child: job.latest == null
+                      ? const Center(
+                          child: Text(
+                            'Start scraping to preview fetched artwork & synopses.',
+                            style: TextStyle(color: Colors.white54),
+                          ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Text(
+                                  'Scraper Preview',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const Spacer(),
+                                const StatusChip(
+                                  'FETCHING SUCCEEDED',
+                                  Colors.greenAccent,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 14),
+                            Text(
+                              job.latest!.title,
+                              style: const TextStyle(
+                                fontSize: 26,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '${job.latest!.releaseYear} • ${job.latest!.developer}',
+                              style: const TextStyle(color: Colors.white60),
+                            ),
+                            const SizedBox(height: 12),
+                            Expanded(
+                              child: SingleChildScrollView(
+                                child: Text(
+                                  job.latest!.synopsis,
+                                  style: const TextStyle(
+                                    color: Colors.white70,
+                                    height: 1.4,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      )
-                    : Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const Text(
-                                'Scraper Preview',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              const Spacer(),
-                              const StatusChip(
-                                'FETCHING SUCCEEDED',
-                                Colors.greenAccent,
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 14),
-                          Text(
-                            _latest!.title,
-                            style: const TextStyle(
-                              fontSize: 26,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            '${_latest!.releaseYear} • ${_latest!.developer}',
-                            style: const TextStyle(color: Colors.white60),
-                          ),
-                          const SizedBox(height: 12),
-                          Expanded(
-                            child: SingleChildScrollView(
-                              child: Text(
-                                _latest!.synopsis,
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  height: 1.4,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                ),
               ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  void _toggleStart() {
+    final games = ref.read(allGamesStreamProvider).value ?? const <Game>[];
+    _toggleScrape(games);
   }
 }
