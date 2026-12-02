@@ -130,26 +130,31 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 48),
-                child: Row(
-                  children: [
-                    _StepPill(
-                      index: 1,
-                      label: 'Storage Access',
-                      active: _step >= 0,
-                    ),
-                    Expanded(child: _Connector(active: _step >= 1)),
-                    _StepPill(
-                      index: 2,
-                      label: 'ROMs Folder',
-                      active: _step >= 1,
-                    ),
-                    Expanded(child: _Connector(active: _step >= 2)),
-                    _StepPill(
-                      index: 3,
-                      label: 'Emulator Check',
-                      active: _step >= 2,
-                    ),
-                  ],
+                child: LayoutBuilder(
+                  builder: (context, c) => Row(
+                    children: [
+                      _StepPill(
+                        maxWidth: (c.maxWidth - 48) / 3,
+                        index: 1,
+                        label: 'Storage Access',
+                        active: _step >= 0,
+                      ),
+                      Expanded(child: _Connector(active: _step >= 1)),
+                      _StepPill(
+                        maxWidth: (c.maxWidth - 48) / 3,
+                        index: 2,
+                        label: 'ROMs Folder',
+                        active: _step >= 1,
+                      ),
+                      Expanded(child: _Connector(active: _step >= 2)),
+                      _StepPill(
+                        maxWidth: (c.maxWidth - 48) / 3,
+                        index: 3,
+                        label: 'Emulator Check',
+                        active: _step >= 2,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Expanded(
@@ -277,7 +282,9 @@ class _StepPill extends StatelessWidget {
   final int index;
   final String label;
   final bool active;
+  final double maxWidth;
   const _StepPill({
+    required this.maxWidth,
     required this.index,
     required this.label,
     required this.active,
@@ -286,6 +293,7 @@ class _StepPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: BoxConstraints(maxWidth: maxWidth),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: active
@@ -298,6 +306,8 @@ class _StepPill extends StatelessWidget {
       ),
       child: Text(
         '$index. $label',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w700,

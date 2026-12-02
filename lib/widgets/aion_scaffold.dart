@@ -93,7 +93,17 @@ class AionScaffold extends StatelessWidget {
                         ),
                       ),
                     ),
-                    ?trailing,
+                    if (trailing != null) ...[
+                      const SizedBox(width: 12),
+                      // Cap so long trailing content wraps instead of
+                      // overflowing the header Row on small screens.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: MediaQuery.sizeOf(context).width * 0.45,
+                        ),
+                        child: trailing,
+                      ),
+                    ],
                   ],
                 ),
               ),

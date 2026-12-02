@@ -95,30 +95,34 @@ class _ControllerMapperScreenState
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: Colors.white12),
                   ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.gamepad_rounded, size: 96, color: accent),
-                      const SizedBox(height: 16),
-                      const Text(
-                        'LIVE INPUT TESTER',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white54,
-                        ),
+                  child: Center(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.gamepad_rounded, size: 96, color: accent),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'LIVE INPUT TESTER',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white54,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            _lastKey,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: accent,
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 8),
-                      Text(
-                        _lastKey,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
-                          color: accent,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),

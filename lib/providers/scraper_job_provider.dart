@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../database/app_database.dart';
+import '../services/background_scrape.dart';
 import '../services/metadata_scraper_service.dart';
+import '../services/scrape_worker.dart';
 import 'app_providers.dart';
 
-/// Immutable snapshot of the background scrape job.
+/// Immutable snapshot of the scrape job shown by the UI.
 class ScraperJobState {
   final bool isRunning;
   final bool stopRequested;
@@ -43,17 +45,21 @@ class ScraperJobState {
   );
 }
 
-/// Runs the scrape loop independently of the UI so it survives navigation.
+/// Runs the scrape in-process for instant feedback and enqueues a durable
+/// WorkManager job as a fallback that survives process death. The fallback is
+/// cancelled once the in-process run finishes or is stopped by the user.
 class ScraperJobController extends Notifier<ScraperJobState> {
+  bool _stop = false;
+
   @override
   ScraperJobState build() => const ScraperJobState();
 
-  /// Scrape every game missing box art. No-op if already running or nothing to do.
   Future<void> start(List<Game> games) async {
     if (state.isRunning) return;
     final targets = games.where((g) => g.coverPath == null).toList();
     if (targets.isEmpty) return;
 
+    _stop = false;
     state = state.copyWith(
       isRunning: true,
       stopRequested: false,
@@ -64,40 +70,49 @@ class ScraperJobController extends Notifier<ScraperJobState> {
       latestGame: null,
     );
 
-    final scraper = ref.read(scraperServiceProvider);
+    // Durable fallback; cancelled when the in-process run settles.
+    final background = ref.read(backgroundScrapeServiceProvider);
+    try {
+      await background.start();
+    } catch (_) {
+      // Scheduling is best-effort; the in-process run still proceeds.
+    }
+
     final db = ref.read(databaseProvider);
+    final worker = ScrapeWorker(
+      database: db,
+      scraper: ref.read(scraperServiceProvider),
+      systems: await ref.read(systemsConfigProvider.future),
+      shouldStop: () => _stop,
+      onProgress: (p) {
+        state = state.copyWith(
+          processed: p.processed,
+          total: p.total,
+          current: p.current,
+          stopRequested: _stop,
+        );
+      },
+      onApplied: (candidate, game) {
+        state = state.copyWith(latest: candidate, latestGame: game);
+      },
+    );
 
     try {
-      for (final game in targets) {
-        if (state.stopRequested) break;
-        state = state.copyWith(current: game.title);
-
-        final candidates = await search(game.title, game.systemId);
-        if (state.stopRequested) break;
-
-        if (candidates.isNotEmpty) {
-          final best = candidates.first;
-          await scraper.applyCandidateToGame(
-            game: game,
-            candidate: best,
-            database: db,
-          );
-          if (!state.stopRequested) {
-            state = state.copyWith(latest: best, latestGame: game);
-          }
-        }
-        if (!state.stopRequested) {
-          state = state.copyWith(processed: state.processed + 1);
-        }
-      }
+      await worker.run();
     } finally {
+      _stop = false;
       state = state.copyWith(isRunning: false, stopRequested: false);
+      try {
+        await background.cancel();
+      } catch (_) {}
     }
   }
 
-  /// Request the loop to stop after the in-flight item.
   void stop() {
-    if (state.isRunning) state = state.copyWith(stopRequested: true);
+    if (!state.isRunning) return;
+    _stop = true;
+    state = state.copyWith(stopRequested: true);
+    ref.read(backgroundScrapeServiceProvider).cancel().catchError((_) {});
   }
 
   /// Preview update after a manual match.
@@ -105,49 +120,13 @@ class ScraperJobController extends Notifier<ScraperJobState> {
     state = state.copyWith(latest: candidate, latestGame: game);
   }
 
-  /// Query the enabled providers using the persisted scraper settings.
-  Future<List<ScrapeCandidate>> search(String title, String systemId) async {
-    final scraper = ref.read(scraperServiceProvider);
-    final db = ref.read(databaseProvider);
-    final results = <ScrapeCandidate>[];
-
-    final useScreenScraper =
-        (await db.getSetting('scrape_screenscraper')) == 'true';
-    final useTheGamesDb = (await db.getSetting('scrape_thegamesdb')) != 'false';
-
-    if (useScreenScraper) {
-      final creds = ScreenScraperCreds(
-        await db.getSetting('ss_devid') ?? '',
-        await db.getSetting('ss_devpassword') ?? '',
-        await db.getSetting('ss_user') ?? '',
-        await db.getSetting('ss_pass') ?? '',
-      );
-      final systems = await ref.read(systemsConfigProvider.future);
-      final ssId = systems
-          .where((s) => s.id == systemId)
-          .firstOrNull
-          ?.screenscraperId;
-      results.addAll(
-        await scraper.searchScreenScraper(
-          gameTitle: title,
-          screenscraperId: ssId,
-          creds: creds,
-        ),
-      );
-    }
-
-    if (useTheGamesDb) {
-      final key = await db.getSetting('tgdb_api_key');
-      results.addAll(
-        await scraper.searchCandidates(
-          gameTitle: title,
-          systemId: systemId,
-          apiKey: key,
-        ),
-      );
-    }
-
-    return results;
+  /// Query providers using the persisted scraper settings (manual match).
+  Future<List<ScrapeCandidate>> search(String title, String systemId) {
+    return ScrapeWorker(
+      database: ref.read(databaseProvider),
+      scraper: ref.read(scraperServiceProvider),
+      systems: ref.read(systemsConfigProvider).value ?? const [],
+    ).search(title, systemId);
   }
 }
 

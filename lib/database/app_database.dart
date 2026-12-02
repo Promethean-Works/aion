@@ -198,6 +198,11 @@ class AppDatabase extends _$AppDatabase {
     return row?.value;
   }
 
+  Stream<String?> watchSetting(String key) =>
+      (select(appSettings)..where((t) => t.key.equals(key))).watch().map(
+        (rows) => rows.isEmpty ? null : rows.first.value,
+      );
+
   Future<void> setSetting(String key, String value) async {
     await into(appSettings).insertOnConflictUpdate(
       AppSettingsCompanion(key: Value(key), value: Value(value)),

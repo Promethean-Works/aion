@@ -223,153 +223,173 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                           ),
                           const SizedBox(width: 48),
                           Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  game.title,
-                                  style: const TextStyle(
-                                    fontSize: 44,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                                const SizedBox(height: 14),
-                                Wrap(
-                                  spacing: 10,
-                                  runSpacing: 8,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: SingleChildScrollView(
+                                clipBehavior: Clip.none,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    _Chip(game.releaseYear),
-                                    _Chip(game.developer),
-                                    _Chip('Played ${game.playCount}x'),
-                                    if (system != null) _Chip(system.name),
-                                  ],
-                                ),
-                                const SizedBox(height: 18),
-                                Text(
-                                  game.synopsis,
-                                  maxLines: 6,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    height: 1.4,
-                                    color: Colors.white70,
-                                  ),
-                                ),
-                                if (_error != null) ...[
-                                  const SizedBox(height: 12),
-                                  Text(
-                                    _error!,
-                                    style: const TextStyle(
-                                      color: Colors.redAccent,
+                                    Text(
+                                      game.title,
+                                      maxLines: 3,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 44,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                     ),
-                                  ),
-                                ],
-                                if (findVideoSnap(game.filePath)
-                                    case final v?) ...[
-                                  const SizedBox(height: 14),
-                                  SizedBox(
-                                    height: 150,
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: VideoSnap(path: v),
+                                    const SizedBox(height: 14),
+                                    Wrap(
+                                      spacing: 10,
+                                      runSpacing: 8,
+                                      children: [
+                                        _Chip(game.releaseYear),
+                                        _Chip(game.developer),
+                                        _Chip('Played ${game.playCount}x'),
+                                        if (system != null) _Chip(system.name),
+                                      ],
                                     ),
-                                  ),
-                                ],
-                                const SizedBox(height: 22),
-                                Row(
-                                  children: [
-                                    GamepadFocusCard(
-                                      autofocus: true,
-                                      accentColor: accent,
-                                      borderRadius: BorderRadius.circular(30),
-                                      onActivate: () =>
-                                          _play(game, systems, emus),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 30,
-                                          vertical: 16,
+                                    const SizedBox(height: 18),
+                                    Text(
+                                      game.synopsis,
+                                      maxLines: 6,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 18,
+                                        height: 1.4,
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                    if (_error != null) ...[
+                                      const SizedBox(height: 12),
+                                      Text(
+                                        _error!,
+                                        style: const TextStyle(
+                                          color: Colors.redAccent,
                                         ),
-                                        color: const Color(0xFF0E2A47),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.play_arrow_rounded,
-                                              color: accent,
+                                      ),
+                                    ],
+                                    if (findVideoSnap(game.filePath)
+                                        case final v?) ...[
+                                      const SizedBox(height: 14),
+                                      SizedBox(
+                                        height: 150,
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: VideoSnap(path: v),
+                                        ),
+                                      ),
+                                    ],
+                                    const SizedBox(height: 22),
+                                    Wrap(
+                                      spacing: 14,
+                                      runSpacing: 12,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: [
+                                        GamepadFocusCard(
+                                          autofocus: true,
+                                          accentColor: accent,
+                                          borderRadius: BorderRadius.circular(
+                                            30,
+                                          ),
+                                          onActivate: () =>
+                                              _play(game, systems, emus),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 30,
+                                              vertical: 16,
                                             ),
-                                            SizedBox(width: 8),
-                                            Text(
-                                              'Play Game',
-                                              style: TextStyle(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.w700,
+                                            color: const Color(0xFF0E2A47),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                Icon(
+                                                  Icons.play_arrow_rounded,
+                                                  color: accent,
+                                                ),
+                                                SizedBox(width: 8),
+                                                Text(
+                                                  'Play Game',
+                                                  style: TextStyle(
+                                                    fontSize: 20,
+                                                    fontWeight: FontWeight.w700,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                        GamepadFocusCard(
+                                          accentColor: accent,
+                                          borderRadius: BorderRadius.circular(
+                                            30,
+                                          ),
+                                          onActivate: () =>
+                                              _cycleEmulator(game, emus, emu),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 26,
+                                              vertical: 16,
+                                            ),
+                                            color: context.aion.cardAlt,
+                                            child: Text(
+                                              emu?.displayName ?? 'No emulator',
+                                              style: const TextStyle(
+                                                fontSize: 18,
                                               ),
                                             ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 14),
-                                    GamepadFocusCard(
-                                      accentColor: accent,
-                                      borderRadius: BorderRadius.circular(30),
-                                      onActivate: () =>
-                                          _cycleEmulator(game, emus, emu),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 26,
-                                          vertical: 16,
-                                        ),
-                                        color: context.aion.cardAlt,
-                                        child: Text(
-                                          emu?.displayName ?? 'No emulator',
-                                          style: const TextStyle(fontSize: 18),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 14),
-                                    GamepadFocusCard(
-                                      accentColor: accent,
-                                      borderRadius: BorderRadius.circular(30),
-                                      onActivate: () => db.toggleFavorite(
-                                        game.id,
-                                        game.isFavorite,
-                                      ),
-                                      child: Container(
-                                        padding: const EdgeInsets.all(16),
-                                        color: context.aion.cardAlt,
-                                        child: Icon(
-                                          game.isFavorite
-                                              ? Icons.favorite
-                                              : Icons.favorite_border,
-                                          color: game.isFavorite
-                                              ? Colors.pinkAccent
-                                              : Colors.white70,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 14),
-                                    GamepadFocusCard(
-                                      accentColor: accent,
-                                      borderRadius: BorderRadius.circular(30),
-                                      onActivate: () =>
-                                          showAddToCollectionDialog(
-                                            context,
-                                            ref,
-                                            game,
                                           ),
-                                      child: Container(
-                                        padding: const EdgeInsets.all(16),
-                                        color: context.aion.cardAlt,
-                                        child: const Icon(
-                                          Icons.playlist_add,
-                                          color: Colors.white70,
                                         ),
-                                      ),
+                                        GamepadFocusCard(
+                                          accentColor: accent,
+                                          borderRadius: BorderRadius.circular(
+                                            30,
+                                          ),
+                                          onActivate: () => db.toggleFavorite(
+                                            game.id,
+                                            game.isFavorite,
+                                          ),
+                                          child: Container(
+                                            padding: const EdgeInsets.all(16),
+                                            color: context.aion.cardAlt,
+                                            child: Icon(
+                                              game.isFavorite
+                                                  ? Icons.favorite
+                                                  : Icons.favorite_border,
+                                              color: game.isFavorite
+                                                  ? Colors.pinkAccent
+                                                  : Colors.white70,
+                                            ),
+                                          ),
+                                        ),
+                                        GamepadFocusCard(
+                                          accentColor: accent,
+                                          borderRadius: BorderRadius.circular(
+                                            30,
+                                          ),
+                                          onActivate: () =>
+                                              showAddToCollectionDialog(
+                                                context,
+                                                ref,
+                                                game,
+                                              ),
+                                          child: Container(
+                                            padding: const EdgeInsets.all(16),
+                                            color: context.aion.cardAlt,
+                                            child: const Icon(
+                                              Icons.playlist_add,
+                                              color: Colors.white70,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
-                              ],
+                              ),
                             ),
                           ),
                         ],

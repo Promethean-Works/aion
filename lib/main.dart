@@ -1,11 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:workmanager/workmanager.dart';
 
 import 'providers/app_providers.dart';
 import 'screens/library_home_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/audio_service.dart';
+import 'services/background_scrape.dart';
+
 import 'theme/aion_theme.dart';
 
 void main() {
@@ -16,6 +19,7 @@ void main() {
   ]);
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   AudioService.instance.init();
+  Workmanager().initialize(callbackDispatcher);
   runApp(const ProviderScope(child: AionApp()));
 }
 
