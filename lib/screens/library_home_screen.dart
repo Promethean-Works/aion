@@ -24,6 +24,27 @@ class LibraryHomeScreen extends ConsumerStatefulWidget {
 
 class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
   final _appsKey = GlobalKey<AndroidAppsViewState>();
+  final _searchController = TextEditingController();
+  final _searchFocus = FocusNode();
+  bool _searching = false;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  void _toggleSearch() {
+    setState(() => _searching = !_searching);
+    if (_searching) {
+      _searchFocus.requestFocus();
+    } else {
+      _searchController.clear();
+      ref.read(searchQueryProvider.notifier).state = '';
+      FocusScope.of(context).unfocus();
+    }
+  }
 
   List<String?> _tabIds(List<SystemConfig> systems) => [
     null,
@@ -71,6 +92,7 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
               .push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
       const SingleActivator(LogicalKeyboardKey.gameButtonY): () =>
           _appsKey.currentState?.openInfo(),
+      const SingleActivator(LogicalKeyboardKey.gameButtonX): _toggleSearch,
     };
 
     return CallbackShortcuts(
@@ -91,13 +113,10 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                         color: Colors.white70,
                       ),
                       const SizedBox(width: 10),
-                      const Text(
-                        'AION',
-                        style: TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1,
-                        ),
+                      Image.asset(
+                        'assets/images/aion-wordmark.png',
+                        height: 21,
+                        color: Colors.white,
                       ),
                       const SizedBox(width: 28),
                       Expanded(
@@ -119,6 +138,32 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                         ),
                       ),
                       const SizedBox(width: 16),
+                      if (_searching && !isApps)
+                        SizedBox(
+                          width: 220,
+                          child: TextField(
+                            controller: _searchController,
+                            focusNode: _searchFocus,
+                            decoration: const InputDecoration(
+                              hintText: 'Search games',
+                              isDense: true,
+                              border: InputBorder.none,
+                            ),
+                            onChanged: (v) =>
+                                ref.read(searchQueryProvider.notifier).state =
+                                    v,
+                          ),
+                        ),
+                      if (!isApps)
+                        IconButton(
+                          tooltip: _searching ? 'Close search' : 'Search',
+                          icon: Icon(
+                            _searching ? Icons.close : Icons.search,
+                            color: Colors.white70,
+                          ),
+                          onPressed: _toggleSearch,
+                        ),
+                      const SizedBox(width: 10),
                       const Icon(Icons.wifi, color: Colors.white70),
                       const SizedBox(width: 10),
                       const Icon(Icons.battery_5_bar, color: Colors.white70),
@@ -137,10 +182,12 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                               const Center(child: CircularProgressIndicator()),
                           error: (e, _) => Center(child: Text('Error: $e')),
                           data: (games) => games.isEmpty
-                              ? const Center(
+                              ? Center(
                                   child: Text(
-                                    'No games found. Press START → Settings to scan your ROMs folder.',
-                                    style: TextStyle(
+                                    _searchController.text.isNotEmpty
+                                        ? 'No games match "${_searchController.text}".'
+                                        : 'No games found. Press START → Settings to scan your ROMs folder.',
+                                    style: const TextStyle(
                                       color: Colors.white54,
                                       fontSize: 16,
                                     ),
@@ -174,6 +221,7 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                       buttonLabel: 'Y',
                       actionLabel: isApps ? 'App Info' : 'Quick Options',
                     ),
+                    const LegendPrompt(buttonLabel: 'X', actionLabel: 'Search'),
                     const LegendPrompt(
                       buttonLabel: 'SELECT',
                       actionLabel: 'Menu',

@@ -72,13 +72,10 @@ class AionScaffold extends StatelessWidget {
                       ),
                       const SizedBox(width: 16),
                     ],
-                    const Text(
-                      'AION',
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
-                      ),
+                    Image.asset(
+                      'assets/images/aion-wordmark.png',
+                      height: 18,
+                      color: Colors.white,
                     ),
                     const SizedBox(width: 14),
                     Container(width: 1, height: 26, color: Colors.white24),

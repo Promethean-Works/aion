@@ -243,13 +243,10 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                     padding: const EdgeInsets.fromLTRB(28, 16, 28, 0),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(
-                        'AION',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: 1,
-                        ),
+                      child: Image.asset(
+                        'assets/images/aion-wordmark.png',
+                        height: 18,
+                        color: Colors.white,
                       ),
                     ),
                   ),

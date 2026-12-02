@@ -112,6 +112,17 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
     });
   }
 
+  Future<void> _downloadRetroArch() async {
+    try {
+      await ref.read(launcherServiceProvider).openRetroArchDirectDownload();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open the download page: $e')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final accent = Theme.of(context).colorScheme.primary;
@@ -203,6 +214,61 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
               flex: 5,
               child: ListView(
                 children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: accent.withValues(alpha: 0.35),
+                        ),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(Icons.info_outline_rounded, color: accent),
+                          const SizedBox(width: 12),
+                          const Expanded(
+                            child: Text(
+                              'RetroArch from Google Play can only read its own '
+                              'folders, so Aion copies each ROM there before '
+                              'launching. The build from retroarch.com can read '
+                              'your ROM folder directly (no copy, and disc '
+                              'images work). Either way, install each core '
+                              'below in RetroArch > Online Updater > Core '
+                              'Downloader; a missing core shows a black screen.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: GamepadFocusCard(
+                      accentColor: accent,
+                      onActivate: _downloadRetroArch,
+                      child: ListTile(
+                        leading: Icon(Icons.download_rounded, color: accent),
+                        title: const Text(
+                          'Download RetroArch (retroarch.com build)',
+                          style: TextStyle(fontSize: 15),
+                        ),
+                        subtitle: const Text(
+                          'Opens the APK download. Uninstall the Play Store '
+                          'RetroArch first (its cores, config and saves are '
+                          'removed with it).',
+                          style: TextStyle(color: Colors.white54),
+                        ),
+                      ),
+                    ),
+                  ),
                   const SectionLabel('Configured Libretro cores (.so)'),
                   for (final core in cores)
                     Padding(

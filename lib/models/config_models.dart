@@ -48,6 +48,10 @@ class EmulatorProfile {
   final String intentAction;
   final bool useDataUri;
 
+  /// True when the emulator/core opens `.zip` ROMs itself, so Aion passes the
+  /// archive through instead of extracting it first.
+  final bool readsZip;
+
   /// Optional explicit activity class (e.g. `xyz.aethersx2.android.EmulationActivity`).
   final String? activity;
   final Map<String, dynamic> extras;
@@ -62,6 +66,7 @@ class EmulatorProfile {
     required this.packageName,
     required this.intentAction,
     required this.useDataUri,
+    this.readsZip = false,
     this.activity,
     this.extras = const {},
     this.downloadUrl,
@@ -74,6 +79,7 @@ class EmulatorProfile {
     packageName: j['packageName'] as String,
     intentAction: j['intentAction'] as String,
     useDataUri: j['useDataUri'] as bool? ?? false,
+    readsZip: j['readsZip'] as bool? ?? false,
     activity: j['activity'] as String?,
     extras: Map<String, dynamic>.from(j['extras'] as Map? ?? {}),
     downloadUrl: j['downloadUrl'] as String?,

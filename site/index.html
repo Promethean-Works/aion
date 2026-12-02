@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aion: a controller-first game launcher for your retro library</title>
+<meta name="description" content="Aion is a controller-first Android launcher for your emulated game library. It scrapes covers, manages cores and BIOS files, and lets you pick the emulator per system or per game.">
+<meta property="og:title" content="Aion: every game, one launcher">
+<meta property="og:description" content="Controller-first Android game launcher with covers, metadata, per-game emulator choice, achievements and save sync.">
+<meta property="og:image" content="assets/library.png">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28"><svg class="wordmark" viewBox="0 0 1020 290" role="img" aria-label="AION" fill="currentColor" fill-rule="evenodd"><path d="M553.0 289.4C487.9 281.4 444.0 242.6 430.2 181.0C426.8 165.8 426.3 128.4 429.3 113.5C441.7 52.5 485.5 10.7 546.5 1.5C566.5 -1.5 596.0 0.0 615.0 5.1C666.5 18.7 703.3 58.7 713.4 112.0C729.5 196.7 683.6 270.9 605.0 287.2C595.8 289.1 562.3 290.5 553.0 289.4ZM940.0 265.2C930.8 253.3 898.0 210.4 867.0 170.0L810.5 96.6L810.2 117.1C810.1 128.4 810.3 162.0 810.8 191.7C811.7 254.1 810.7 248.5 822.8 254.8C827.2 257.1 831.1 259.7 831.4 260.6C831.7 261.4 832.0 267.3 832.0 273.6L832.0 285.0L787.0 285.0L742.0 285.0L742.0 272.7C742.0 258.6 741.7 259.1 751.5 254.2C761.1 249.4 761.2 249.2 762.1 232.2C763.4 206.4 764.2 88.5 763.2 66.3C762.1 41.4 762.2 41.8 751.9 36.4C742.6 31.5 742.3 30.8 741.8 17.0L741.5 5.5L778.6 5.2L815.6 5.0L818.2 7.7C820.5 10.2 906.4 123.2 938.0 165.2C944.9 174.4 950.7 181.9 951.0 181.9C951.3 182.0 951.4 172.9 951.3 161.8C951.1 150.6 950.9 119.9 950.7 93.5C950.4 38.1 951.0 41.5 941.1 36.8C929.9 31.4 930.0 31.6 930.0 17.3L930.0 5.0L975.0 5.0L1020.0 5.0L1020.0 17.2C1020.0 24.0 1019.6 30.0 1019.2 30.7C1018.8 31.3 1015.0 33.4 1010.8 35.3C999.2 40.6 999.6 39.4 998.8 72.0C998.5 87.1 998.1 141.7 998.1 193.2L998.0 287.0L977.2 286.9L956.5 286.9L940.0 265.2ZM0.0 272.5C0.0 258.3 -0.6 259.4 10.0 254.2C21.6 248.5 18.2 255.7 62.1 142.0C72.0 116.4 84.6 84.0 90.1 70.0C95.5 56.0 100.0 43.5 100.0 42.3C100.0 40.5 98.3 39.2 91.8 35.8L83.5 31.5L83.2 18.4L82.9 5.3L116.7 4.6C135.3 4.3 153.5 3.7 157.1 3.4C163.5 2.8 163.8 2.9 164.5 5.1C165.9 9.4 249.1 221.4 255.5 236.8C260.2 248.1 261.7 249.8 271.8 255.0L280.5 259.5L280.8 272.2L281.1 285.0L229.6 285.0L178.2 285.0L177.5 276.8C177.1 272.2 177.0 266.5 177.2 264.0C177.5 259.1 178.0 258.8 189.8 253.7C192.5 252.5 194.0 251.2 194.0 250.1C194.0 248.0 179.2 204.9 178.1 203.7C177.7 203.3 156.9 202.8 131.8 202.5L86.3 202.1L78.1 225.3C72.5 241.1 70.1 249.0 70.7 250.0C71.2 250.8 75.0 253.3 79.3 255.4C83.5 257.5 87.2 260.0 87.5 260.8C87.8 261.6 87.8 267.4 87.4 273.7L86.7 285.0L43.4 285.0L0.0 285.0L0.0 272.5ZM300.2 271.8L300.5 258.5L308.4 254.5C312.7 252.3 317.0 249.4 317.9 248.1C320.2 244.6 320.4 46.9 318.1 42.7C317.3 41.2 313.5 38.4 308.6 35.8L300.5 31.5L300.2 18.2L299.9 5.0L350.2 5.2L400.5 5.5L400.8 16.5C401.2 31.8 401.4 31.4 391.7 35.9C385.2 38.8 383.1 40.3 382.2 42.6C381.3 44.8 381.0 69.7 381.2 146.1C381.5 261.3 380.3 248.6 391.5 254.2C401.3 259.1 401.0 258.6 401.0 272.7L401.0 285.0L350.5 285.0L299.9 285.0L300.2 271.8ZM591.5 247.5C613.6 241.9 633.7 221.9 643.1 196.1C652.8 169.2 653.4 129.5 644.3 100.6C634.7 69.8 613.4 47.8 588.0 42.4C577.6 40.2 559.1 41.0 549.5 44.0C524.8 51.7 505.2 74.2 497.5 103.7C490.8 129.5 491.6 164.1 499.6 189.5C513.8 234.5 550.7 257.8 591.5 247.5ZM162.7 161.8C161.3 155.2 132.5 78.1 131.9 79.2C131.3 80.4 115.3 124.3 105.1 152.8L101.1 164.0L132.1 164.0L163.2 164.0L162.7 161.8Z"/></svg></a>
+  <a class="l" href="#features">Features</a>
+  <a class="l" href="#myth">The name</a>
+  <a class="l" href="#faq">FAQ</a>
+  <a class="l" href="#support">Support</a>
+  <a class="btn sm" href="https://github.com/Promethean-Works/aion">GitHub</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <picture class="mark"><source srcset="assets/aion-logo-light.png" media="(prefers-color-scheme: dark)"><img src="assets/aion-logo-dark.png" alt="Aion logo: an ouroboros around the word AION" width="160" height="160"></picture>
+  <h1>Every game.<br><em>One endless library.</em></h1>
+  <p class="lead">Aion is a controller-first launcher for the games you emulate on Android. Covers and metadata fetched for you, the right emulator for every system, and nothing to tap that a gamepad can't reach.</p>
+  <div class="cta">
+    <a class="btn" href="#features">See what it does</a>
+    <a class="btn ghost" href="https://github.com/Promethean-Works/aion">View on GitHub</a>
+  </div>
+  <div class="badges">In development · Android · Built with Flutter</div>
+  <div class="shot"><img src="assets/library.png" alt="The Aion library: a grid of game covers, system tabs along the top and controller hints along the bottom" width="1920" height="1080"></div>
+</div></div>
+
+<section id="why"><div class="wrap">
+  <h2>Built for the couch and the handheld</h2>
+  <p class="sub">Your ROMs, your emulators, your rules. Aion sits in front of them and makes the whole collection feel like one console.</p>
+  <div class="grid">
+    <div class="card"><h3>Controller first</h3><p>Switch systems with the shoulder buttons, open details with A, quick options with Y. Hints stay on screen.</p></div>
+    <div class="card"><h3>Bring your own emulators</h3><p>Choose the emulator or core per system, or override it for a single game.</p></div>
+    <div class="card"><h3>Your files stay yours</h3><p>Covers and metadata are saved next to your ROMs, so the library survives a reinstall.</p></div>
+    <div class="card"><h3>Make it yours</h3><p>Several base themes and a choice of accent colors, changed live.</p></div>
+  </div>
+</div></section>
+
+<section id="features" class="alt"><div class="wrap">
+  <h2>Everything around the game</h2>
+  <p class="sub">The chores that come with a big retro collection, handled in one place.</p>
+
+  <div class="feature">
+    <div class="text">
+      <h3>Pick the emulator, per system or per game</h3>
+      <p>Each system has a default emulator. When one game runs better elsewhere, change it for that game only.</p>
+      <ul><li>Per-system and per-game overrides</li><li>Android apps live in the same library</li><li>Favorites and collections</li></ul>
+    </div>
+    <div class="shot"><img src="assets/game-detail.png" alt="A game's detail screen" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature flip">
+    <div class="text">
+      <h3>Cores and BIOS, sorted out</h3>
+      <p>See which cores and BIOS files each system needs, and which ones you already have, before a game fails to start.</p>
+    </div>
+    <div class="shot"><img src="assets/cores.png" alt="The core and BIOS manager" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature">
+    <div class="text">
+      <h3>Covers and metadata, scraped in the background</h3>
+      <p>The scraper runs as a background job, keeps going if a cover fails to download, and saves its results in your ROM folder.</p>
+    </div>
+    <div class="shot"><img src="assets/scraper.png" alt="The scraper screen" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature flip">
+    <div class="text">
+      <h3>Your look, live</h3>
+      <p>Midnight, OLED black, slate, violet and green base themes, with accent colors from cyan to crimson.</p>
+    </div>
+    <div class="shot"><img src="assets/appearance.png" alt="The appearance settings" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature">
+    <div class="text">
+      <h3>Collections that build themselves</h3>
+      <p>Favorites, recently played and a never-played backlog are ready from day one. Make your own playlists on top, all navigable from the gamepad.</p>
+    </div>
+    <div class="shot"><img src="assets/collections.png" alt="The Collections screen with Favorites, Recently Played, Backlog and a custom collection" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature flip">
+    <div class="text">
+      <h3>RetroAchievements and your stats</h3>
+      <p>Connect your RetroAchievements profile to sync your progress, and see total launches, mastered games and indexed titles at a glance.</p>
+    </div>
+    <div class="shot"><img src="assets/achievements.png" alt="The achievements and stats screen" loading="lazy" width="1920" height="1080"></div>
+  </div>
+
+  <div class="feature">
+    <div class="text">
+      <h3>Back up your saves to your own server</h3>
+      <p>Point Aion at a WebDAV server and push emulator save folders (RetroArch, PPSSPP, Dolphin and more) as a zip with one button.</p>
+    </div>
+    <div class="shot"><img src="assets/save-sync.png" alt="The cloud save and state sync screen" loading="lazy" width="1920" height="1080"></div>
+  </div>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <h2>And the rest</h2>
+  <p class="sub">The pieces that make it feel finished.</p>
+  <div class="grid">
+    <div class="card"><h3>Controller mapper</h3><p>Map buttons to match your pad.</p></div>
+    <div class="card"><h3>Folder mapping</h3><p>Tell Aion which folders hold which systems.</p></div>
+    <div class="card"><h3>Storage access</h3><p>Grant folder access through Android's storage framework.</p></div>
+    <div class="card"><h3>Guided setup</h3><p>An onboarding flow takes you from empty to playing.</p></div>
+  </div>
+</div></section>
+
+<section id="myth" class="alt"><div class="wrap">
+  <div class="myth">
+    <div>
+      <div class="meander" aria-hidden="true"></div>
+      <h2>Why "Aion"?</h2>
+      <p>In Greek myth, Aion is the god of unbounded, cyclical time: the age that never ends and always comes back around. He is drawn as a youth standing inside a ring, or as the serpent that bites its own tail.</p>
+      <p>That is what a game library is. You finish a game and, a few years later, start it again. The logo is that serpent, closed into a ring around the name.</p>
+    </div>
+    <picture class="art"><source srcset="assets/aion-logo-light.png" media="(prefers-color-scheme: dark)"><img src="assets/aion-logo-dark.png" alt="The Aion logo: an ouroboros around the word AION" width="340" height="340"></picture>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Does Aion include games or BIOS files?</summary><p>No. Bring your own legally obtained files. Aion organizes and launches them.</p></details>
+  <details><summary>Does it include emulators?</summary><p>No. Aion launches the emulators you have installed and helps you manage cores and BIOS files.</p></details>
+  <details><summary>Where do I get it?</summary><p>Aion is in development and has no public release yet. Follow the <a href="https://github.com/Promethean-Works/aion">GitHub repository</a> for news.</p></details>
+</div></section>
+
+<section id="support" class="alt support"><div class="wrap">
+  <h2>Support the work</h2>
+  <p class="sub">If Aion saves you time, a pizza helps keep the fire lit.</p>
+  <a class="bmc" href="https://buymeacoffee.com/prometheanworks" rel="noopener"><span aria-hidden="true">🍕</span> Buy me a pizza</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Aion, by <a href="https://promethean-works.github.io/website/">Promethean Works</a>.</span>
+  <span><a href="https://github.com/Promethean-Works/aion">GitHub</a> · <a href="https://promethean-works.github.io/athena/">Athena</a> · <a href="https://promethean-works.github.io/website/">Promethean Works</a></span>
+</div></footer>
+</body>
+</html>
