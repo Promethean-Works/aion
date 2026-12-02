@@ -119,15 +119,20 @@ class ScrapeWorker {
         ),
       );
 
-      final candidates = await search(game.title, game.systemId);
-      if (candidates.isNotEmpty) {
-        final best = candidates.first;
-        await scraper.applyCandidateToGame(
-          game: game,
-          candidate: best,
-          database: database,
-        );
-        onApplied?.call(best, game);
+      // One bad item (network drop, etc.) must not abort the whole batch.
+      try {
+        final candidates = await search(game.title, game.systemId);
+        if (candidates.isNotEmpty) {
+          final best = candidates.first;
+          await scraper.applyCandidateToGame(
+            game: game,
+            candidate: best,
+            database: database,
+          );
+          onApplied?.call(best, game);
+        }
+      } on Exception {
+        // Skipped; it still has no cover so the next run retries it.
       }
       processed++;
 

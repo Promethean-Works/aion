@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -174,6 +175,26 @@ class MetadataScraperService {
     }
   }
 
+  /// Downloads cover art, retrying once on network errors. Returns null when
+  /// it still fails so the caller can keep the metadata and leave the cover
+  /// empty (it is retried on the next scrape).
+  Future<http.Response?> _downloadCover(String url) async {
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        return await http
+            .get(Uri.parse(url))
+            .timeout(const Duration(seconds: 20));
+      } on http.ClientException {
+        // retry
+      } on SocketException {
+        // retry
+      } on TimeoutException {
+        // retry
+      }
+    }
+    return null;
+  }
+
   Future<void> applyCandidateToGame({
     required Game game,
     required ScrapeCandidate candidate,
@@ -184,8 +205,8 @@ class MetadataScraperService {
     final media = LibraryMediaService();
 
     if (candidate.boxArtUrl != null) {
-      final resp = await http.get(Uri.parse(candidate.boxArtUrl!));
-      if (resp.statusCode == 200) {
+      final resp = await _downloadCover(candidate.boxArtUrl!);
+      if (resp != null && resp.statusCode == 200) {
         // Prefer the ROM root so the cover survives an app reinstall.
         savedCoverPath = root == null
             ? null
