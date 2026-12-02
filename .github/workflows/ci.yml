@@ -1,6 +1,6 @@
 name: CI
 
-# Reports the `ci-ok` and `pr-title` checks required by the main branch ruleset.
+# Reports the `ci-ok` check required by the main branch ruleset (`pr-title` lives in pr-title.yml).
 on:
   pull_request:
   merge_group:
@@ -39,18 +39,3 @@ jobs:
         env:
           RESULT: ${{ needs.analyze-and-test.result }}
         run: test "$RESULT" = "success"
-
-  pr-title:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require a conventional commit title
-        env:
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          pattern='^(feat|fix|docs|chore|refactor|test|style|perf|build|ci|revert)(\([a-z0-9._-]+\))?!?: .+'
-          if ! printf '%s' "$TITLE" | grep -Eq "$pattern"; then
-            echo "PR title must look like 'type(scope): summary', e.g. 'feat(library): add folder scan'."
-            echo "Got: $TITLE"
-            exit 1
-          fi
