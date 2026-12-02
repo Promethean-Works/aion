@@ -1,12 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:installed_apps/installed_apps.dart';
+
 import '../widgets/gamepad_focus_card.dart';
 
 /// Grid of launchable Android apps; embedded in the library as the "Android Apps" tab.
 class AndroidAppsView extends StatefulWidget {
   final int columns;
   final Color accent;
-  const AndroidAppsView({super.key, this.columns = 5, this.accent = const Color(0xFF38BDF8)});
+  const AndroidAppsView({
+    super.key,
+    this.columns = 5,
+    this.accent = const Color(0xFF38BDF8),
+  });
 
   @override
   State<AndroidAppsView> createState() => AndroidAppsViewState();
@@ -34,10 +39,12 @@ class AndroidAppsViewState extends State<AndroidAppsView> {
       detectPlatformType: false,
     );
     apps.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-    if (mounted) setState(() {
-      _apps = apps;
-      _loading = false;
-    });
+    if (mounted) {
+      setState(() {
+        _apps = apps;
+        _loading = false;
+      });
+    }
   }
 
   void openInfo() {
@@ -49,7 +56,12 @@ class AndroidAppsViewState extends State<AndroidAppsView> {
   Widget build(BuildContext context) {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_apps.isEmpty) {
-      return const Center(child: Text('No launchable apps found.', style: TextStyle(color: Colors.white54)));
+      return const Center(
+        child: Text(
+          'No launchable apps found.',
+          style: TextStyle(color: Colors.white54),
+        ),
+      );
     }
     return GridView.builder(
       padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
@@ -85,8 +97,12 @@ class AndroidAppsViewState extends State<AndroidAppsView> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(app.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 15)),
+                  Text(
+                    app.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 15),
+                  ),
                 ],
               ),
             ),
