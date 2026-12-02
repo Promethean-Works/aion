@@ -1,0 +1,56 @@
+name: CI
+
+# Reports the `ci-ok` and `pr-title` checks required by the main branch ruleset.
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      # Golden screenshots are rendered on the developers' machines and are not
+      # pixel-identical on Linux, so they are excluded here.
+      - run: flutter test --exclude-tags golden_test
+
+  # Single stable check name for the branch ruleset to require.
+  ci-ok:
+    if: always()
+    needs: [analyze-and-test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI job to succeed
+        env:
+          RESULT: ${{ needs.analyze-and-test.result }}
+        run: test "$RESULT" = "success"
+
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a conventional commit title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|chore|refactor|test|style|perf|build|ci|revert)(\([a-z0-9._-]+\))?!?: .+'
+          if ! printf '%s' "$TITLE" | grep -Eq "$pattern"; then
+            echo "PR title must look like 'type(scope): summary', e.g. 'feat(library): add folder scan'."
+            echo "Got: $TITLE"
+            exit 1
+          fi
