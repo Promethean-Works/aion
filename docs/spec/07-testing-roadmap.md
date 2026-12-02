@@ -1,10 +1,12 @@
 # 07 — Testing, Known Issues, Roadmap
 
 ## Golden screenshot suite (`test/golden_screenshots_test.dart`)
-Mounts each screen at 1920x1080 @1.0 DPR inside a `ProviderScope` with overrides (`systemsConfigProvider`, `emulatorsConfigProvider`,
-`emulatorInstallStatusProvider`, `allGamesStreamProvider`, `rootRomPathProvider`) and `ThemeData.dark(useMaterial3: true)`;
-`matchesGoldenFile('goldens/NN_name.png')`. Update with `flutter test --update-goldens`. Mock data: 4 systems, 2 emulators, 2 games
-(Shadow of the Colossus PS2 fav/4 plays; Metroid Prime GC).
+Uses the [`golden_test`](https://pub.dev/packages/golden_test) package. `test/flutter_test_config.dart` sets a 1920x1080 @1.0 DPR
+landscape device, English only, the app's real `buildAionTheme()` (dark only) and the Material icon font. Each screen is one `goldenTest`
+wrapped in a `ProviderScope` with the overrides from `test/test_support.dart` (stub DB, systems/emulators config, install status).
+Images are written to `test/goldens/screens/en/dark/<Screen name>.png`. Update with `flutter test --update-goldens`; run only the
+visual suite with `--tags golden_test`. Failure diffs go to `**/goldens/**/failures/` (gitignored).
+Agent skills for writing more goldens are installed in `.claude/skills/` (`dart run skills@ get --all` to refresh).
 Caveats: screens touching real `AppDatabase` (BIOS, SaveSync, Achievements) need the `databaseProvider` overridden with an in-memory DB.
 
 ## Known issues in the source spec (fix while building)
@@ -31,6 +33,6 @@ Implemented beyond the original 14 screens: custom collections (DB schema v2, cr
 scraper manual match + API-key dialog + ScreenScraper provider (needs dev credentials; unverified live),
 UI sound effects (synthesised WAV) + optional BGM with lifecycle pause, pre-launch `.zip` extraction
 (7z/rar NOT supported by `archive`), video snaps (`<sys>/media/videos/<rom>.mp4`), folder-mapping screen,
-explicit emulator activity names, golden suite (`test/goldens/`, fonts loaded from the Flutter SDK).
+explicit emulator activity names, golden suite (`golden_test`, `test/goldens/`).
 Still not possible in pure Dart: device reboot/sleep (menu links to Android Settings instead).
 Tests use `test/test_support.dart` (stub DB + config read from disk) because sqlite/asset IO stalls under FakeAsync.

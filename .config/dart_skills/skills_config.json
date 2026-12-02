@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "installations": {
+    "claude": {
+      "package:golden_test": {
+        "skills": [
+          {
+            "name": "golden_test-widget",
+            "installedAt": "2026-12-02T12:51:03.073611Z",
+            "contentHash": "qNZNegx9us/yrWtO6KMVUQ==",
+            "path": "skills/golden_test-widget"
+          },
+          {
+            "name": "golden_test-route",
+            "installedAt": "2026-12-02T12:51:03.075903Z",
+            "contentHash": "Ngh+yK9quEAht9dJszU18w==",
+            "path": "skills/golden_test-route"
+          },
+          {
+            "name": "golden_test-setup",
+            "installedAt": "2026-12-02T12:51:03.077770Z",
+            "contentHash": "Dm/j6unbOHChRq/nAnTU2w==",
+            "path": "skills/golden_test-setup"
+          }
+        ]
+      }
+    }
+  }
+}

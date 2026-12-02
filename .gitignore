@@ -52,3 +52,4 @@ CLAUDE.local.md
 
 # Flutter golden test failure output
 test/failures/
+**/goldens/**/failures/
