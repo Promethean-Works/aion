@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aion documentation</title>
+<meta name="description" content="Documentation for Aion, the controller-first Android launcher for emulated games: setup, user guide, controls, configuration, development and troubleshooting.">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28"><svg class="wordmark" viewBox="0 0 1020 290" role="img" aria-label="AION" fill="currentColor" fill-rule="evenodd"><path d="M553.0 289.4C487.9 281.4 444.0 242.6 430.2 181.0C426.8 165.8 426.3 128.4 429.3 113.5C441.7 52.5 485.5 10.7 546.5 1.5C566.5 -1.5 596.0 0.0 615.0 5.1C666.5 18.7 703.3 58.7 713.4 112.0C729.5 196.7 683.6 270.9 605.0 287.2C595.8 289.1 562.3 290.5 553.0 289.4ZM940.0 265.2C930.8 253.3 898.0 210.4 867.0 170.0L810.5 96.6L810.2 117.1C810.1 128.4 810.3 162.0 810.8 191.7C811.7 254.1 810.7 248.5 822.8 254.8C827.2 257.1 831.1 259.7 831.4 260.6C831.7 261.4 832.0 267.3 832.0 273.6L832.0 285.0L787.0 285.0L742.0 285.0L742.0 272.7C742.0 258.6 741.7 259.1 751.5 254.2C761.1 249.4 761.2 249.2 762.1 232.2C763.4 206.4 764.2 88.5 763.2 66.3C762.1 41.4 762.2 41.8 751.9 36.4C742.6 31.5 742.3 30.8 741.8 17.0L741.5 5.5L778.6 5.2L815.6 5.0L818.2 7.7C820.5 10.2 906.4 123.2 938.0 165.2C944.9 174.4 950.7 181.9 951.0 181.9C951.3 182.0 951.4 172.9 951.3 161.8C951.1 150.6 950.9 119.9 950.7 93.5C950.4 38.1 951.0 41.5 941.1 36.8C929.9 31.4 930.0 31.6 930.0 17.3L930.0 5.0L975.0 5.0L1020.0 5.0L1020.0 17.2C1020.0 24.0 1019.6 30.0 1019.2 30.7C1018.8 31.3 1015.0 33.4 1010.8 35.3C999.2 40.6 999.6 39.4 998.8 72.0C998.5 87.1 998.1 141.7 998.1 193.2L998.0 287.0L977.2 286.9L956.5 286.9L940.0 265.2ZM0.0 272.5C0.0 258.3 -0.6 259.4 10.0 254.2C21.6 248.5 18.2 255.7 62.1 142.0C72.0 116.4 84.6 84.0 90.1 70.0C95.5 56.0 100.0 43.5 100.0 42.3C100.0 40.5 98.3 39.2 91.8 35.8L83.5 31.5L83.2 18.4L82.9 5.3L116.7 4.6C135.3 4.3 153.5 3.7 157.1 3.4C163.5 2.8 163.8 2.9 164.5 5.1C165.9 9.4 249.1 221.4 255.5 236.8C260.2 248.1 261.7 249.8 271.8 255.0L280.5 259.5L280.8 272.2L281.1 285.0L229.6 285.0L178.2 285.0L177.5 276.8C177.1 272.2 177.0 266.5 177.2 264.0C177.5 259.1 178.0 258.8 189.8 253.7C192.5 252.5 194.0 251.2 194.0 250.1C194.0 248.0 179.2 204.9 178.1 203.7C177.7 203.3 156.9 202.8 131.8 202.5L86.3 202.1L78.1 225.3C72.5 241.1 70.1 249.0 70.7 250.0C71.2 250.8 75.0 253.3 79.3 255.4C83.5 257.5 87.2 260.0 87.5 260.8C87.8 261.6 87.8 267.4 87.4 273.7L86.7 285.0L43.4 285.0L0.0 285.0L0.0 272.5ZM300.2 271.8L300.5 258.5L308.4 254.5C312.7 252.3 317.0 249.4 317.9 248.1C320.2 244.6 320.4 46.9 318.1 42.7C317.3 41.2 313.5 38.4 308.6 35.8L300.5 31.5L300.2 18.2L299.9 5.0L350.2 5.2L400.5 5.5L400.8 16.5C401.2 31.8 401.4 31.4 391.7 35.9C385.2 38.8 383.1 40.3 382.2 42.6C381.3 44.8 381.0 69.7 381.2 146.1C381.5 261.3 380.3 248.6 391.5 254.2C401.3 259.1 401.0 258.6 401.0 272.7L401.0 285.0L350.5 285.0L299.9 285.0L300.2 271.8ZM591.5 247.5C613.6 241.9 633.7 221.9 643.1 196.1C652.8 169.2 653.4 129.5 644.3 100.6C634.7 69.8 613.4 47.8 588.0 42.4C577.6 40.2 559.1 41.0 549.5 44.0C524.8 51.7 505.2 74.2 497.5 103.7C490.8 129.5 491.6 164.1 499.6 189.5C513.8 234.5 550.7 257.8 591.5 247.5ZM162.7 161.8C161.3 155.2 132.5 78.1 131.9 79.2C131.3 80.4 115.3 124.3 105.1 152.8L101.1 164.0L132.1 164.0L163.2 164.0L162.7 161.8Z"/></svg></a>
+  <a class="l" href="index.html#features">Features</a>
+  <a class="l" href="index.html#myth">The name</a>
+  <a class="l" href="index.html#faq">FAQ</a>
+  <a class="l" href="docs.html">Docs</a>
+  <a class="l" href="index.html#support">Support</a>
+  <a class="btn sm" href="https://github.com/Promethean-Works/aion">GitHub</a>
+</div></header>
+<main id="top">
+<div class="wrap docs">
+<nav class="docnav" aria-label="Documentation">
+<a class="top" href="#overview">Overview</a>
+<a class="top" href="#getting-started">Getting started</a><a class="s" href="#getting-started-requirements">Requirements</a><a class="s" href="#getting-started-build-and-install">Build and install</a><a class="s" href="#getting-started-organize-your-roms">Organize your ROMs</a><a class="s" href="#getting-started-first-launch">First launch</a><a class="s" href="#getting-started-install-emulators">Install emulators</a><a class="s" href="#getting-started-get-covers">Get covers</a><a class="s" href="#getting-started-play">Play</a><a class="s" href="#getting-started-make-aion-your-home-screen-optional">Make Aion your home screen (optional)</a>
+<a class="top" href="#user-guide">User guide</a><a class="s" href="#user-guide-library">Library</a><a class="s" href="#user-guide-game-detail">Game detail</a><a class="s" href="#user-guide-settings--library-manager">Settings &amp; Library Manager</a><a class="s" href="#user-guide-artwork--metadata-scraper">Artwork &amp; Metadata Scraper</a><a class="s" href="#user-guide-core--bios-manager">Core &amp; BIOS Manager</a><a class="s" href="#user-guide-collections">Collections</a><a class="s" href="#user-guide-theme--appearance">Theme &amp; Appearance</a><a class="s" href="#user-guide-retroachievements--stats">RetroAchievements &amp; Stats</a><a class="s" href="#user-guide-cloud-save--state-sync">Cloud Save &amp; State Sync</a><a class="s" href="#user-guide-controller--hotkey-mapper">Controller &amp; Hotkey Mapper</a><a class="s" href="#user-guide-scoped-storage-saf-manager">Scoped Storage (SAF) Manager</a><a class="s" href="#user-guide-android-apps">Android Apps</a><a class="s" href="#user-guide-system-menu">System menu</a>
+<a class="top" href="#controls">Controls</a><a class="s" href="#controls-button-map">Button map</a><a class="s" href="#controls-face-button-layout">Face button layout</a><a class="s" href="#controls-analog-stick-deadzone">Analog stick deadzone</a><a class="s" href="#controls-input-tester">Input tester</a><a class="s" href="#controls-touch-and-keyboard">Touch and keyboard</a>
+<a class="top" href="#configuration">Configuration</a><a class="s" href="#configuration-systems">Systems</a><a class="s" href="#configuration-emulator-profiles">Emulator profiles</a><a class="s" href="#configuration-settings">Settings</a><a class="s" href="#configuration-where-aion-stores-things">Where Aion stores things</a><a class="s" href="#configuration-android-permissions">Android permissions</a>
+<a class="top" href="#development">Development</a><a class="s" href="#development-stack">Stack</a><a class="s" href="#development-project-layout">Project layout</a><a class="s" href="#development-how-it-fits-together">How it fits together</a><a class="s" href="#development-build-and-run">Build and run</a><a class="s" href="#development-testing">Testing</a><a class="s" href="#development-contributing">Contributing</a><a class="s" href="#development-known-limitations">Known limitations</a><a class="s" href="#development-the-original-specification">The original specification</a>
+<a class="top" href="#troubleshooting">Troubleshooting &amp; FAQ</a><a class="s" href="#troubleshooting-my-games-do-not-show-up">My games do not show up</a><a class="s" href="#troubleshooting-aion-cannot-read-my-storage">Aion cannot read my storage</a><a class="s" href="#troubleshooting-an-emulator-shows-missing-but-it-is-installed">An emulator shows MISSING but it is installed</a><a class="s" href="#troubleshooting-the-game-does-not-start-or-the-emulator-opens-to-its-menu">The game does not start, or the emulator opens to its menu</a><a class="s" href="#troubleshooting-archives-are-not-supported">"Archives are not supported"</a><a class="s" href="#troubleshooting-covers-are-not-downloading">Covers are not downloading</a><a class="s" href="#troubleshooting-a-bios-shows-md5-mismatch">A BIOS shows MD5 MISMATCH</a><a class="s" href="#troubleshooting-controller-buttons-are-swapped-or-wrong">Controller buttons are swapped or wrong</a><a class="s" href="#troubleshooting-the-stick-drifts-or-is-too-sensitive">The stick drifts or is too sensitive</a><a class="s" href="#troubleshooting-faq">FAQ</a>
+</nav>
+<div class="docbody">
+<article class="doc" id="overview">
+<h2>Aion documentation</h2>
+<p>Aion is a controller-first Android launcher for emulated games. These guides cover setup, every screen, configuration and development. The same text lives in the <a href="https://github.com/Promethean-Works/aion/tree/main/docs">docs folder</a> of the repository.</p>
+<blockquote><p><strong>Status:</strong> Aion is in development and has no public release. Feature descriptions reflect the current source.</p></blockquote>
+<ul>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="#user-guide">User guide</a></li>
+<li><a href="#controls">Controls</a></li>
+<li><a href="#configuration">Configuration</a></li>
+<li><a href="#development">Development</a></li>
+<li><a href="#troubleshooting">Troubleshooting &amp; FAQ</a></li>
+</ul>
+</article>
+<article class="doc" id="getting-started">
+<h2 id="getting-started-top">Getting started</h2>
+<h3 id="getting-started-requirements">Requirements</h3>
+<ul>
+<li>An Android device, ideally a landscape handheld or a phone/tablet with a gamepad. Aion runs in landscape only.</li>
+<li>At least one emulator installed (see <a href="#configuration-emulator-profiles">supported emulators</a>).</li>
+<li>Your own ROM files, and BIOS files for systems that need them.</li>
+<li>To build from source: the <a href="https://docs.flutter.dev/get-started/install">Flutter SDK</a>, stable channel, with Dart 3.14 or newer.</li>
+</ul>
+<h3 id="getting-started-build-and-install">Build and install</h3>
+<p>Aion has no public release yet, so build it from source:</p>
+<pre><code class="language-sh">git clone git@github.com:Promethean-Works/aion.git
+cd aion
+flutter pub get
+flutter run            # debug build on a connected device
+flutter build apk      # or produce an APK to sideload
+</code></pre>
+<p>The generated database code (<code>lib/database/app_database.g.dart</code>) is committed. Regenerate it only after changing the schema:</p>
+<pre><code class="language-sh">dart run build_runner build --delete-conflicting-outputs
+</code></pre>
+<h3 id="getting-started-organize-your-roms">Organize your ROMs</h3>
+<p>Create <strong>one root folder</strong> with <strong>one subfolder per system</strong>. Subfolder names are matched case-insensitively against the aliases in <code>systems.json</code>:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Accepted folder names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PlayStation 2</td>
+<td><code>ps2</code>, <code>playstation2</code></td>
+</tr>
+<tr>
+<td>PlayStation</td>
+<td><code>psx</code>, <code>ps1</code>, <code>playstation</code></td>
+</tr>
+<tr>
+<td>Super Nintendo</td>
+<td><code>snes</code>, <code>sfc</code>, <code>superfamicom</code></td>
+</tr>
+<tr>
+<td>Nintendo GameCube</td>
+<td><code>gc</code>, <code>gamecube</code></td>
+</tr>
+<tr>
+<td>Game Boy Advance</td>
+<td><code>gba</code></td>
+</tr>
+</tbody>
+</table>
+<p>The full list of 52 systems and their aliases is in <a href="https://github.com/Promethean-Works/aion/blob/main/assets/config/systems.json"><code>assets/config/systems.json</code></a>. Files are only indexed if their extension is supported by that system (for example <code>.sfc</code>, <code>.smc</code> for SNES), and <code>.m3u</code> playlists are always accepted.</p>
+<pre><code class="language-text">ROMs/
+├── ps2/
+├── psx/
+├── snes/
+└── gba/
+</code></pre>
+<p>Aion adds <code>media/</code> folders (covers) inside each system folder and a hidden <code>.aion/</code> folder at the root when you scrape. See <a href="#configuration-where-aion-stores-things">where files are stored</a>.</p>
+<h3 id="getting-started-first-launch">First launch</h3>
+<p>The onboarding wizard has three steps. Use the gamepad: <strong>A</strong> to confirm.</p>
+<ol>
+<li><strong>Storage access.</strong> Grant "All files access". On Android 11 and newer this opens a system settings page where you switch the permission on for Aion.</li>
+<li><strong>ROMs folder.</strong> Pick your root folder. Aion remembers it.</li>
+<li><strong>Emulator check.</strong> Aion scans your folders, shows how many games it found, and lists which emulators are installed. Choose <strong>Launch AION Library</strong> to finish.</li>
+</ol>
+<p>You can repeat any of this later from <strong>Settings</strong> (press <strong>START</strong> in the library).</p>
+<h3 id="getting-started-install-emulators">Install emulators</h3>
+<p>Aion launches emulators; it does not bundle them. Open <strong>Settings</strong> to see each configured emulator marked <strong>INSTALLED</strong> or <strong>MISSING</strong>. Some profiles carry a download link. Install the ones you need from their official sources.</p>
+<p>RetroArch-based profiles also need the matching libretro <strong>core</strong> and, for some systems, <strong>BIOS</strong> files. The <strong>Core &amp; BIOS Manager</strong> checks these. See the <a href="#user-guide-core--bios-manager">user guide</a>.</p>
+<h3 id="getting-started-get-covers">Get covers</h3>
+<p>From the system menu (<strong>SELECT</strong>) open <strong>Artwork &amp; Metadata Scraper</strong> and start a scrape. You will need a free API key for TheGamesDB, or ScreenScraper credentials. Details are in <a href="#user-guide-artwork--metadata-scraper">the scraper guide</a>.</p>
+<h3 id="getting-started-play">Play</h3>
+<p>Pick a system with <strong>L1/R1</strong>, move to a game, press <strong>A</strong> for its page, then <strong>Play Game</strong>. Press <strong>Y</strong> on a game to favorite it. The emulator or core can be changed on the game's page.</p>
+<h3 id="getting-started-make-aion-your-home-screen-optional">Make Aion your home screen (optional)</h3>
+<p>Aion registers itself as an Android home launcher. In Android's settings, choose Aion as the default home app, and the Home button will return to the library. The <strong>System Folder Mapping &amp; Launcher Mode</strong> screen in Settings also lists each system's folders.</p>
+</article>
+<article class="doc" id="user-guide">
+<h2 id="user-guide-top">User guide</h2>
+<p>A tour of every screen. Button names are for a standard gamepad; see <a href="#controls">Controls</a> for the full map.</p>
+<h3 id="user-guide-library">Library</h3>
+<p>The home screen. A tab bar along the top shows <strong>All Games</strong>, one tab per system that has games, and <strong>Android Apps</strong>. Switch tabs with <strong>L1/R1</strong>.</p>
+<ul>
+<li>Games are shown as a grid of covers. Each card can show a platform badge and a heart if the game is a favorite.</li>
+<li>Games with several discs appear once, as a single <code>.m3u</code> entry.</li>
+<li>Press <strong>X</strong> to search, <strong>A</strong> to open a game, <strong>Y</strong> to favorite it, <strong>SELECT</strong> for the system menu and <strong>START</strong> for Settings.</li>
+<li>An empty library prompts you to scan.</li>
+</ul>
+<p>Appearance options (grid density, badges, theme) are covered under <a href="#user-guide-theme--appearance">Theme &amp; Appearance</a>.</p>
+<h3 id="user-guide-game-detail">Game detail</h3>
+<p>Opens with <strong>A</strong> from the library. It shows a blurred cover backdrop, the box art, system, title, release year, developer, how many times you have played, and the synopsis. If the game has a video snap, it plays here (see <a href="#user-guide-video-snaps">Video snaps</a>).</p>
+<ul>
+<li><strong>Play Game</strong> launches the game in its emulator.</li>
+<li><strong>Emulator / core</strong> shows the resolved emulator and lets you change it. The dialog offers two scopes: <strong>This game only</strong>, or <strong>Apply to all <em>system</em> games</strong>. You can also clear a game's override.</li>
+<li>The heart toggles favorite.</li>
+</ul>
+<p>If the emulator is not installed, Aion tells you and offers its download page or, if another installed emulator supports the system, to switch to that one.</p>
+<h4 id="user-guide-how-the-emulator-is-chosen">How the emulator is chosen</h4>
+<ol>
+<li>The game's own override, if set.</li>
+<li>Otherwise the choice you made for the whole system, if any.</li>
+<li>Otherwise the system's default in <code>systems.json</code>.</li>
+</ol>
+<p>RetroArch entries are separate profiles per core (for example <em>RetroArch (mGBA Core)</em>), so choosing a core is the same as choosing an emulator.</p>
+<h4 id="user-guide-zipped-roms">Zipped ROMs</h4>
+<p>For emulators that cannot read archives, Aion extracts <code>.zip</code> files to a cache folder before launching. Only <code>.zip</code> is supported. 7z and rar must be extracted by hand. Profiles marked <code>readsZip</code> are given the archive untouched.</p>
+<h3 id="user-guide-settings--library-manager">Settings &amp; Library Manager</h3>
+<p>Press <strong>START</strong> in the library.</p>
+<ul>
+<li><strong>Select Root ROMs Directory.</strong> Choose the folder that holds your system folders.</li>
+<li><strong>Rescan All Configured Systems.</strong> Scans recursively, drops tags such as <code>(USA)</code> or <code>[!]</code> from titles, groups multi-disc games and removes entries whose files no longer exist.</li>
+<li><strong>System Folder Mapping &amp; Launcher Mode.</strong> Lists each system with its default emulator and supported extensions, and whether its folder was found. Press <strong>A</strong> to edit the folder names for a system (comma separated).</li>
+<li><strong>Configured Emulators.</strong> Each emulator shows <strong>INSTALLED</strong> or <strong>MISSING</strong>.</li>
+<li><strong>Tools.</strong> Links to the scraper, controller mapper, core and BIOS manager, achievements, collections, appearance and cloud save sync.</li>
+</ul>
+<h4 id="user-guide-multi-disc-games">Multi-disc games</h4>
+<p>If a folder has files like <code>Game (Disc 1).chd</code> and <code>Game (Disc 2).chd</code>, Aion writes <code>Game.m3u</code> listing them in disc order, and shows only the playlist. It recognizes <code>Disc</code>, <code>Disk</code> and <code>CD</code> followed by a number, optionally with <code>of N</code>, in parentheses or brackets. A game with only one disc is left alone.</p>
+<h3 id="user-guide-artwork--metadata-scraper">Artwork &amp; Metadata Scraper</h3>
+<p>Fetches covers, year, developer and synopsis.</p>
+<ol>
+<li>Press <strong>Y</strong> to open <strong>API Keys</strong> and enter credentials:</li>
+<li><strong>TheGamesDB</strong>: a free API key from thegamesdb.net.</li>
+<li><strong>ScreenScraper</strong>: your ScreenScraper user and password, plus the developer ID and password issued by screenscraper.fr. ScreenScraper support is implemented but has not been verified against the live service.</li>
+<li>In the scraper settings pick the provider(s) and the assets you want (box art, screenshots, fan art, synopsis).</li>
+<li>Press <strong>A</strong> to start. The scraper processes games that have no cover yet.</li>
+</ol>
+<p>Key behaviors:</p>
+<ul>
+<li>It runs as a <strong>background job</strong> with a persistent notification, resumes from a checkpoint after the app is closed, and needs a network connection.</li>
+<li>A cover that fails to download does not stop the run.</li>
+<li>Results are saved inside your ROM folder (see <a href="#configuration-where-aion-stores-things">storage</a>), so a reinstall keeps them.</li>
+<li>Press <strong>X</strong> for <strong>Manual Match</strong> to search by hand when a title is not recognized.</li>
+<li>Without any API key, the scraper only shows a placeholder preview and fetches nothing.</li>
+</ul>
+<p>You can also add covers yourself: put images in <code>&lt;system&gt;/media/covers/</code> named after the ROM file. Aion also finds covers in <code>covers</code>, <code>images</code> and <code>boxart</code> folders, as <code>png</code>, <code>jpg</code>, <code>jpeg</code> or <code>webp</code>.</p>
+<h3 id="user-guide-core--bios-manager">Core &amp; BIOS Manager</h3>
+<ul>
+<li><strong>System BIOS Verification.</strong> Checks the BIOS files each system needs by MD5 and reports <strong>VERIFIED</strong>, <strong>MD5 MISMATCH</strong> or <strong>MISSING</strong>. Press <strong>A</strong> to verify and <strong>X</strong> to scan the BIOS folder.</li>
+<li><strong>Libretro Cores.</strong> Lists the RetroArch cores that your emulator profiles use.</li>
+</ul>
+<p>The default BIOS folder is <code>/storage/emulated/0/RetroArch/system</code>. Aion never downloads BIOS files.</p>
+<h3 id="user-guide-collections">Collections</h3>
+<p>Four collections exist from the start: <strong>Favorites</strong>, <strong>Recently Played</strong>, <strong>Backlog</strong> (never played) and <strong>Full Library</strong>. Opening one filters the library to it.</p>
+<p>Press <strong>Y</strong> to create your own playlist, and add games to it from the add-to-collection dialog. Collections are stored in the local database.</p>
+<h3 id="user-guide-theme--appearance">Theme &amp; Appearance</h3>
+<ul>
+<li><strong>Layout Mode</strong>: Cover Grid, Carousel or Compact List.</li>
+<li><strong>Grid Density</strong>: number of columns.</li>
+<li><strong>Theme Palette</strong> and <strong>Color Theme</strong>: accent color and base theme.</li>
+<li><strong>Show Box Art Badges</strong>: platform chips on covers.</li>
+<li><strong>UI Sound Effects</strong>, <strong>Background Music</strong> and <strong>Choose Music File</strong>.</li>
+</ul>
+<p>Press <strong>Y</strong> to reset the theme. Changes apply live and are saved.</p>
+<table>
+<thead>
+<tr>
+<th>Base theme</th>
+<th>Background</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Midnight</td>
+<td><code>#0B0F19</code></td>
+</tr>
+<tr>
+<td>OLED Black</td>
+<td><code>#000000</code></td>
+</tr>
+<tr>
+<td>Slate</td>
+<td><code>#161A1F</code></td>
+</tr>
+<tr>
+<td>Plum</td>
+<td><code>#130E1C</code></td>
+</tr>
+<tr>
+<td>Forest</td>
+<td><code>#0A130F</code></td>
+</tr>
+</tbody>
+</table>
+<p>Accent colors: Midnight Cyan <code>#38BDF8</code> (default), Neon Violet <code>#A855F7</code>, Emerald Handheld <code>#10B981</code>, Crimson Arcade <code>#F43F5E</code>.</p>
+<h4 id="user-guide-sound">Sound</h4>
+<p>Sound effects are generated in code, so no audio files are needed. Background music plays a file you choose and pauses when Aion leaves the foreground.</p>
+<h4 id="user-guide-video-snaps">Video snaps</h4>
+<p>Place <code>.mp4</code> previews in <code>&lt;system&gt;/media/videos/</code>, named after the ROM. Aion also looks in <code>videos</code>, <code>snaps</code> and <code>media/snaps</code>. They play on the game detail screen.</p>
+<h3 id="user-guide-retroachievements--stats">RetroAchievements &amp; Stats</h3>
+<p>Enter your RetroAchievements username and web API key. <strong>Y</strong> syncs your profile and shows your points. Stat tiles show total launches, mastered games and indexed titles. The per-game progress list is limited; see the <a href="#development-known-limitations">roadmap</a>.</p>
+<h3 id="user-guide-cloud-save--state-sync">Cloud Save &amp; State Sync</h3>
+<p>Backs up emulator save folders to a <strong>WebDAV</strong> server you control.</p>
+<ol>
+<li>Enter the server URL, username and an app password.</li>
+<li>Press <strong>A</strong> on a folder to zip it and upload it as <code>aion_save_&lt;name&gt;.zip</code>.</li>
+</ol>
+<p>Built-in folders: RetroArch (<code>/storage/emulated/0/RetroArch/saves</code>), PPSSPP (<code>/storage/emulated/0/PSP/SAVEDATA</code>) and Dolphin (<code>/storage/emulated/0/dolphin-emu/GC</code>). Only upload (push) is implemented; restoring is manual. The WebDAV password is stored unencrypted in the local database.</p>
+<h3 id="user-guide-controller--hotkey-mapper">Controller &amp; Hotkey Mapper</h3>
+<p>Shows a live input tester, the current hotkeys, the analog deadzone and the face button layout (Xbox or Nintendo). See <a href="#controls">Controls</a>.</p>
+<h3 id="user-guide-scoped-storage-saf-manager">Scoped Storage (SAF) Manager</h3>
+<p>For storage that "All files access" cannot reach, such as some SD cards, grant a folder through Android's Storage Access Framework. Aion keeps the permission and lists the ROMs it finds with their <code>content://</code> URIs. Scanning SAF folders into the main library is not complete yet.</p>
+<h3 id="user-guide-android-apps">Android Apps</h3>
+<p>The <strong>Android Apps</strong> tab lists installed launchable apps. <strong>A</strong> launches one and <strong>Y</strong> opens its App Info.</p>
+<h3 id="user-guide-system-menu">System menu</h3>
+<p>Press <strong>SELECT</strong>. It links to favorites and collections, the scraper, the controller mapper, Wi-Fi settings and Bluetooth settings (both open Android settings), and the other tools. Device reboot and sleep are not possible from an app without special permissions, so they are not offered.</p>
+</article>
+<article class="doc" id="controls">
+<h2 id="controls-top">Controls</h2>
+<p>Aion is designed for a gamepad. Every screen shows its button hints along the bottom, and those hints are the authority if this page ever lags behind.</p>
+<h3 id="controls-button-map">Button map</h3>
+<p>Aion uses Android's standard gamepad key codes: A, B, X, Y, L1, R1, SELECT and START. Left stick moves focus, with a configurable deadzone.</p>
+<h4 id="controls-library">Library</h4>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 / R1</td>
+<td>Previous / next system tab</td>
+</tr>
+<tr>
+<td>D-pad, left stick</td>
+<td>Move focus</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Open game details (or launch an app on the Android Apps tab)</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Quick option for the focused game: toggle favorite (or App Info for an app)</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Search</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>Open the system menu</td>
+</tr>
+<tr>
+<td>START</td>
+<td>Open Settings</td>
+</tr>
+</tbody>
+</table>
+<h4 id="controls-everywhere-else">Everywhere else</h4>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Activate the focused item</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Go back</td>
+</tr>
+<tr>
+<td>Y / X</td>
+<td>Screen-specific; see the hints at the bottom</td>
+</tr>
+</tbody>
+</table>
+<p>Some screens add their own actions, for example <strong>A Verify MD5</strong> and <strong>X Scan BIOS Folder</strong> in the Core &amp; BIOS Manager, or <strong>Y Sync Profile</strong> in Achievements.</p>
+<h3 id="controls-face-button-layout">Face button layout</h3>
+<p>By default <strong>A</strong> confirms and <strong>B</strong> goes back (Xbox style). If your controller uses the Nintendo layout, enable the swap in the <strong>Controller &amp; Hotkey Mapper</strong>; the on-screen hints follow.</p>
+<h3 id="controls-analog-stick-deadzone">Analog stick deadzone</h3>
+<p>The default deadzone is 55%. In the Controller &amp; Hotkey Mapper, press <strong>A</strong> on <em>Analog Deadzone</em> to cycle it between 35% and 75%. Lower values react to smaller movements; raise it if your stick drifts.</p>
+<h3 id="controls-input-tester">Input tester</h3>
+<p>The Controller &amp; Hotkey Mapper shows the last button pressed, which helps when a pad reports unexpected codes.</p>
+<h3 id="controls-touch-and-keyboard">Touch and keyboard</h3>
+<p>Touch works everywhere. Enter and Select also activate the focused item, so a keyboard works for testing.</p>
+</article>
+<article class="doc" id="configuration">
+<h2 id="configuration-top">Configuration</h2>
+<p>Aion ships with two JSON files in <code>assets/config/</code>. Editing them adds systems or emulators without any Dart code. They are bundled into the app, so rebuild after changing them.</p>
+<h3 id="configuration-systems">Systems</h3>
+<p><code>assets/config/systems.json</code> is a list of systems. Aion ships 52, from NES to Switch.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;snes&quot;,
+  &quot;name&quot;: &quot;Super Nintendo&quot;,
+  &quot;shortName&quot;: &quot;SNES&quot;,
+  &quot;folderNames&quot;: [&quot;snes&quot;, &quot;sfc&quot;, &quot;superfamicom&quot;],
+  &quot;accentColor&quot;: &quot;#9333EA&quot;,
+  &quot;supportedExtensions&quot;: [&quot;.sfc&quot;, &quot;.smc&quot;, &quot;.swc&quot;, &quot;.fig&quot;],
+  &quot;defaultEmulatorId&quot;: &quot;retroarch_snes9x&quot;,
+  &quot;screenscraperId&quot;: 4
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Unique key used in the database and by <code>emulators.json</code></td>
+</tr>
+<tr>
+<td><code>name</code>, <code>shortName</code></td>
+<td>Shown in the UI; the short name appears on tabs and badges</td>
+</tr>
+<tr>
+<td><code>folderNames</code></td>
+<td>Folder names, matched case-insensitively against subfolders of your ROM root</td>
+</tr>
+<tr>
+<td><code>accentColor</code></td>
+<td>Hex color used for this system's accents</td>
+</tr>
+<tr>
+<td><code>supportedExtensions</code></td>
+<td>File extensions indexed for this system (include the dot)</td>
+</tr>
+<tr>
+<td><code>defaultEmulatorId</code></td>
+<td>The <code>id</code> of an emulator profile</td>
+</tr>
+<tr>
+<td><code>screenscraperId</code></td>
+<td>ScreenScraper's numeric system ID, used when scraping</td>
+</tr>
+</tbody>
+</table>
+<p><code>.m3u</code> playlists are accepted for every system.</p>
+<h3 id="configuration-emulator-profiles">Emulator profiles</h3>
+<p><code>assets/config/emulators.json</code> describes how to launch each emulator. Aion ships 46 profiles.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;retroarch_mgba&quot;,
+  &quot;displayName&quot;: &quot;RetroArch (mGBA Core)&quot;,
+  &quot;systemIds&quot;: [&quot;gba&quot;],
+  &quot;packageName&quot;: &quot;com.retroarch.aarch64&quot;,
+  &quot;intentAction&quot;: &quot;android.intent.action.MAIN&quot;,
+  &quot;useDataUri&quot;: false,
+  &quot;readsZip&quot;: true,
+  &quot;extras&quot;: {
+    &quot;ROM&quot;: &quot;{file.path}&quot;,
+    &quot;LIBRETRO&quot;: &quot;/data/data/com.retroarch.aarch64/cores/mgba_libretro_android.so&quot;,
+    &quot;CONFIGFILE&quot;: &quot;/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg&quot;
+  },
+  &quot;activity&quot;: &quot;com.retroarch.browser.retroactivity.RetroActivityFuture&quot;,
+  &quot;downloadUrl&quot;: &quot;https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>Unique key</td>
+</tr>
+<tr>
+<td><code>displayName</code></td>
+<td>Shown in the UI</td>
+</tr>
+<tr>
+<td><code>systemIds</code></td>
+<td>Systems this emulator can run</td>
+</tr>
+<tr>
+<td><code>packageName</code></td>
+<td>Android package, used to check whether it is installed</td>
+</tr>
+<tr>
+<td><code>intentAction</code></td>
+<td>Intent action, usually <code>android.intent.action.MAIN</code> or <code>android.intent.action.VIEW</code></td>
+</tr>
+<tr>
+<td><code>activity</code></td>
+<td>Activity class to launch</td>
+</tr>
+<tr>
+<td><code>useDataUri</code></td>
+<td>If true, the ROM is passed as the intent's data URI instead of an extra</td>
+</tr>
+<tr>
+<td><code>extras</code></td>
+<td>Intent extras. <code>{file.path}</code> is replaced with the game's path at launch</td>
+</tr>
+<tr>
+<td><code>readsZip</code></td>
+<td>If true, <code>.zip</code> ROMs are passed as is, without extraction</td>
+</tr>
+<tr>
+<td><code>downloadUrl</code></td>
+<td>Optional page opened when the emulator is missing</td>
+</tr>
+</tbody>
+</table>
+<h4 id="configuration-adding-an-emulator">Adding an emulator</h4>
+<ol>
+<li>Find the emulator's package name and the intent extras it accepts for launching a game. These differ per emulator and are usually in its documentation or source.</li>
+<li>Add a profile with a new <code>id</code> and list the <code>systemIds</code> it supports.</li>
+<li>Optionally set it as a system's <code>defaultEmulatorId</code>, or choose it later per system or per game in the app.</li>
+<li>Add its package to the <code>&lt;queries&gt;</code> block in <code>android/app/src/main/AndroidManifest.xml</code>. Without that, Android 11+ hides the app from the installed check.</li>
+</ol>
+<h4 id="configuration-bundled-emulators">Bundled emulators</h4>
+<p>NetherSX2/AetherSX2, Dolphin (GameCube and Wii), PPSSPP, DuckStation, melonDS, Azahar (3DS), Eden (Switch), Vita3K, Yaba Sanshiro 2, Flycast and RetroArch with many cores: mGBA, gpSP, Nestopia, FCEUmm, Snes9x, bsnes, Mupen64Plus-Next, Gambatte, Genesis Plus GX, PicoDrive, PCSX ReARMed, Beetle PCE, Beetle VB, FBNeo, NeoCD, Stella, Handy, Opera, blueMSX, VICE, PUAE, DOSBox Pure, ScummVM and more. Intent details for some profiles are best-effort and may need adjusting for your emulator version.</p>
+<h3 id="configuration-settings">Settings</h3>
+<p>User settings are stored in the local database as key/value pairs and edited through the app.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>root_rom_path</code></td>
+<td>Root ROM folder</td>
+</tr>
+<tr>
+<td><code>onboarding_complete</code></td>
+<td>Set after the first-run wizard</td>
+</tr>
+<tr>
+<td><code>bios_dir_path</code></td>
+<td>BIOS folder</td>
+</tr>
+<tr>
+<td><code>emulator_&lt;systemId&gt;</code></td>
+<td>Emulator chosen for a whole system</td>
+</tr>
+<tr>
+<td><code>tgdb_api_key</code></td>
+<td>TheGamesDB API key</td>
+</tr>
+<tr>
+<td><code>ss_user</code>, <code>ss_pass</code>, <code>ss_devid</code>, <code>ss_devpassword</code></td>
+<td>ScreenScraper credentials</td>
+</tr>
+<tr>
+<td><code>scrape_thegamesdb</code>, <code>scrape_screenscraper</code></td>
+<td>Which providers are enabled</td>
+</tr>
+<tr>
+<td><code>scrape_boxart</code>, <code>scrape_screenshots</code>, <code>scrape_fanart</code>, <code>scrape_synopsis</code></td>
+<td>Which assets to fetch</td>
+</tr>
+<tr>
+<td><code>ra_username</code>, <code>ra_api_key</code></td>
+<td>RetroAchievements</td>
+</tr>
+<tr>
+<td><code>webdav_url</code>, <code>webdav_user</code>, <code>webdav_pass</code></td>
+<td>Save sync server</td>
+</tr>
+<tr>
+<td><code>sfx_enabled</code>, <code>bgm_enabled</code>, <code>bgm_path</code></td>
+<td>Sound</td>
+</tr>
+<tr>
+<td><code>saf_tree_uri</code></td>
+<td>Folder granted through SAF</td>
+</tr>
+</tbody>
+</table>
+<p>API keys and passwords are stored as plain text in the app's private database. Do not reuse important passwords here; use an app-specific password for WebDAV.</p>
+<h3 id="configuration-where-aion-stores-things">Where Aion stores things</h3>
+<p><strong>Inside your ROM root</strong> (survives reinstalling Aion):</p>
+<pre><code class="language-text">ROMs/
+├── &lt;system&gt;/media/covers/&lt;rom name&gt;.jpg    scraped covers
+├── &lt;system&gt;/media/videos/&lt;rom name&gt;.mp4    video snaps (yours)
+├── &lt;system&gt;/&lt;Game&gt;.m3u                     generated multi-disc playlists
+└── .aion/metadata.json                     year, developer, synopsis, keyed by relative path
+</code></pre>
+<p><strong>In the app's private storage</strong> (removed on uninstall):</p>
+<ul>
+<li>The SQLite database <code>aion_library</code>: games, favorites, play counts, collections, settings.</li>
+<li>A cover cache, used only when a cover cannot be written to the ROM folder.</li>
+<li>Extracted <code>.zip</code> files, as a temporary cache.</li>
+</ul>
+<p>Rescanning relinks covers and restores metadata from the ROM folder, so a reinstall followed by a scan brings back everything except favorites, play counts, collections and settings.</p>
+<h3 id="configuration-android-permissions">Android permissions</h3>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INTERNET</code></td>
+<td>Scraping, achievements, save sync</td>
+</tr>
+<tr>
+<td><code>MANAGE_EXTERNAL_STORAGE</code></td>
+<td>Scan ROM folders anywhere on the device</td>
+</tr>
+<tr>
+<td><code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> (up to Android 10)</td>
+<td>Storage on older Android versions</td>
+</tr>
+<tr>
+<td><code>QUERY_ALL_PACKAGES</code></td>
+<td>The Android Apps tab and emulator install checks</td>
+</tr>
+</tbody>
+</table>
+<p>The app is landscape-only and registers both as a normal launcher app and as a home screen.</p>
+</article>
+<article class="doc" id="development">
+<h2 id="development-top">Development</h2>
+<h3 id="development-stack">Stack</h3>
+<ul>
+<li><strong>Flutter</strong> (stable) and <strong>Dart 3.14+</strong>, Material 3, dark theme, landscape-only.</li>
+<li><strong>State:</strong> <code>flutter_riverpod</code>.</li>
+<li><strong>Persistence:</strong> <code>drift</code> with SQLite (<code>drift_flutter</code>). Generated code is in <code>app_database.g.dart</code>.</li>
+<li><strong>Android integration through Dart plugins only:</strong> <code>android_intent_plus</code> (launch emulators), <code>installed_apps</code>, <code>file_picker</code>, <code>permission_handler</code>, <code>saf_util</code> and <code>saf_stream</code> (scoped storage), <code>workmanager</code> (background scraping).</li>
+<li><strong>Other:</strong> <code>archive</code> (zip), <code>crypto</code> (MD5), <code>http</code>, <code>audioplayers</code>, <code>video_player</code>.</li>
+</ul>
+<p>There is no custom native code.</p>
+<h3 id="development-project-layout">Project layout</h3>
+<pre><code class="language-text">aion/
+├── assets/config/       systems.json, emulators.json
+├── assets/fonts/        Libre Baskerville (OFL)
+├── android/             Android project and manifest
+├── docs/                these guides, plus spec/
+├── site/                the website (static HTML and CSS)
+├── test/                unit, widget and golden tests
+└── lib/
+    ├── main.dart
+    ├── models/          SystemConfig, EmulatorProfile
+    ├── database/        Drift tables and DAO methods
+    ├── providers/       Riverpod providers
+    ├── services/        scanner, launcher, scraper, save sync, SAF, audio, media
+    ├── widgets/         gamepad focus card, legend bar, stick navigator, dialogs
+    ├── screens/         one file per screen
+    └── theme/           base themes and accent colors
+</code></pre>
+<h3 id="development-how-it-fits-together">How it fits together</h3>
+<ol>
+<li><code>main.dart</code> sets landscape and immersive mode, starts audio and WorkManager, and shows onboarding or the library depending on <code>onboarding_complete</code>.</li>
+<li><code>ConfigLoaderService</code> reads the two JSON files into <code>SystemConfig</code> and <code>EmulatorProfile</code>.</li>
+<li><code>RomScannerService</code> walks the ROM root, matches folders to systems, groups multi-disc games into <code>.m3u</code> and writes rows to the <code>Games</code> table.</li>
+<li>The library screen watches <code>allGamesStreamProvider</code> and filters it with <code>filteredGamesProvider</code>.</li>
+<li><code>EmulatorLauncherService</code> resolves the emulator (game override, then system choice, then system default), substitutes <code>{file.path}</code> in the extras, builds an Android intent and records the launch.</li>
+<li><code>ScrapeWorker</code> fetches covers and metadata in a loop. <code>LibraryMediaService</code> writes results into the ROM folder. <code>background_scrape.dart</code> runs the worker in a WorkManager job with a foreground notification, resuming from a checkpoint.</li>
+</ol>
+<h4 id="development-database">Database</h4>
+<p>Schema version 2. Tables: <code>Games</code> (path is unique; includes favorite, play count, last played, emulator override), <code>AppSettings</code> (key/value), <code>Collections</code> and <code>CollectionGames</code> (cascade deletes). On rescan, existing rows keep their favorites and play counts; only title, system and cover are updated, and rows for missing files are removed.</p>
+<h4 id="development-navigation-and-input">Navigation and input</h4>
+<p>The library is the root screen and everything else is pushed on the navigator, with <strong>B</strong> popping. Focus is handled with <code>GamepadFocusCard</code>; <code>AnalogStickNavigator</code> turns the left stick into directional focus moves; <code>ControllerLegendBar</code> renders the bottom hints and also binds the buttons, so hints and behavior stay in sync.</p>
+<h3 id="development-build-and-run">Build and run</h3>
+<pre><code class="language-sh">flutter pub get
+flutter run
+</code></pre>
+<p>VS Code launch configurations for debug, profile and release are in <code>.vscode/launch.json</code>.</p>
+<p>After changing a Drift table, bump <code>schemaVersion</code>, add a migration in <code>onUpgrade</code> and run:</p>
+<pre><code class="language-sh">dart run build_runner build --delete-conflicting-outputs
+</code></pre>
+<h3 id="development-testing">Testing</h3>
+<pre><code class="language-sh">flutter analyze
+flutter test
+flutter test --tags golden_test          # visual suite only
+flutter test --update-goldens            # refresh screenshots after intended UI changes
+</code></pre>
+<ul>
+<li><code>test/golden_screenshots_test.dart</code> renders each screen at 1920x1080 using the <a href="https://pub.dev/packages/golden_test"><code>golden_test</code></a> package. Images are written to <code>test/goldens/screens/en/dark/</code>.</li>
+<li>Other tests cover the scraper worker, background scraping, library media storage and a smoke test of the app.</li>
+<li><code>test/test_support.dart</code> supplies a stub database and reads the config from disk, because SQLite and asset I/O stall under Flutter's fake async.</li>
+<li>Screens that touch the real database need <code>databaseProvider</code> overridden with an in-memory database in tests.</li>
+</ul>
+<h3 id="development-contributing">Contributing</h3>
+<ul>
+<li>Run <code>flutter analyze</code> and <code>flutter test</code> before opening a pull request.</li>
+<li>Keep every feature reachable from a gamepad: focusable widgets, a legend entry, <strong>B</strong> to go back.</li>
+<li><strong>To add a system or emulator, edit the JSON</strong> in <code>assets/config/</code>; no Dart is needed (see <a href="#configuration">Configuration</a>).</li>
+<li>Edit the guides in <code>docs/</code>, never <code>site/docs.html</code>. Regenerate the website page with <code>pip install markdown &amp;&amp; python3 tools/build_site_docs.py</code> and commit both.</li>
+</ul>
+<h3 id="development-known-limitations">Known limitations</h3>
+<ul>
+<li>7z and rar archives are not extracted; only zip.</li>
+<li>Only upload is implemented for save sync; there is no restore.</li>
+<li>RetroAchievements shows your points and basic stats; a full per-game list is not complete.</li>
+<li>ScreenScraper support needs developer credentials and has not been verified against the live API.</li>
+<li>TheGamesDB returns publisher IDs, so developer names can be incomplete.</li>
+<li>Scanning SAF folders into the main library is unfinished.</li>
+<li>API keys and passwords are stored unencrypted.</li>
+<li>Device reboot and sleep cannot be done from pure Dart.</li>
+<li>Some emulator intent extras are best-effort and unverified for every emulator version.</li>
+</ul>
+<h3 id="development-the-original-specification">The original specification</h3>
+<p><a href="https://github.com/Promethean-Works/aion/blob/main/docs/spec/README.md"><code>docs/spec/</code></a> holds the design spec the project started from. It is useful background but has fallen behind the code (for example it lists four systems; the app ships 52). When they disagree, the code and these guides win.</p>
+</article>
+<article class="doc" id="troubleshooting">
+<h2 id="troubleshooting-top">Troubleshooting and FAQ</h2>
+<h3 id="troubleshooting-my-games-do-not-show-up">My games do not show up</h3>
+<ul>
+<li>Check that the ROM root is set in Settings and that each system has its own subfolder directly inside it.</li>
+<li>Folder names must match an alias for the system. Open <strong>System Folder Mapping &amp; Launcher Mode</strong> to see whether each folder is <strong>FOUND</strong> or <strong>NOT FOUND</strong>, and edit the names if yours differ.</li>
+<li>The file extension must be one the system supports. Compressed or unusual formats are skipped.</li>
+<li>Hidden files (names starting with a dot) are ignored.</li>
+<li>Rescan from Settings after adding files.</li>
+</ul>
+<h3 id="troubleshooting-aion-cannot-read-my-storage">Aion cannot read my storage</h3>
+<p>Grant <strong>All files access</strong>: Android Settings, Apps, Aion, Permissions, then allow management of all files. For an SD card that is still unreachable, use the <a href="#user-guide-scoped-storage-saf-manager">SAF manager</a>.</p>
+<h3 id="troubleshooting-an-emulator-shows-missing-but-it-is-installed">An emulator shows MISSING but it is installed</h3>
+<p>Aion detects emulators by package name. If your build uses a different package (a gold or fork build, for example), add or edit its profile in <code>emulators.json</code> and add the package to <code>&lt;queries&gt;</code> in the manifest, then rebuild. Android 11 and newer hide apps that are not declared there.</p>
+<h3 id="troubleshooting-the-game-does-not-start-or-the-emulator-opens-to-its-menu">The game does not start, or the emulator opens to its menu</h3>
+<p>Launch intents differ by emulator and version. Check the profile's <code>activity</code> and <code>extras</code> in <code>emulators.json</code> against your emulator's documentation. For RetroArch, make sure the core in the <code>LIBRETRO</code> extra is installed and the path matches your device. Try a different core or emulator from the game's page.</p>
+<h3 id="troubleshooting-archives-are-not-supported">"Archives are not supported"</h3>
+<p>Only <code>.zip</code> is extracted. Extract 7z and rar files yourself, or use a format your emulator reads directly (<code>.chd</code> and <code>.rvz</code> are good choices).</p>
+<h3 id="troubleshooting-covers-are-not-downloading">Covers are not downloading</h3>
+<ul>
+<li>Make sure an API key is saved under <strong>API Keys</strong> and the provider is enabled.</li>
+<li>The scraper needs a network connection and, while running, shows a notification. Some devices stop background work aggressively; exclude Aion from battery optimization.</li>
+<li>Without an API key you get a placeholder preview only.</li>
+<li>Use <strong>Manual Match</strong> (<strong>X</strong>) for titles that are not recognized.</li>
+<li>You can place images in <code>&lt;system&gt;/media/covers/</code> yourself.</li>
+</ul>
+<h3 id="troubleshooting-a-bios-shows-md5-mismatch">A BIOS shows MD5 MISMATCH</h3>
+<p>The file is a different dump or revision than the one Aion expects, or is corrupt. Replace it with a correct dump.</p>
+<h3 id="troubleshooting-controller-buttons-are-swapped-or-wrong">Controller buttons are swapped or wrong</h3>
+<p>Open the <strong>Controller &amp; Hotkey Mapper</strong> and switch the face button layout. Use the input tester to see what your pad reports. Pairing is done in Android's Bluetooth settings (available from the system menu).</p>
+<h3 id="troubleshooting-the-stick-drifts-or-is-too-sensitive">The stick drifts or is too sensitive</h3>
+<p>Change the <strong>Analog Deadzone</strong> in the Controller &amp; Hotkey Mapper (35% to 75%).</p>
+<h3 id="troubleshooting-faq">FAQ</h3>
+<p><strong>Does Aion include games or BIOS files?</strong>
+No. Bring your own legally obtained files.</p>
+<p><strong>Does it include emulators?</strong>
+No. Aion launches emulators you install and helps with cores and BIOS files.</p>
+<p><strong>Where do I get it?</strong>
+There is no public release yet. Build it from source (<a href="#getting-started">Getting started</a>) and follow the <a href="https://github.com/Promethean-Works/aion">GitHub repository</a>.</p>
+<p><strong>Does it need internet?</strong>
+Only for scraping, RetroAchievements and save sync. Playing and browsing work offline.</p>
+<p><strong>Does it work on a phone or TV?</strong>
+It runs on any Android device but is designed for landscape handhelds and gamepads.</p>
+<p><strong>Is my data uploaded anywhere?</strong>
+No, except what you configure yourself: scraper lookups (game titles go to your chosen provider), RetroAchievements sync, and the WebDAV server you point it at.</p>
+<p><strong>Why "Aion"?</strong>
+In Greek myth, Aion is the god of unbounded, cyclical time, drawn as a youth inside a ring or as the serpent that bites its own tail. A game library is like that: you finish a game and years later start it again.</p>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>Aion, by <a href="https://promethean-works.github.io/website/">Promethean Works</a>.</span>
+  <span><a href="docs.html">Docs</a> · <a href="https://github.com/Promethean-Works/aion">GitHub</a> · <a href="https://promethean-works.github.io/athena/">Athena</a> · <a href="https://promethean-works.github.io/website/">Promethean Works</a></span>
+</div></footer>
+</body>
+</html>
