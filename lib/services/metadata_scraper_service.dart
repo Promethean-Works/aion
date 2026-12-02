@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../database/app_database.dart';
+import 'library_media_service.dart';
 
 class ScrapeCandidate {
   final String title;
@@ -179,18 +180,32 @@ class MetadataScraperService {
     required AppDatabase database,
   }) async {
     String? savedCoverPath = game.coverPath;
+    final root = await database.getSetting(LibraryMediaService.rootSettingKey);
+    final media = LibraryMediaService();
 
     if (candidate.boxArtUrl != null) {
       final resp = await http.get(Uri.parse(candidate.boxArtUrl!));
       if (resp.statusCode == 200) {
-        final appDir = await getApplicationSupportDirectory();
-        final coversDir = Directory(
-          p.join(appDir.path, 'covers', game.systemId),
-        );
-        if (!await coversDir.exists()) await coversDir.create(recursive: true);
-        final file = File(p.join(coversDir.path, '${game.id}.jpg'));
-        await file.writeAsBytes(resp.bodyBytes);
-        savedCoverPath = file.path;
+        // Prefer the ROM root so the cover survives an app reinstall.
+        savedCoverPath = root == null
+            ? null
+            : await media.saveCover(
+                root: root,
+                filePath: game.filePath,
+                bytes: resp.bodyBytes,
+              );
+        if (savedCoverPath == null) {
+          final appDir = await getApplicationSupportDirectory();
+          final coversDir = Directory(
+            p.join(appDir.path, 'covers', game.systemId),
+          );
+          if (!await coversDir.exists()) {
+            await coversDir.create(recursive: true);
+          }
+          final file = File(p.join(coversDir.path, '${game.id}.jpg'));
+          await file.writeAsBytes(resp.bodyBytes);
+          savedCoverPath = file.path;
+        }
       }
     }
 
@@ -201,5 +216,15 @@ class MetadataScraperService {
       developer: candidate.developer,
       synopsis: candidate.synopsis,
     );
+
+    if (root != null) {
+      await media.saveMetadata(
+        root: root,
+        filePath: game.filePath,
+        releaseYear: candidate.releaseYear,
+        developer: candidate.developer,
+        synopsis: candidate.synopsis,
+      );
+    }
   }
 }

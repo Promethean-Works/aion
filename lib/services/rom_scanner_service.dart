@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../database/app_database.dart';
 import '../models/config_models.dart';
+import 'library_media_service.dart';
 
 class ScanReport {
   final int totalFound;
@@ -126,10 +127,14 @@ class RomScannerService {
             errors.add('Could not write ${m3uFile.path}: $e');
             continue;
           }
-          final coverPath = await _findLocalCoverArt(
-            sysDir.path,
-            p.basenameWithoutExtension(discs.first.$2.path),
-          );
+          // The scraper names covers after the playlist; ES-style art uses
+          // the first disc's name.
+          final coverPath =
+              await _findLocalCoverArt(sysDir.path, entry.key) ??
+              await _findLocalCoverArt(
+                sysDir.path,
+                p.basenameWithoutExtension(discs.first.$2.path),
+              );
           validPaths.add(m3uFile.path);
           systemCount++;
           m3uCreated++;
@@ -164,6 +169,14 @@ class RomScannerService {
 
     await database.upsertScannedGames(entriesToUpsert);
     await database.deleteMissingGames(validPaths);
+    try {
+      await LibraryMediaService().restoreMetadata(
+        root: rootRomDirectory,
+        database: database,
+      );
+    } catch (e) {
+      errors.add('Could not restore saved metadata: $e');
+    }
 
     return ScanReport(
       totalFound: entriesToUpsert.length,
