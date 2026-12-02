@@ -103,56 +103,132 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
 
   Future<void> _editKeys() async {
     final db = ref.read(databaseProvider);
-    const keys = {
-      'tgdb_api_key': 'TheGamesDB API key',
-      'ss_devid': 'ScreenScraper dev ID',
-      'ss_devpassword': 'ScreenScraper dev password',
-      'ss_user': 'ScreenScraper username',
-      'ss_pass': 'ScreenScraper password',
-    };
-    final ctrls = {
-      for (final k in keys.keys)
-        k: TextEditingController(text: await db.getSetting(k) ?? ''),
-    };
+    const sections = <(String, String, List<(String, String, bool)>)>[
+      (
+        'ScreenScraper',
+        'Free account at screenscraper.fr. Dev ID/password are optional.',
+        [
+          ('ss_user', 'Username', false),
+          ('ss_pass', 'Password', true),
+          ('ss_devid', 'Dev ID', false),
+          ('ss_devpassword', 'Dev password', true),
+        ],
+      ),
+      (
+        'TheGamesDB',
+        'Request a key at thegamesdb.net.',
+        [('tgdb_api_key', 'API key', true)],
+      ),
+    ];
+    final ctrls = <String, TextEditingController>{};
+    for (final s in sections) {
+      for (final f in s.$3) {
+        ctrls[f.$1] = TextEditingController(
+          text: await db.getSetting(f.$1) ?? '',
+        );
+      }
+    }
     if (!mounted) return;
+    final revealed = <String>{};
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Scraper API keys'),
-        content: SizedBox(
-          width: 440,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) {
+          final size = MediaQuery.sizeOf(ctx);
+          return AlertDialog(
+            insetPadding: const EdgeInsets.all(16),
+            title: const Row(
               children: [
-                for (final e in keys.entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: TextField(
-                      controller: ctrls[e.key],
-                      obscureText: e.key.contains('pass'),
-                      decoration: InputDecoration(labelText: e.value),
-                    ),
+                Icon(Icons.vpn_key_rounded, color: Color(0xFF38BDF8)),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Scraper API keys',
+                    overflow: TextOverflow.ellipsis,
                   ),
+                ),
               ],
             ),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Save'),
-          ),
-        ],
+            content: SizedBox(
+              width: (size.width - 80).clamp(280.0, 520.0),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final s in sections) ...[
+                      Text(
+                        s.$1,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        s.$2,
+                        style: const TextStyle(
+                          color: Colors.white54,
+                          fontSize: 12,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      for (final f in s.$3)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: TextField(
+                            controller: ctrls[f.$1],
+                            obscureText: f.$3 && !revealed.contains(f.$1),
+                            autocorrect: false,
+                            enableSuggestions: false,
+                            decoration: InputDecoration(
+                              labelText: f.$2,
+                              isDense: true,
+                              border: const OutlineInputBorder(),
+                              suffixIcon: f.$3
+                                  ? IconButton(
+                                      icon: Icon(
+                                        revealed.contains(f.$1)
+                                            ? Icons.visibility_off
+                                            : Icons.visibility,
+                                      ),
+                                      onPressed: () => setLocal(() {
+                                        revealed.contains(f.$1)
+                                            ? revealed.remove(f.$1)
+                                            : revealed.add(f.$1);
+                                      }),
+                                    )
+                                  : null,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(height: 8),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Save'),
+              ),
+            ],
+          );
+        },
       ),
     );
     if (ok == true) {
       for (final e in ctrls.entries) {
         await db.setSetting(e.key, e.value.text.trim());
+      }
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('API keys saved')));
       }
     }
     for (final c in ctrls.values) {
@@ -187,10 +263,15 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
     final picked = await showDialog<ScrapeCandidate>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Matches for "$query"'),
+        insetPadding: const EdgeInsets.all(16),
+        title: Text(
+          'Matches for "$query"',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         content: SizedBox(
-          width: 520,
-          height: 320,
+          width: (MediaQuery.sizeOf(ctx).width - 80).clamp(280.0, 520.0),
+          height: (MediaQuery.sizeOf(ctx).height - 220).clamp(120.0, 320.0),
           child: ListView(
             children: [
               for (var i = 0; i < candidates.length; i++)
@@ -200,9 +281,15 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                     autofocus: i == 0,
                     onActivate: () => Navigator.pop(ctx, candidates[i]),
                     child: ListTile(
-                      title: Text(candidates[i].title),
+                      title: Text(
+                        candidates[i].title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                       subtitle: Text(
                         '${candidates[i].releaseYear} • ${candidates[i].developer}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ),

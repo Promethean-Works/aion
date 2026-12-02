@@ -17,7 +17,7 @@ Future<String?> promptForText(
   return showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(title),
+      title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
       content: TextField(
         controller: c,
         autofocus: true,
