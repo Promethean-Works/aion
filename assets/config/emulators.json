@@ -660,5 +660,93 @@
     "useDataUri": true,
     "extras": {},
     "activity": "com.flycast.emulator.MainActivity"
+  },
+  {
+    "id": "retroarch_gpsp",
+    "displayName": "RetroArch (gpSP)",
+    "systemIds": [
+      "gba"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gpsp_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_fceumm",
+    "displayName": "RetroArch (FCEUmm)",
+    "systemIds": [
+      "nes",
+      "fds"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fceumm_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_bsnes",
+    "displayName": "RetroArch (bsnes)",
+    "systemIds": [
+      "snes"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bsnes_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_pcsx_rearmed",
+    "displayName": "RetroArch (PCSX ReARMed)",
+    "systemIds": [
+      "psx"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pcsx_rearmed_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_picodrive_md",
+    "displayName": "RetroArch (PicoDrive)",
+    "systemIds": [
+      "genesis",
+      "mastersystem",
+      "segacd"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
   }
 ]

@@ -48,6 +48,9 @@ class CollectionGames extends Table {
 }
 
 @DriftDatabase(tables: [Games, AppSettings, Collections, CollectionGames])
+/// Settings key holding the emulator/core chosen for every game of a system.
+String systemEmulatorSettingKey(String systemId) => 'emulator_$systemId';
+
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'aion_library'));
 
@@ -180,6 +183,15 @@ class AppDatabase extends _$AppDatabase {
     await (update(games)..where((t) => t.id.equals(gameId))).write(
       GamesCompanion(emulatorOverrideId: Value(emulatorId)),
     );
+  }
+
+  Future<void> setSystemEmulator(String systemId, String? emulatorId) async {
+    final key = systemEmulatorSettingKey(systemId);
+    if (emulatorId == null) {
+      await (delete(appSettings)..where((t) => t.key.equals(key))).go();
+    } else {
+      await setSetting(key, emulatorId);
+    }
   }
 
   Future<void> recordGameLaunch(int gameId, int currentPlayCount) async {

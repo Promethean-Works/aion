@@ -94,6 +94,8 @@ final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
               .map((e) => e.trim())
               .where((e) => e.isNotEmpty)
               .toList();
+    // A user-chosen system-wide emulator/core replaces the bundled default.
+    final chosen = await db.getSetting(systemEmulatorSettingKey(s.id));
     out.add(
       SystemConfig(
         id: s.id,
@@ -102,7 +104,8 @@ final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
         folderNames: names,
         accentColor: s.accentColor,
         supportedExtensions: s.supportedExtensions,
-        defaultEmulatorId: s.defaultEmulatorId,
+        defaultEmulatorId: chosen ?? s.defaultEmulatorId,
+        screenscraperId: s.screenscraperId,
       ),
     );
   }

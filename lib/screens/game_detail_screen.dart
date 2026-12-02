@@ -120,18 +120,69 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     }
   }
 
-  void _cycleEmulator(
+  /// Lets the user pick the emulator / RetroArch core, remembered either for
+  /// this game only or for every game of the system.
+  Future<void> _pickEmulator(
     Game game,
+    SystemConfig? system,
     List<EmulatorProfile> emus,
     EmulatorProfile? current,
-  ) {
+  ) async {
     final options = emus
         .where((e) => e.systemIds.contains(game.systemId))
         .toList();
-    if (options.length < 2) return;
-    final i = options.indexWhere((e) => e.id == current?.id);
-    final next = options[(i + 1) % options.length];
-    ref.read(databaseProvider).setEmulatorOverride(game.id, next.id);
+    if (options.isEmpty) return;
+    final db = ref.read(databaseProvider);
+    final systemName = system?.shortName ?? 'system';
+    var forSystem = false;
+    final choice = await showDialog<Object>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => SimpleDialog(
+          title: const Text('Emulator / core'),
+          children: [
+            SwitchListTile(
+              title: Text(
+                forSystem ? 'Apply to all $systemName games' : 'This game only',
+              ),
+              value: forSystem,
+              onChanged: (v) => setLocal(() => forSystem = v),
+            ),
+            for (final e in options)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, e),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(e.displayName)),
+                    if (e.id == current?.id) const Icon(Icons.check, size: 18),
+                  ],
+                ),
+              ),
+            if (game.emulatorOverrideId != null)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(ctx, 'clear'),
+                child: Text(
+                  'Clear this game\'s override',
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    if (choice == 'clear') {
+      await db.setEmulatorOverride(game.id, null);
+    } else if (choice is EmulatorProfile) {
+      if (forSystem) {
+        // The system default now covers this game; drop any per-game override.
+        await db.setSystemEmulator(game.systemId, choice.id);
+        await db.setEmulatorOverride(game.id, null);
+        ref.invalidate(systemsConfigProvider);
+      } else {
+        await db.setEmulatorOverride(game.id, choice.id);
+      }
+    }
   }
 
   @override
@@ -327,8 +378,12 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                           borderRadius: BorderRadius.circular(
                                             30,
                                           ),
-                                          onActivate: () =>
-                                              _cycleEmulator(game, emus, emu),
+                                          onActivate: () => _pickEmulator(
+                                            game,
+                                            system,
+                                            emus,
+                                            emu,
+                                          ),
                                           child: Container(
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 26,
