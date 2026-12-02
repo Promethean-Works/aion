@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -113,7 +114,7 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     final emulators = ref.watch(emulatorsConfigProvider).value ?? const [];
     final cores = emulators
         .where((e) => e.extras.containsKey('LIBRETRO'))
@@ -173,7 +174,7 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
                                 backgroundColor: accent.withValues(alpha: 0.18),
                                 child: Text(
                                   req.systemShortName,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: accent,
@@ -210,10 +211,7 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
                         accentColor: accent,
                         onActivate: () {},
                         child: ListTile(
-                          leading: const Icon(
-                            Icons.extension_rounded,
-                            color: accent,
-                          ),
+                          leading: Icon(Icons.extension_rounded, color: accent),
                           title: Text(
                             core,
                             style: const TextStyle(fontSize: 15),

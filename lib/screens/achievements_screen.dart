@@ -1,6 +1,9 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
@@ -110,7 +113,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     final games = ref.watch(allGamesStreamProvider).value ?? const [];
     final plays = games.fold<int>(0, (s, g) => s + g.playCount);
     final mastered = _progress.where((g) => g.hardcoreMastered).length;
@@ -131,7 +134,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFF151C2C),
+          color: context.aion.card,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.amberAccent.withValues(alpha: 0.4)),
         ),
@@ -179,7 +182,7 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
                   onActivate: () {},
                   child: Container(
                     padding: const EdgeInsets.all(14),
-                    color: const Color(0xFF151C2C),
+                    color: context.aion.card,
                     child: Row(
                       children: [
                         Icon(Icons.emoji_events_rounded, size: 34, color: c),
@@ -238,7 +241,7 @@ class _Stat extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFF151C2C),
+        color: context.aion.card,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white10),
       ),

@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -281,7 +284,7 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
     final games = ref.watch(allGamesStreamProvider).value ?? const <Game>[];
     final job = ref.watch(scraperJobProvider);
     final missing = games.where((g) => g.coverPath == null).length;
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
 
     Widget toggle(String label, bool v, ValueChanged<bool> on) =>
         SwitchListTile(
@@ -324,7 +327,7 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                     onActivate: () => _toggleScrape(games),
                     child: Container(
                       padding: const EdgeInsets.all(18),
-                      color: const Color(0xFF151C2C),
+                      color: context.aion.card,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -382,7 +385,7 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                   ),
                   const SizedBox(height: 16),
                   Material(
-                    color: const Color(0xFF151C2C),
+                    color: context.aion.card,
                     borderRadius: BorderRadius.circular(14),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -439,7 +442,7 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF151C2C),
+                    color: context.aion.card,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: Colors.white12),
                   ),

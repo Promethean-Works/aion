@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/aion_theme.dart';
+
 /// Cover art from a local file, or a generated placeholder with the title.
 class GameCover extends StatelessWidget {
   final String? coverPath;
@@ -23,18 +25,18 @@ class GameCover extends StatelessWidget {
       return Image.file(
         File(path),
         fit: fit,
-        errorBuilder: (_, _, _) => _placeholder(),
+        errorBuilder: (_, _, _) => _placeholder(context),
       );
     }
-    return _placeholder();
+    return _placeholder(context);
   }
 
-  Widget _placeholder() => Container(
+  Widget _placeholder(BuildContext context) => Container(
     decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [color.withValues(alpha: 0.55), const Color(0xFF151C2C)],
+        colors: [color.withValues(alpha: 0.55), context.aion.card],
       ),
     ),
     padding: const EdgeInsets.all(10),

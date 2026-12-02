@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -70,7 +73,7 @@ class _SafManagerScreenState extends ConsumerState<SafManagerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     return AionScaffold(
       title: 'Scoped Storage & SAF Manager',
       extraBindings: {
@@ -115,7 +118,7 @@ class _SafManagerScreenState extends ConsumerState<SafManagerScreen> {
                                 const SizedBox(height: 6),
                                 Text(
                                   _treeName ?? _treeUri ?? 'No folder selected',
-                                  style: const TextStyle(color: accent),
+                                  style: TextStyle(color: accent),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -137,7 +140,7 @@ class _SafManagerScreenState extends ConsumerState<SafManagerScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF151C2C),
+                      color: context.aion.card,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
@@ -166,7 +169,7 @@ class _SafManagerScreenState extends ConsumerState<SafManagerScreen> {
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF151C2C),
+                        color: context.aion.card,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(

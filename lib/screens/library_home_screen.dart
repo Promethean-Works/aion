@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -207,7 +210,7 @@ class _TabBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
-        color: const Color(0xFF151C2C),
+        color: context.aion.card,
         borderRadius: BorderRadius.circular(30),
       ),
       child: SingleChildScrollView(
@@ -278,7 +281,7 @@ class _GameGrid extends StatelessWidget {
     required this.onQuick,
   });
 
-  Widget _card(Game g, int i) {
+  Widget _card(BuildContext context, Game g, int i) {
     final color = colorFor[g.systemId] ?? accent;
     final isM3u = g.filePath.toLowerCase().endsWith('.m3u');
     return _QuickOptionsFocus(
@@ -288,7 +291,7 @@ class _GameGrid extends StatelessWidget {
         accentColor: accent,
         onActivate: () => onOpen(g),
         child: Container(
-          color: const Color(0xFF1B2335),
+          color: context.aion.cardAlt,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -358,7 +361,7 @@ class _GameGrid extends StatelessWidget {
             accentColor: accent,
             onActivate: () => onOpen(games[i]),
             child: Container(
-              color: const Color(0xFF1B2335),
+              color: context.aion.cardAlt,
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 children: [
@@ -386,7 +389,7 @@ class _GameGrid extends StatelessWidget {
         itemCount: games.length,
         separatorBuilder: (_, _) => const SizedBox(width: 18),
         itemBuilder: (_, i) =>
-            AspectRatio(aspectRatio: 0.72, child: _card(games[i], i)),
+            AspectRatio(aspectRatio: 0.72, child: _card(context, games[i], i)),
       );
     }
     return GridView.builder(
@@ -398,7 +401,7 @@ class _GameGrid extends StatelessWidget {
         mainAxisSpacing: 16,
       ),
       itemCount: games.length,
-      itemBuilder: (_, i) => _card(games[i], i),
+      itemBuilder: (_, i) => _card(context, games[i], i),
     );
   }
 }

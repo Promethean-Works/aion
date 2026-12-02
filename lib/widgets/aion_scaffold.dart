@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 
 import 'controller_legend_bar.dart';
@@ -56,7 +59,7 @@ class AionScaffold extends StatelessWidget {
                             horizontal: 12,
                             vertical: 8,
                           ),
-                          color: const Color(0xFF151C2C),
+                          color: context.aion.card,
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [

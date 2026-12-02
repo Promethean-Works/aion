@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
@@ -80,12 +83,12 @@ class _SaveSyncScreenState extends ConsumerState<SaveSyncScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     InputDecoration deco(String l, [String? hint]) => InputDecoration(
       labelText: l,
       hintText: hint,
       filled: true,
-      fillColor: const Color(0xFF151C2C),
+      fillColor: context.aion.card,
     );
 
     return AionScaffold(
@@ -102,7 +105,7 @@ class _SaveSyncScreenState extends ConsumerState<SaveSyncScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFF151C2C),
+                color: context.aion.card,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: (_ok ? Colors.greenAccent : accent).withValues(
@@ -184,7 +187,7 @@ class _SaveSyncScreenState extends ConsumerState<SaveSyncScreen> {
                                       SaveSyncService.defaultTargets[i],
                                     ),
                               child: ListTile(
-                                leading: const Icon(
+                                leading: Icon(
                                   Icons.cloud_upload_rounded,
                                   color: accent,
                                 ),
@@ -200,7 +203,7 @@ class _SaveSyncScreenState extends ConsumerState<SaveSyncScreen> {
                                     color: Colors.white54,
                                   ),
                                 ),
-                                trailing: const StatusChip('PUSH ZIP', accent),
+                                trailing: StatusChip('PUSH ZIP', accent),
                               ),
                             ),
                           ),

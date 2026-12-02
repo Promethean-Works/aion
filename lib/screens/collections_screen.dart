@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/aion_theme.dart';
+
 import '../database/app_database.dart';
 import '../providers/app_providers.dart';
 import '../widgets/add_to_collection_dialog.dart';
@@ -162,7 +164,7 @@ class _CollectionsScreenState extends ConsumerState<CollectionsScreen> {
               child: GamepadFocusCard(
                 onActivate: _create,
                 child: Container(
-                  color: const Color(0xFF151C2C),
+                  color: context.aion.card,
                   alignment: Alignment.center,
                   child: const Column(
                     mainAxisSize: MainAxisSize.min,
@@ -200,7 +202,7 @@ class _CollectionsScreenState extends ConsumerState<CollectionsScreen> {
                     end: Alignment.bottomRight,
                     colors: [
                       item.color.withValues(alpha: 0.22),
-                      const Color(0xFF151C2C),
+                      context.aion.card,
                     ],
                   ),
                 ),

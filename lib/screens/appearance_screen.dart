@@ -25,7 +25,9 @@ class AppearanceScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(appearanceProvider);
     final notifier = ref.read(appearanceProvider.notifier);
-    final bg = s.oledPureBlack ? Colors.black : AionColors.background;
+    final theme = AionThemes.byId(s.themeId);
+    final bg = theme.surfaces.background;
+    final themeIdx = AionThemes.all.indexOf(theme);
     final paletteIdx = AionColors.palettes.indexOf(s.accentColor).clamp(0, 3);
 
     Widget tile(
@@ -106,10 +108,12 @@ class AppearanceScreen extends ConsumerWidget {
                     },
                   ),
                   tile(
-                    'OLED Pure Black Mode',
-                    s.oledPureBlack ? 'ON' : 'OFF',
+                    'Color Theme',
+                    theme.name,
                     () => notifier.state = s.copyWith(
-                      oledPureBlack: !s.oledPureBlack,
+                      themeId: AionThemes
+                          .all[(themeIdx + 1) % AionThemes.all.length]
+                          .id,
                     ),
                   ),
                   tile(
@@ -215,7 +219,7 @@ class AppearanceScreen extends ConsumerWidget {
                           return Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: AionColors.card,
+                              color: theme.surfaces.card,
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
                                 color: focused ? s.accentColor : Colors.white12,

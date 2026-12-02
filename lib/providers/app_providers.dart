@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -30,14 +32,14 @@ class ControllerConfig {
 
 class AppearanceState {
   final int gridColumns;
-  final bool oledPureBlack;
+  final String themeId;
   final bool showPlatformBadges;
   final Color accentColor;
   final String layoutMode; // grid | carousel | list
 
   const AppearanceState({
     this.gridColumns = 5,
-    this.oledPureBlack = false,
+    this.themeId = 'midnight',
     this.showPlatformBadges = true,
     this.accentColor = const Color(0xFF38BDF8),
     this.layoutMode = 'grid',
@@ -45,13 +47,13 @@ class AppearanceState {
 
   AppearanceState copyWith({
     int? gridColumns,
-    bool? oledPureBlack,
+    String? themeId,
     bool? showPlatformBadges,
     Color? accentColor,
     String? layoutMode,
   }) => AppearanceState(
     gridColumns: gridColumns ?? this.gridColumns,
-    oledPureBlack: oledPureBlack ?? this.oledPureBlack,
+    themeId: themeId ?? this.themeId,
     showPlatformBadges: showPlatformBadges ?? this.showPlatformBadges,
     accentColor: accentColor ?? this.accentColor,
     layoutMode: layoutMode ?? this.layoutMode,
@@ -142,6 +144,42 @@ final controllerConfigProvider = StateProvider<ControllerConfig>(
 final appearanceProvider = StateProvider<AppearanceState>(
   (ref) => const AppearanceState(),
 );
+
+const _kAppearanceKey = 'appearance';
+
+/// Loads the saved appearance on startup, then persists every change.
+final appearancePersistenceProvider = FutureProvider<void>((ref) async {
+  final db = ref.read(databaseProvider);
+  final raw = await db.getSetting(_kAppearanceKey);
+  if (raw != null) {
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      const d = AppearanceState();
+      ref.read(appearanceProvider.notifier).state = AppearanceState(
+        gridColumns: (m['gridColumns'] as int?)?.clamp(4, 6) ?? d.gridColumns,
+        themeId: m['themeId'] as String? ?? d.themeId,
+        showPlatformBadges:
+            m['showPlatformBadges'] as bool? ?? d.showPlatformBadges,
+        accentColor: Color(m['accent'] as int? ?? d.accentColor.toARGB32()),
+        layoutMode: m['layoutMode'] as String? ?? d.layoutMode,
+      );
+    } catch (_) {
+      // Corrupt saved value: keep defaults.
+    }
+  }
+  ref.listen<AppearanceState>(appearanceProvider, (_, s) {
+    db.setSetting(
+      _kAppearanceKey,
+      jsonEncode({
+        'gridColumns': s.gridColumns,
+        'themeId': s.themeId,
+        'showPlatformBadges': s.showPlatformBadges,
+        'accent': s.accentColor.toARGB32(),
+        'layoutMode': s.layoutMode,
+      }),
+    );
+  });
+});
 
 final filteredGamesProvider = Provider<AsyncValue<List<Game>>>((ref) {
   final gamesAsync = ref.watch(allGamesStreamProvider);

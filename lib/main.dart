@@ -26,12 +26,16 @@ class AionApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ap = ref.watch(appearanceProvider);
     ref.watch(audioInitProvider);
+    ref.watch(appearancePersistenceProvider);
     final onboarding = ref.watch(onboardingCompleteProvider);
 
     return MaterialApp(
       title: 'AION',
       debugShowCheckedModeBanner: false,
-      theme: buildAionTheme(accent: ap.accentColor, oled: ap.oledPureBlack),
+      theme: buildAionTheme(
+        accent: ap.accentColor,
+        theme: AionThemes.byId(ap.themeId),
+      ),
       home: onboarding.when(
         loading: () =>
             const Scaffold(body: Center(child: CircularProgressIndicator())),

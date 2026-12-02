@@ -2,6 +2,9 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -133,7 +136,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     final games = ref.watch(allGamesStreamProvider).value ?? const <Game>[];
     final systems =
         ref.watch(systemsConfigProvider).value ?? const <SystemConfig>[];
@@ -288,7 +291,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                           vertical: 16,
                                         ),
                                         color: const Color(0xFF0E2A47),
-                                        child: const Row(
+                                        child: Row(
                                           children: [
                                             Icon(
                                               Icons.play_arrow_rounded,
@@ -317,7 +320,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                           horizontal: 26,
                                           vertical: 16,
                                         ),
-                                        color: const Color(0xFF1B2335),
+                                        color: context.aion.cardAlt,
                                         child: Text(
                                           emu?.displayName ?? 'No emulator',
                                           style: const TextStyle(fontSize: 18),
@@ -334,7 +337,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                       ),
                                       child: Container(
                                         padding: const EdgeInsets.all(16),
-                                        color: const Color(0xFF1B2335),
+                                        color: context.aion.cardAlt,
                                         child: Icon(
                                           game.isFavorite
                                               ? Icons.favorite
@@ -357,7 +360,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                           ),
                                       child: Container(
                                         padding: const EdgeInsets.all(16),
-                                        color: const Color(0xFF1B2335),
+                                        color: context.aion.cardAlt,
                                         child: const Icon(
                                           Icons.playlist_add,
                                           color: Colors.white70,

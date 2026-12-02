@@ -21,7 +21,7 @@ class FolderMappingScreen extends ConsumerWidget {
     final systems = ref.watch(systemsConfigProvider).value ?? const [];
     final emus = ref.watch(emulatorsConfigProvider).value ?? const [];
     final root = ref.watch(rootRomPathProvider).value;
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
 
     return AionScaffold(
       title: 'System Folder Mapping & Launcher Mode',
@@ -72,7 +72,7 @@ class FolderMappingScreen extends ConsumerWidget {
               ),
               trailing: found
                   ? const StatusChip('FOLDER FOUND', Colors.greenAccent)
-                  : const StatusChip('NOT FOUND', accent),
+                  : StatusChip('NOT FOUND', accent),
             ),
           );
         },

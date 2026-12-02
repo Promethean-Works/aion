@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,7 +24,7 @@ class _ControllerMapperScreenState
   @override
   Widget build(BuildContext context) {
     final config = ref.watch(controllerConfigProvider);
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
 
     Widget tile(
       String title,
@@ -45,7 +48,7 @@ class _ControllerMapperScreenState
                 : Text(sub, style: const TextStyle(color: Colors.white54)),
             trailing: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: accent,
                 fontSize: 16,
@@ -88,18 +91,14 @@ class _ControllerMapperScreenState
                 child: Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF151C2C),
+                    color: context.aion.card,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(color: Colors.white12),
                   ),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(
-                        Icons.gamepad_rounded,
-                        size: 96,
-                        color: accent,
-                      ),
+                      Icon(Icons.gamepad_rounded, size: 96, color: accent),
                       const SizedBox(height: 16),
                       const Text(
                         'LIVE INPUT TESTER',
@@ -113,7 +112,7 @@ class _ControllerMapperScreenState
                       Text(
                         _lastKey,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                           color: accent,

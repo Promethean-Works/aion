@@ -49,3 +49,6 @@ Thumbs.db
 .agents/state/
 .worktrees/
 CLAUDE.local.md
+
+# Flutter golden test failure output
+test/failures/

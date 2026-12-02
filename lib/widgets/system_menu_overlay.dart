@@ -1,5 +1,6 @@
 import 'package:android_intent_plus/android_intent.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,7 +19,7 @@ Future<void> showAionSystemMenuOverlay(
   BuildContext context,
   WidgetRef ref,
 ) async {
-  const accent = Color(0xFF38BDF8);
+  final accent = Theme.of(context).colorScheme.primary;
   final nav = Navigator.of(context);
 
   Widget item(

@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -67,7 +70,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     final emuStatus =
         ref.watch(emulatorInstallStatusProvider).value ?? const {};
     final emulators = ref.watch(emulatorsConfigProvider).value ?? const [];
@@ -165,7 +168,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             onActivate: action,
                             child: Container(
                               padding: const EdgeInsets.all(28),
-                              color: const Color(0xFF151C2C),
+                              color: context.aion.card,
                               child: Row(
                                 children: [
                                   Icon(
@@ -199,7 +202,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                         const SizedBox(height: 14),
                                         Text(
                                           buttonLabel,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: accent,
                                             fontWeight: FontWeight.w800,
                                           ),
@@ -287,7 +290,7 @@ class _StepPill extends StatelessWidget {
       decoration: BoxDecoration(
         color: active
             ? const Color(0xFF38BDF8).withValues(alpha: 0.25)
-            : const Color(0xFF151C2C),
+            : context.aion.card,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
           color: active ? const Color(0xFF38BDF8) : Colors.white12,

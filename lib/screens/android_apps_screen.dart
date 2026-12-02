@@ -1,4 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/aion_theme.dart';
+
 import 'package:installed_apps/installed_apps.dart';
 
 import '../widgets/gamepad_focus_card.dart';
@@ -83,7 +86,7 @@ class AndroidAppsViewState extends State<AndroidAppsView> {
             accentColor: widget.accent,
             onActivate: () => InstalledApps.startApp(app.packageName),
             child: Container(
-              color: const Color(0xFF1B2335),
+              color: context.aion.cardAlt,
               padding: const EdgeInsets.all(12),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,

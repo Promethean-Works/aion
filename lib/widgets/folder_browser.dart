@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+
 import 'package:path/path.dart' as p;
 
 import 'gamepad_focus_card.dart';
@@ -104,7 +105,7 @@ class _FolderBrowserState extends State<_FolderBrowser> {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFF38BDF8);
+    final accent = Theme.of(context).colorScheme.primary;
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.gameButtonB): () =>
