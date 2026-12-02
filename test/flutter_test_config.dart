@@ -21,6 +21,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   await _loadIconFont();
+  await _loadHeadingFont();
 
   goldenTestDefaultDevices = [aionHandheld];
   goldenTestSupportedDevices = [aionHandheld];
@@ -55,4 +56,14 @@ Future<void> _loadIconFont() async {
           ..addFont(icons.readAsBytes().then((b) => ByteData.view(b.buffer))))
         .load();
   } catch (_) {}
+}
+
+/// Bundled assets are not registered under `flutter test`; load the shared
+/// heading font by hand so goldens show real text instead of boxes.
+Future<void> _loadHeadingFont() async {
+  final file = File('assets/fonts/LibreBaskerville.ttf');
+  if (!file.existsSync()) return;
+  await (FontLoader(
+    'LibreBaskerville',
+  )..addFont(file.readAsBytes().then((b) => ByteData.view(b.buffer)))).load();
 }

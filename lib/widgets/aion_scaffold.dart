@@ -85,8 +85,9 @@ class AionScaffold extends StatelessWidget {
                         title,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w600,
+                          fontFamily: 'LibreBaskerville',
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),

@@ -146,6 +146,22 @@ ThemeData buildAionTheme({
     cardColor: s.card,
     dialogTheme: DialogThemeData(backgroundColor: s.dialog),
     listTileTheme: ListTileThemeData(tileColor: s.card),
+    textTheme: _withHeadingFont(base.textTheme),
     extensions: [s],
+  );
+}
+
+/// Headings use the shared Promethean Works serif; body text stays default.
+TextTheme _withHeadingFont(TextTheme t) {
+  TextStyle? h(TextStyle? x) =>
+      x?.copyWith(fontFamily: 'LibreBaskerville', fontWeight: FontWeight.w700);
+  return t.copyWith(
+    displayLarge: h(t.displayLarge),
+    displayMedium: h(t.displayMedium),
+    displaySmall: h(t.displaySmall),
+    headlineLarge: h(t.headlineLarge),
+    headlineMedium: h(t.headlineMedium),
+    headlineSmall: h(t.headlineSmall),
+    titleLarge: h(t.titleLarge),
   );
 }
