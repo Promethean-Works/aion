@@ -17,6 +17,24 @@ const aionHandheld = Device(
   platform: TargetPlatform.android,
 );
 
+/// Landscape phone (about 915x412 dp, like a Pixel 8 Pro rotated).
+const aionPhone = Device(
+  name: 'aion phone',
+  devicePixelRatio: 2,
+  width: 915,
+  height: 412,
+  platform: TargetPlatform.android,
+);
+
+/// Landscape 10" tablet (1280x800 dp).
+const aionTablet = Device(
+  name: 'aion tablet',
+  devicePixelRatio: 1.5,
+  width: 1280,
+  height: 800,
+  platform: TargetPlatform.android,
+);
+
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
 

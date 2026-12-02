@@ -1,5 +1,5 @@
-// One golden per AION screen, rendered at 1920x1080 (see flutter_test_config.dart).
-// Images land in test/goldens/screens/en/dark/.
+// One golden per AION screen, rendered on handheld (1920x1080), phone and tablet (see flutter_test_config.dart).
+// Images land in test/goldens/screens/<device>/en/dark/.
 // Update: flutter test --update-goldens test/golden_screenshots_test.dart
 import 'package:aion_launcher/screens/achievements_screen.dart';
 import 'package:aion_launcher/screens/appearance_screen.dart';
@@ -19,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_test/golden_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'flutter_test_config.dart';
 import 'test_support.dart';
 
 void main() {
@@ -41,12 +42,22 @@ void main() {
     'Folder mapping': const FolderMappingScreen(),
   };
 
-  for (final e in screens.entries) {
-    goldenTest(
-      name: e.key,
-      subdirectory: 'screens',
-      tags: 'golden_test',
-      builder: (_) => ProviderScope(overrides: testOverrides(), child: e.value),
-    );
+  final devices = <String, Device>{
+    'handheld': aionHandheld,
+    'phone': aionPhone,
+    'tablet': aionTablet,
+  };
+
+  for (final d in devices.entries) {
+    for (final e in screens.entries) {
+      goldenTest(
+        name: e.key,
+        subdirectory: 'screens/${d.key}',
+        supportedDevices: [d.value],
+        tags: 'golden_test',
+        builder: (_) =>
+            ProviderScope(overrides: testOverrides(), child: e.value),
+      );
+    }
   }
 }
