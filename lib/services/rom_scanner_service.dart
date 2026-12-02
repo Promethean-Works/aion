@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:path/path.dart' as p;
 import 'package:permission_handler/permission_handler.dart';
+
 import '../database/app_database.dart';
 import '../models/config_models.dart';
 
@@ -30,7 +32,8 @@ class RomScannerService {
   Future<bool> requestStoragePermissions() async {
     if (!Platform.isAndroid) return true;
     if (await Permission.manageExternalStorage.isGranted) return true;
-    if ((await Permission.manageExternalStorage.request()).isGranted) return true;
+    if ((await Permission.manageExternalStorage.request()).isGranted)
+      return true;
     return (await Permission.storage.request()).isGranted;
   }
 
@@ -80,14 +83,17 @@ class RomScannerService {
         final multiDiscGroups = <String, List<(int, File)>>{};
 
         try {
-          await for (final entity
-              in sysDir.list(recursive: true, followLinks: false)) {
+          await for (final entity in sysDir.list(
+            recursive: true,
+            followLinks: false,
+          )) {
             if (entity is! File) continue;
             final fileName = p.basename(entity.path);
             if (fileName.startsWith('.')) continue;
             final ext = p.extension(fileName).toLowerCase();
             if (ext == '.m3u') continue; // rebuilt from disc files
-            if (!system.supportedExtensions.contains(ext) && ext != '.zip') continue;
+            if (!system.supportedExtensions.contains(ext) && ext != '.zip')
+              continue;
 
             final discMatch = _discTagRegex.firstMatch(fileName);
             if (discMatch != null) {
@@ -121,16 +127,20 @@ class RomScannerService {
             continue;
           }
           final coverPath = await _findLocalCoverArt(
-              sysDir.path, p.basenameWithoutExtension(discs.first.$2.path));
+            sysDir.path,
+            p.basenameWithoutExtension(discs.first.$2.path),
+          );
           validPaths.add(m3uFile.path);
           systemCount++;
           m3uCreated++;
-          entriesToUpsert.add(GamesCompanion(
-            systemId: Value(system.id),
-            title: Value(entry.key),
-            filePath: Value(m3uFile.path),
-            coverPath: Value(coverPath),
-          ));
+          entriesToUpsert.add(
+            GamesCompanion(
+              systemId: Value(system.id),
+              title: Value(entry.key),
+              filePath: Value(m3uFile.path),
+              coverPath: Value(coverPath),
+            ),
+          );
         }
 
         for (final romFile in singleDiscFiles) {
@@ -139,12 +149,14 @@ class RomScannerService {
           final coverPath = await _findLocalCoverArt(sysDir.path, rawBase);
           validPaths.add(romFile.path);
           systemCount++;
-          entriesToUpsert.add(GamesCompanion(
-            systemId: Value(system.id),
-            title: Value(cleanTitle.isEmpty ? rawBase : cleanTitle),
-            filePath: Value(romFile.path),
-            coverPath: Value(coverPath),
-          ));
+          entriesToUpsert.add(
+            GamesCompanion(
+              systemId: Value(system.id),
+              title: Value(cleanTitle.isEmpty ? rawBase : cleanTitle),
+              filePath: Value(romFile.path),
+              coverPath: Value(coverPath),
+            ),
+          );
         }
       }
       countsBySystem[system.id] = systemCount;
@@ -161,13 +173,17 @@ class RomScannerService {
     );
   }
 
-  Future<String?> _findLocalCoverArt(String systemDirPath, String rawBaseName) async {
+  Future<String?> _findLocalCoverArt(
+    String systemDirPath,
+    String rawBaseName,
+  ) async {
     const coverFolders = ['media/covers', 'covers', 'images', 'boxart'];
     const imageExts = ['.png', '.jpg', '.jpeg', '.webp'];
     for (final folder in coverFolders) {
       for (final ext in imageExts) {
-        final candidate =
-            File(p.join(systemDirPath, folder, '$rawBaseName$ext'));
+        final candidate = File(
+          p.join(systemDirPath, folder, '$rawBaseName$ext'),
+        );
         if (await candidate.exists()) return candidate.path;
       }
     }

@@ -11,7 +11,8 @@
     "extras": {
       "bootPath": "{file.path}"
     },
-    "activity": "xyz.aethersx2.android.EmulationActivity"
+    "activity": "xyz.aethersx2.android.EmulationActivity",
+    "downloadUrl": "https://github.com/Trixarian/NetherSX2-patch/releases"
   },
   {
     "id": "dolphin_gc",
@@ -55,5 +56,609 @@
       "QUITFOCUS": ""
     },
     "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_nestopia",
+    "displayName": "RetroArch (Nestopia)",
+    "systemIds": [
+      "nes",
+      "fds"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/nestopia_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_snes9x",
+    "displayName": "RetroArch (Snes9x)",
+    "systemIds": [
+      "snes"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_mupen64plus_next",
+    "displayName": "RetroArch (Mupen64Plus-Next)",
+    "systemIds": [
+      "n64"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mupen64plus_next_gles3_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_gambatte",
+    "displayName": "RetroArch (Gambatte)",
+    "systemIds": [
+      "gb",
+      "gbc"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gambatte_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_mednafen_vb",
+    "displayName": "RetroArch (Beetle VB)",
+    "systemIds": [
+      "vb"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_vb_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_pokemini",
+    "displayName": "RetroArch (PokeMini)",
+    "systemIds": [
+      "pokemini"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pokemini_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_genesis_plus_gx",
+    "displayName": "RetroArch (Genesis Plus GX)",
+    "systemIds": [
+      "genesis",
+      "mastersystem",
+      "gamegear",
+      "sg1000",
+      "segacd"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/genesis_plus_gx_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_picodrive",
+    "displayName": "RetroArch (PicoDrive)",
+    "systemIds": [
+      "sega32x"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_mednafen_pce",
+    "displayName": "RetroArch (Beetle PCE)",
+    "systemIds": [
+      "pcengine",
+      "pcenginecd"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_pce_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_fbneo",
+    "displayName": "RetroArch (FBNeo)",
+    "systemIds": [
+      "neogeo",
+      "arcade"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fbneo_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_neocd",
+    "displayName": "RetroArch (NeoCD)",
+    "systemIds": [
+      "neogeocd"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/neocd_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_mednafen_ngp",
+    "displayName": "RetroArch (Beetle NeoGeo Pocket)",
+    "systemIds": [
+      "ngp",
+      "ngpc"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_ngp_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_stella",
+    "displayName": "RetroArch (Stella)",
+    "systemIds": [
+      "atari2600"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/stella_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_a5200",
+    "displayName": "RetroArch (a5200)",
+    "systemIds": [
+      "atari5200"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/a5200_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_prosystem",
+    "displayName": "RetroArch (ProSystem)",
+    "systemIds": [
+      "atari7800"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/prosystem_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_handy",
+    "displayName": "RetroArch (Handy)",
+    "systemIds": [
+      "lynx"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/handy_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_virtualjaguar",
+    "displayName": "RetroArch (Virtual Jaguar)",
+    "systemIds": [
+      "jaguar"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/virtualjaguar_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_mednafen_wswan",
+    "displayName": "RetroArch (Beetle Cygne)",
+    "systemIds": [
+      "wonderswan",
+      "wonderswancolor"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_wswan_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_opera",
+    "displayName": "RetroArch (Opera)",
+    "systemIds": [
+      "3do"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/opera_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_bluemsx",
+    "displayName": "RetroArch (blueMSX)",
+    "systemIds": [
+      "colecovision",
+      "msx"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bluemsx_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_freeintv",
+    "displayName": "RetroArch (FreeIntv)",
+    "systemIds": [
+      "intellivision"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freeintv_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_vecx",
+    "displayName": "RetroArch (VecX)",
+    "systemIds": [
+      "vectrex"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vecx_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_o2em",
+    "displayName": "RetroArch (O2EM)",
+    "systemIds": [
+      "odyssey2"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/o2em_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_freechaf",
+    "displayName": "RetroArch (FreeChaF)",
+    "systemIds": [
+      "channelf"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freechaf_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_potator",
+    "displayName": "RetroArch (Potator)",
+    "systemIds": [
+      "supervision"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/potator_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_vice_x64sc",
+    "displayName": "RetroArch (VICE x64sc)",
+    "systemIds": [
+      "c64"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vice_x64sc_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_puae",
+    "displayName": "RetroArch (PUAE)",
+    "systemIds": [
+      "amiga"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/puae_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_dosbox_pure",
+    "displayName": "RetroArch (DOSBox Pure)",
+    "systemIds": [
+      "dos"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/dosbox_pure_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "retroarch_scummvm",
+    "displayName": "RetroArch (ScummVM)",
+    "systemIds": [
+      "scummvm"
+    ],
+    "packageName": "com.retroarch.aarch64",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "ROM": "{file.path}",
+      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/scummvm_libretro_android.so",
+      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+      "QUITFOCUS": ""
+    },
+    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture"
+  },
+  {
+    "id": "melonds",
+    "displayName": "melonDS",
+    "systemIds": [
+      "nds"
+    ],
+    "packageName": "me.magnum.melonds",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "me.magnum.melonds.ui.emulator.EmulatorActivity"
+  },
+  {
+    "id": "azahar",
+    "displayName": "Azahar (3DS)",
+    "systemIds": [
+      "3ds"
+    ],
+    "packageName": "org.azahar_emu.azahar",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "org.citra.citra_emu.activities.EmulationActivity"
+  },
+  {
+    "id": "dolphin_wii",
+    "displayName": "Dolphin Emulator (Wii)",
+    "systemIds": [
+      "wii"
+    ],
+    "packageName": "org.dolphinemu.dolphinemu",
+    "intentAction": "android.intent.action.MAIN",
+    "useDataUri": false,
+    "extras": {
+      "AutoStartFile": "{file.path}"
+    },
+    "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity"
+  },
+  {
+    "id": "eden",
+    "displayName": "Eden (Switch)",
+    "systemIds": [
+      "switch"
+    ],
+    "packageName": "dev.eden.eden_emulator",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "org.yuzu.yuzu_emu.activities.EmulationActivity",
+    "downloadUrl": "https://github.com/eden-emu/eden/releases"
+  },
+  {
+    "id": "duckstation",
+    "displayName": "DuckStation",
+    "systemIds": [
+      "psx"
+    ],
+    "packageName": "com.github.stenzek.duckstation",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "com.github.stenzek.duckstation.EmulationActivity"
+  },
+  {
+    "id": "vita3k",
+    "displayName": "Vita3K",
+    "systemIds": [
+      "vita"
+    ],
+    "packageName": "org.vita3k.emulator",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "org.vita3k.emulator.Emulator",
+    "downloadUrl": "https://github.com/Vita3K/Vita3K/releases"
+  },
+  {
+    "id": "yabasanshiro",
+    "displayName": "Yaba Sanshiro 2",
+    "systemIds": [
+      "saturn"
+    ],
+    "packageName": "org.devmiyax.yabasanshioro2",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "org.uoyabause.android.Yabause"
+  },
+  {
+    "id": "flycast",
+    "displayName": "Flycast",
+    "systemIds": [
+      "dreamcast"
+    ],
+    "packageName": "com.flycast.emulator",
+    "intentAction": "android.intent.action.VIEW",
+    "useDataUri": true,
+    "extras": {},
+    "activity": "com.flycast.emulator.MainActivity"
   }
 ]

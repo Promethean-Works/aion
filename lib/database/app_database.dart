@@ -12,8 +12,11 @@ class Games extends Table {
   TextColumn get releaseYear => text().withDefault(const Constant('Unknown'))();
   TextColumn get developer =>
       text().withDefault(const Constant('Unknown Studio'))();
-  TextColumn get synopsis => text().withDefault(const Constant(
-      'No synopsis available. Run the Artwork Scraper or launch to play.'))();
+  TextColumn get synopsis => text().withDefault(
+    const Constant(
+      'No synopsis available. Run the Artwork Scraper or launch to play.',
+    ),
+  )();
   BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
   IntColumn get playCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get lastPlayedAt => dateTime().nullable()();
@@ -35,8 +38,10 @@ class Collections extends Table {
 }
 
 class CollectionGames extends Table {
-  IntColumn get collectionId => integer().references(Collections, #id, onDelete: KeyAction.cascade)();
-  IntColumn get gameId => integer().references(Games, #id, onDelete: KeyAction.cascade)();
+  IntColumn get collectionId =>
+      integer().references(Collections, #id, onDelete: KeyAction.cascade)();
+  IntColumn get gameId =>
+      integer().references(Games, #id, onDelete: KeyAction.cascade)();
 
   @override
   Set<Column> get primaryKey => {collectionId, gameId};
@@ -54,21 +59,22 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
-        onUpgrade: (m, from, to) async {
-          if (from < 2) {
-            await m.createTable(collections);
-            await m.createTable(collectionGames);
-          }
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(collections);
+        await m.createTable(collectionGames);
+      }
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 
   // ---- custom collections ----
-  Stream<List<Collection>> watchCollections() =>
-      (select(collections)..orderBy([(t) => OrderingTerm(expression: t.name)])).watch();
+  Stream<List<Collection>> watchCollections() => (select(
+    collections,
+  )..orderBy([(t) => OrderingTerm(expression: t.name)])).watch();
 
   /// collectionId -> game ids
   Stream<Map<int, Set<int>>> watchCollectionMembers() =>
@@ -86,23 +92,33 @@ class AppDatabase extends _$AppDatabase {
   Future<void> deleteCollection(int id) =>
       (delete(collections)..where((t) => t.id.equals(id))).go();
 
-  Future<void> setGameInCollection(int collectionId, int gameId, bool member) async {
+  Future<void> setGameInCollection(
+    int collectionId,
+    int gameId,
+    bool member,
+  ) async {
     if (member) {
       await into(collectionGames).insertOnConflictUpdate(
-          CollectionGamesCompanion.insert(collectionId: collectionId, gameId: gameId));
+        CollectionGamesCompanion.insert(
+          collectionId: collectionId,
+          gameId: gameId,
+        ),
+      );
     } else {
-      await (delete(collectionGames)
-            ..where((t) => t.collectionId.equals(collectionId) & t.gameId.equals(gameId)))
+      await (delete(collectionGames)..where(
+            (t) =>
+                t.collectionId.equals(collectionId) & t.gameId.equals(gameId),
+          ))
           .go();
     }
   }
 
   Stream<List<Game>> watchAllGames() {
-    return (select(games)
-          ..orderBy([
-            (t) => OrderingTerm(expression: t.isFavorite, mode: OrderingMode.desc),
-            (t) => OrderingTerm(expression: t.title, mode: OrderingMode.asc),
-          ]))
+    return (select(games)..orderBy([
+          (t) =>
+              OrderingTerm(expression: t.isFavorite, mode: OrderingMode.desc),
+          (t) => OrderingTerm(expression: t.title, mode: OrderingMode.asc),
+        ]))
         .watch();
   }
 
@@ -130,7 +146,9 @@ class AppDatabase extends _$AppDatabase {
       await delete(games).go();
       return;
     }
-    await (delete(games)..where((t) => t.filePath.isNotIn(validFilePaths))).go();
+    await (delete(
+      games,
+    )..where((t) => t.filePath.isNotIn(validFilePaths))).go();
   }
 
   Future<void> updateScrapedMetadata({
@@ -143,8 +161,9 @@ class AppDatabase extends _$AppDatabase {
     await (update(games)..where((t) => t.id.equals(gameId))).write(
       GamesCompanion(
         coverPath: coverPath != null ? Value(coverPath) : const Value.absent(),
-        releaseYear:
-            releaseYear != null ? Value(releaseYear) : const Value.absent(),
+        releaseYear: releaseYear != null
+            ? Value(releaseYear)
+            : const Value.absent(),
         developer: developer != null ? Value(developer) : const Value.absent(),
         synopsis: synopsis != null ? Value(synopsis) : const Value.absent(),
       ),
@@ -152,13 +171,15 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> toggleFavorite(int gameId, bool currentStatus) async {
-    await (update(games)..where((t) => t.id.equals(gameId)))
-        .write(GamesCompanion(isFavorite: Value(!currentStatus)));
+    await (update(games)..where((t) => t.id.equals(gameId))).write(
+      GamesCompanion(isFavorite: Value(!currentStatus)),
+    );
   }
 
   Future<void> setEmulatorOverride(int gameId, String? emulatorId) async {
-    await (update(games)..where((t) => t.id.equals(gameId)))
-        .write(GamesCompanion(emulatorOverrideId: Value(emulatorId)));
+    await (update(games)..where((t) => t.id.equals(gameId))).write(
+      GamesCompanion(emulatorOverrideId: Value(emulatorId)),
+    );
   }
 
   Future<void> recordGameLaunch(int gameId, int currentPlayCount) async {
@@ -171,8 +192,9 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<String?> getSetting(String key) async {
-    final row = await (select(appSettings)..where((t) => t.key.equals(key)))
-        .getSingleOrNull();
+    final row = await (select(
+      appSettings,
+    )..where((t) => t.key.equals(key))).getSingleOrNull();
     return row?.value;
   }
 

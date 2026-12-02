@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../providers/app_providers.dart';
 
 /// Placeholder hook for analog-stick focus navigation.
@@ -12,7 +14,8 @@ class AnalogStickNavigator extends ConsumerStatefulWidget {
   const AnalogStickNavigator({super.key, required this.child});
 
   @override
-  ConsumerState<AnalogStickNavigator> createState() => AnalogStickNavigatorState();
+  ConsumerState<AnalogStickNavigator> createState() =>
+      AnalogStickNavigatorState();
 }
 
 class AnalogStickNavigatorState extends ConsumerState<AnalogStickNavigator> {

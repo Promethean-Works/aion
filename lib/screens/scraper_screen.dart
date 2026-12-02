@@ -75,10 +75,15 @@ class _ScraperScreenState extends ConsumerState<ScraperScreen> {
         await db.getSetting('ss_user') ?? '',
         await db.getSetting('ss_pass') ?? '',
       );
+      final systems = await ref.read(systemsConfigProvider.future);
+      final ssId = systems
+          .where((s) => s.id == systemId)
+          .firstOrNull
+          ?.screenscraperId;
       results.addAll(
         await scraper.searchScreenScraper(
           gameTitle: title,
-          systemId: systemId,
+          screenscraperId: ssId,
           creds: creds,
         ),
       );

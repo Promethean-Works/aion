@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:video_player/video_player.dart';
@@ -32,14 +33,17 @@ class _VideoSnapState extends State<VideoSnap> {
     super.initState();
     final c = VideoPlayerController.file(File(widget.path));
     _c = c;
-    c.initialize().then((_) {
-      if (!mounted) return;
-      c
-        ..setLooping(true)
-        ..setVolume(0)
-        ..play();
-      setState(() {});
-    }).catchError((_) {});
+    c
+        .initialize()
+        .then((_) {
+          if (!mounted) return;
+          c
+            ..setLooping(true)
+            ..setVolume(0)
+            ..play();
+          setState(() {});
+        })
+        .catchError((_) {});
   }
 
   @override
@@ -54,7 +58,10 @@ class _VideoSnapState extends State<VideoSnap> {
     if (c == null || !c.value.isInitialized) return const SizedBox.shrink();
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: AspectRatio(aspectRatio: c.value.aspectRatio, child: VideoPlayer(c)),
+      child: AspectRatio(
+        aspectRatio: c.value.aspectRatio,
+        child: VideoPlayer(c),
+      ),
     );
   }
 }

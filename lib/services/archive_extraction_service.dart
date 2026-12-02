@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:archive/archive_io.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -19,10 +20,14 @@ class ArchiveExtractionService {
   Future<String> extract(String zipPath, List<String> wanted) async {
     final ext = p.extension(zipPath).toLowerCase();
     if (unsupported.contains(ext)) {
-      throw UnsupportedError('$ext archives are not supported; extract manually or use a .zip.');
+      throw UnsupportedError(
+        '$ext archives are not supported; extract manually or use a .zip.',
+      );
     }
     final cache = await getApplicationCacheDirectory();
-    final outDir = Directory(p.join(cache.path, 'extracted', p.basenameWithoutExtension(zipPath)));
+    final outDir = Directory(
+      p.join(cache.path, 'extracted', p.basenameWithoutExtension(zipPath)),
+    );
     if (!await outDir.exists()) await outDir.create(recursive: true);
 
     final marker = File(p.join(outDir.path, '.done'));
@@ -31,9 +36,12 @@ class ArchiveExtractionService {
       await marker.writeAsString(DateTime.now().toIso8601String());
     }
     await for (final e in outDir.list(recursive: true)) {
-      if (e is File && wanted.contains(p.extension(e.path).toLowerCase())) return e.path;
+      if (e is File && wanted.contains(p.extension(e.path).toLowerCase()))
+        return e.path;
     }
-    throw StateError('No supported image (${wanted.join(', ')}) found inside ${p.basename(zipPath)}.');
+    throw StateError(
+      'No supported image (${wanted.join(', ')}) found inside ${p.basename(zipPath)}.',
+    );
   }
 
   Future<void> clearCache() async {

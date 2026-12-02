@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../services/audio_service.dart';
 
 /// Focusable, controller-friendly wrapper: glow + border when focused,
@@ -48,11 +49,13 @@ class _GamepadFocusCardState extends State<GamepadFocusCard> {
         SingleActivator(LogicalKeyboardKey.select): ActivateIntent(),
       },
       actions: {
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-          AudioService.instance.confirm();
-          widget.onActivate?.call();
-          return null;
-        }),
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            AudioService.instance.confirm();
+            widget.onActivate?.call();
+            return null;
+          },
+        ),
       },
       child: GestureDetector(
         onTap: widget.onActivate,
@@ -73,7 +76,7 @@ class _GamepadFocusCardState extends State<GamepadFocusCard> {
                         color: widget.accentColor.withValues(alpha: 0.45),
                         blurRadius: 18,
                         spreadRadius: 1,
-                      )
+                      ),
                     ]
                   : const [],
             ),

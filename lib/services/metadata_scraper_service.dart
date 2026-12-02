@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
 import '../database/app_database.dart';
 
 class ScrapeCandidate {
@@ -23,21 +25,24 @@ class ScrapeCandidate {
 
 class ScreenScraperCreds {
   final String devId, devPassword, user, password;
-  const ScreenScraperCreds(this.devId, this.devPassword, this.user, this.password);
+  const ScreenScraperCreds(
+    this.devId,
+    this.devPassword,
+    this.user,
+    this.password,
+  );
   bool get valid => devId.isNotEmpty && devPassword.isNotEmpty;
 }
 
 class MetadataScraperService {
-  static const _ssSystemIds = {'ps2': 58, 'gc': 13, 'psp': 61, 'gba': 12};
-
   /// ScreenScraper `jeuInfos.php` lookup by ROM name. Requires developer credentials
   /// (devid/devpassword issued by screenscraper.fr). Unverified against the live API.
   Future<List<ScrapeCandidate>> searchScreenScraper({
     required String gameTitle,
-    required String systemId,
+    required int? screenscraperId,
     required ScreenScraperCreds creds,
   }) async {
-    final sysId = _ssSystemIds[systemId];
+    final sysId = screenscraperId;
     if (sysId == null || !creds.valid) return const [];
     final uri = Uri.https('api.screenscraper.fr', '/api2/jeuInfos.php', {
       'devid': creds.devId,
@@ -52,27 +57,49 @@ class MetadataScraperService {
     try {
       final res = await http.get(uri).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) return const [];
-      final jeu = (jsonDecode(res.body) as Map<String, dynamic>)['response']?['jeu'] as Map<String, dynamic>?;
+      final jeu =
+          (jsonDecode(res.body) as Map<String, dynamic>)['response']?['jeu']
+              as Map<String, dynamic>?;
       if (jeu == null) return const [];
 
-      String? pick(dynamic list, {String langKey = 'langue', String lang = 'en'}) {
+      String? pick(
+        dynamic list, {
+        String langKey = 'langue',
+        String lang = 'en',
+      }) {
         if (list is! List || list.isEmpty) return null;
         final items = list.cast<Map<String, dynamic>>();
-        final m = items.where((e) => e[langKey] == lang).firstOrNull ?? items.first;
+        final m =
+            items.where((e) => e[langKey] == lang).firstOrNull ?? items.first;
         return m['text'] as String?;
       }
 
-      final nom = pick(jeu['noms'], langKey: 'region', lang: 'us') ?? pick(jeu['noms'], langKey: 'region', lang: 'wor') ?? gameTitle;
-      final date = pick(jeu['dates'], langKey: 'region', lang: 'us') ?? pick(jeu['dates'], langKey: 'region', lang: 'wor') ?? '';
-      final medias = (jeu['medias'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
+      final nom =
+          pick(jeu['noms'], langKey: 'region', lang: 'us') ??
+          pick(jeu['noms'], langKey: 'region', lang: 'wor') ??
+          gameTitle;
+      final date =
+          pick(jeu['dates'], langKey: 'region', lang: 'us') ??
+          pick(jeu['dates'], langKey: 'region', lang: 'wor') ??
+          '';
+      final medias =
+          (jeu['medias'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
       final art = medias
-          .where((m) => m['type'] == 'box-2D' && (m['region'] == 'us' || m['region'] == 'wor' || m['region'] == 'eu'))
+          .where(
+            (m) =>
+                m['type'] == 'box-2D' &&
+                (m['region'] == 'us' ||
+                    m['region'] == 'wor' ||
+                    m['region'] == 'eu'),
+          )
           .firstOrNull;
       return [
         ScrapeCandidate(
           title: nom,
           releaseYear: date.length >= 4 ? date.substring(0, 4) : 'Unknown',
-          developer: (jeu['developpeur'] as Map?)?['text'] as String? ?? 'Unknown Studio',
+          developer:
+              (jeu['developpeur'] as Map?)?['text'] as String? ??
+              'Unknown Studio',
           synopsis: pick(jeu['synopsis']) ?? 'No synopsis provided.',
           boxArtUrl: art?['url'] as String?,
         ),
@@ -110,7 +137,8 @@ class MetadataScraperService {
       if (response.statusCode != 200) return const [];
 
       final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-      final gamesList = (decoded['data']?['games'] as List<dynamic>?) ?? const [];
+      final gamesList =
+          (decoded['data']?['games'] as List<dynamic>?) ?? const [];
       final baseUrl =
           decoded['include']?['boxart']?['base_url']?['medium'] as String?;
       final boxartMap =
@@ -131,8 +159,9 @@ class MetadataScraperService {
         final releaseDate = (map['release_date'] as String?) ?? '';
         return ScrapeCandidate(
           title: (map['game_title'] as String?) ?? gameTitle,
-          releaseYear:
-              releaseDate.length >= 4 ? releaseDate.substring(0, 4) : 'Unknown',
+          releaseYear: releaseDate.length >= 4
+              ? releaseDate.substring(0, 4)
+              : 'Unknown',
           developer:
               'Publisher ID ${(map['developers'] as List?)?.firstOrNull ?? 'N/A'}',
           synopsis: (map['overview'] as String?) ?? 'No synopsis provided.',
@@ -155,8 +184,9 @@ class MetadataScraperService {
       final resp = await http.get(Uri.parse(candidate.boxArtUrl!));
       if (resp.statusCode == 200) {
         final appDir = await getApplicationSupportDirectory();
-        final coversDir =
-            Directory(p.join(appDir.path, 'covers', game.systemId));
+        final coversDir = Directory(
+          p.join(appDir.path, 'covers', game.systemId),
+        );
         if (!await coversDir.exists()) await coversDir.create(recursive: true);
         final file = File(p.join(coversDir.path, '${game.id}.jpg'));
         await file.writeAsBytes(resp.bodyBytes);

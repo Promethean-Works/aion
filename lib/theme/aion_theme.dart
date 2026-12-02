@@ -15,11 +15,14 @@ class AionColors {
     'Midnight Cyan',
     'Neon Violet',
     'Emerald Handheld',
-    'Crimson Arcade'
+    'Crimson Arcade',
   ];
 }
 
-ThemeData buildAionTheme({Color accent = AionColors.accent, bool oled = false}) {
+ThemeData buildAionTheme({
+  Color accent = AionColors.accent,
+  bool oled = false,
+}) {
   final base = ThemeData.dark(useMaterial3: true);
   return base.copyWith(
     scaffoldBackgroundColor: oled ? Colors.black : AionColors.background,

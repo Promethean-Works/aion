@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:archive/archive_io.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
@@ -14,14 +15,17 @@ class SaveSyncTarget {
 class SaveSyncService {
   static const List<SaveSyncTarget> defaultTargets = [
     SaveSyncTarget(
-        label: 'RetroArch Saves & States',
-        directoryPath: '/storage/emulated/0/RetroArch/saves'),
+      label: 'RetroArch Saves & States',
+      directoryPath: '/storage/emulated/0/RetroArch/saves',
+    ),
     SaveSyncTarget(
-        label: 'PPSSPP SaveData',
-        directoryPath: '/storage/emulated/0/PSP/SAVEDATA'),
+      label: 'PPSSPP SaveData',
+      directoryPath: '/storage/emulated/0/PSP/SAVEDATA',
+    ),
     SaveSyncTarget(
-        label: 'Dolphin GameCube/Wii Saves',
-        directoryPath: '/storage/emulated/0/dolphin-emu/GC'),
+      label: 'Dolphin GameCube/Wii Saves',
+      directoryPath: '/storage/emulated/0/dolphin-emu/GC',
+    ),
   ];
 
   Future<String> pushSaveBundleToWebDav({
@@ -36,8 +40,10 @@ class SaveSyncService {
     }
 
     final tempDir = await getTemporaryDirectory();
-    final safeName =
-        target.label.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_');
+    final safeName = target.label.toLowerCase().replaceAll(
+      RegExp(r'[^a-z0-9]+'),
+      '_',
+    );
     final zipPath = p.join(tempDir.path, 'aion_save_$safeName.zip');
 
     await ZipFileEncoder().zipDirectory(sourceDir, filename: zipPath);
@@ -56,7 +62,9 @@ class SaveSyncService {
       body: bytes,
     );
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw Exception('WebDAV upload failed (${response.statusCode}): ${response.body}');
+      throw Exception(
+        'WebDAV upload failed (${response.statusCode}): ${response.body}',
+      );
     }
     return 'Synced ${target.label} (${(bytes.length / 1024).toStringAsFixed(1)} KB)';
   }

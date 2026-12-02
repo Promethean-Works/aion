@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../database/app_database.dart';
 import '../models/config_models.dart';
 import '../providers/app_providers.dart';
@@ -21,8 +22,11 @@ class LibraryHomeScreen extends ConsumerStatefulWidget {
 class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
   final _appsKey = GlobalKey<AndroidAppsViewState>();
 
-  List<String?> _tabIds(List<SystemConfig> systems) =>
-      [null, ...systems.map((s) => s.id), kAndroidAppsFilter];
+  List<String?> _tabIds(List<SystemConfig> systems) => [
+    null,
+    ...systems.map((s) => s.id),
+    kAndroidAppsFilter,
+  ];
 
   void _cycle(int delta, List<SystemConfig> systems) {
     final tabs = _tabIds(systems);
@@ -42,7 +46,9 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final systems = ref.watch(systemsConfigProvider).value ?? const <SystemConfig>[];
+    final systems =
+        ref.watch(systemsConfigProvider).value ?? const <SystemConfig>[];
+    final tabSystems = ref.watch(systemsWithGamesProvider);
     final selected = ref.watch(selectedSystemFilterProvider);
     final ap = ref.watch(appearanceProvider);
     final gamesAsync = ref.watch(filteredGamesProvider);
@@ -50,17 +56,22 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
     final colorFor = {for (final s in systems) s.id: s.accentColor};
     final shortFor = {for (final s in systems) s.id: s.shortName};
 
+    final bindings = <ShortcutActivator, VoidCallback>{
+      const SingleActivator(LogicalKeyboardKey.gameButtonLeft1): () =>
+          _cycle(-1, tabSystems),
+      const SingleActivator(LogicalKeyboardKey.gameButtonRight1): () =>
+          _cycle(1, tabSystems),
+      const SingleActivator(LogicalKeyboardKey.gameButtonSelect): () =>
+          showAionSystemMenuOverlay(context, ref),
+      const SingleActivator(LogicalKeyboardKey.gameButtonStart): () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
+      const SingleActivator(LogicalKeyboardKey.gameButtonY): () =>
+          _appsKey.currentState?.openInfo(),
+    };
+
     return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.gameButtonLeft1): () => _cycle(-1, systems),
-        const SingleActivator(LogicalKeyboardKey.gameButtonRight1): () => _cycle(1, systems),
-        const SingleActivator(LogicalKeyboardKey.gameButtonSelect): () =>
-            showAionSystemMenuOverlay(context, ref),
-        const SingleActivator(LogicalKeyboardKey.gameButtonStart): () => Navigator.of(context)
-            .push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
-        const SingleActivator(LogicalKeyboardKey.gameButtonY): () =>
-            _appsKey.currentState?.openInfo(),
-      },
+      bindings: bindings,
       child: Scaffold(
         body: SafeArea(
           child: Focus(
@@ -71,22 +82,37 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                   padding: const EdgeInsets.fromLTRB(28, 14, 28, 8),
                   child: Row(
                     children: [
-                      const Icon(Icons.sports_esports_rounded, size: 30, color: Colors.white70),
+                      const Icon(
+                        Icons.sports_esports_rounded,
+                        size: 30,
+                        color: Colors.white70,
+                      ),
                       const SizedBox(width: 10),
-                      const Text('AION',
-                          style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                      const Text(
+                        'AION',
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 1,
+                        ),
+                      ),
                       const SizedBox(width: 28),
                       Expanded(
                         child: _TabBar(
                           tabs: [
                             ('All Games', null),
-                            for (final s in systems) (s.shortName, s.id),
+                            for (final s in tabSystems) (s.shortName, s.id),
                             ('Android Apps', kAndroidAppsFilter),
                           ],
                           selected: selected,
                           accent: ap.accentColor,
                           onSelect: (id) =>
-                              ref.read(selectedSystemFilterProvider.notifier).state = id,
+                              ref
+                                      .read(
+                                        selectedSystemFilterProvider.notifier,
+                                      )
+                                      .state =
+                                  id,
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -98,14 +124,25 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                 ),
                 Expanded(
                   child: isApps
-                      ? AndroidAppsView(key: _appsKey, columns: ap.gridColumns, accent: ap.accentColor)
+                      ? AndroidAppsView(
+                          key: _appsKey,
+                          columns: ap.gridColumns,
+                          accent: ap.accentColor,
+                        )
                       : gamesAsync.when(
-                          loading: () => const Center(child: CircularProgressIndicator()),
+                          loading: () =>
+                              const Center(child: CircularProgressIndicator()),
                           error: (e, _) => Center(child: Text('Error: $e')),
                           data: (games) => games.isEmpty
                               ? const Center(
-                                  child: Text('No games found. Press START → Settings to scan your ROMs folder.',
-                                      style: TextStyle(color: Colors.white54, fontSize: 16)))
+                                  child: Text(
+                                    'No games found. Press START → Settings to scan your ROMs folder.',
+                                    style: TextStyle(
+                                      color: Colors.white54,
+                                      fontSize: 16,
+                                    ),
+                                  ),
+                                )
                               : _GameGrid(
                                   games: games,
                                   columns: ap.gridColumns,
@@ -119,13 +156,31 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
                                 ),
                         ),
                 ),
-                ControllerLegendBar(prompts: [
-                  const LegendPrompt(buttonLabel: 'L1 / R1', actionLabel: 'Switch System'),
-                  LegendPrompt(buttonLabel: 'A', actionLabel: isApps ? 'Launch App' : 'Details'),
-                  LegendPrompt(buttonLabel: 'Y', actionLabel: isApps ? 'App Info' : 'Quick Options'),
-                  const LegendPrompt(buttonLabel: 'SELECT', actionLabel: 'Menu'),
-                  const LegendPrompt(buttonLabel: 'START', actionLabel: 'Settings'),
-                ]),
+                ControllerLegendBar(
+                  bindings: bindings,
+                  prompts: [
+                    const LegendPrompt(
+                      buttonLabel: 'L1 / R1',
+                      actionLabel: 'Switch System',
+                    ),
+                    LegendPrompt(
+                      buttonLabel: 'A',
+                      actionLabel: isApps ? 'Launch App' : 'Details',
+                    ),
+                    LegendPrompt(
+                      buttonLabel: 'Y',
+                      actionLabel: isApps ? 'App Info' : 'Quick Options',
+                    ),
+                    const LegendPrompt(
+                      buttonLabel: 'SELECT',
+                      actionLabel: 'Menu',
+                    ),
+                    const LegendPrompt(
+                      buttonLabel: 'START',
+                      actionLabel: 'Settings',
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -140,7 +195,12 @@ class _TabBar extends StatelessWidget {
   final String? selected;
   final Color accent;
   final ValueChanged<String?> onSelect;
-  const _TabBar({required this.tabs, required this.selected, required this.accent, required this.onSelect});
+  const _TabBar({
+    required this.tabs,
+    required this.selected,
+    required this.accent,
+    required this.onSelect,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -161,20 +221,30 @@ class _TabBar extends StatelessWidget {
                   onTap: () => onSelect(id),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 150),
-                    padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 22,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: id == selected ? accent : Colors.transparent,
                       borderRadius: BorderRadius.circular(24),
                       boxShadow: id == selected
-                          ? [BoxShadow(color: accent.withValues(alpha: 0.5), blurRadius: 14)]
+                          ? [
+                              BoxShadow(
+                                color: accent.withValues(alpha: 0.5),
+                                blurRadius: 14,
+                              ),
+                            ]
                           : null,
                     ),
-                    child: Text(label,
-                        style: TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                          color: id == selected ? Colors.black : Colors.white70,
-                        )),
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: id == selected ? Colors.black : Colors.white70,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -226,27 +296,46 @@ class _GameGrid extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    GameCover(coverPath: g.coverPath, title: g.title, color: color),
+                    GameCover(
+                      coverPath: g.coverPath,
+                      title: g.title,
+                      color: color,
+                    ),
                     if (showBadges)
                       Positioned(
                         left: 8,
                         top: 8,
-                        child: StatusBadge(isM3u ? 'MULTI-DISC • .M3U' : (shortFor[g.systemId] ?? g.systemId), color),
+                        child: StatusBadge(
+                          isM3u
+                              ? 'MULTI-DISC • .M3U'
+                              : (shortFor[g.systemId] ?? g.systemId),
+                          color,
+                        ),
                       ),
                     if (g.isFavorite)
                       const Positioned(
                         right: 8,
                         top: 8,
-                        child: Icon(Icons.favorite, color: Colors.pinkAccent, size: 22),
+                        child: Icon(
+                          Icons.favorite,
+                          color: Colors.pinkAccent,
+                          size: 22,
+                        ),
                       ),
                   ],
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.all(10),
-                child: Text(g.title,
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                child: Text(
+                  g.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ],
           ),
@@ -271,10 +360,20 @@ class _GameGrid extends StatelessWidget {
             child: Container(
               color: const Color(0xFF1B2335),
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(children: [
-                Expanded(child: Text(games[i].title, style: const TextStyle(fontSize: 18))),
-                Text(shortFor[games[i].systemId] ?? '', style: const TextStyle(color: Colors.white54)),
-              ]),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      games[i].title,
+                      style: const TextStyle(fontSize: 18),
+                    ),
+                  ),
+                  Text(
+                    shortFor[games[i].systemId] ?? '',
+                    style: const TextStyle(color: Colors.white54),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -286,7 +385,8 @@ class _GameGrid extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(28, 24, 28, 24),
         itemCount: games.length,
         separatorBuilder: (_, _) => const SizedBox(width: 18),
-        itemBuilder: (_, i) => AspectRatio(aspectRatio: 0.72, child: _card(games[i], i)),
+        itemBuilder: (_, i) =>
+            AspectRatio(aspectRatio: 0.72, child: _card(games[i], i)),
       );
     }
     return GridView.builder(
@@ -311,16 +411,17 @@ class _QuickOptionsFocus extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Focus(
-        canRequestFocus: false,
-        onKeyEvent: (_, event) {
-          if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.gameButtonY) {
-            onQuick();
-            return KeyEventResult.handled;
-          }
-          return KeyEventResult.ignored;
-        },
-        child: child,
-      );
+    canRequestFocus: false,
+    onKeyEvent: (_, event) {
+      if (event is KeyDownEvent &&
+          event.logicalKey == LogicalKeyboardKey.gameButtonY) {
+        onQuick();
+        return KeyEventResult.handled;
+      }
+      return KeyEventResult.ignored;
+    },
+    child: child,
+  );
 }
 
 class StatusBadge extends StatelessWidget {
@@ -329,12 +430,15 @@ class StatusBadge extends StatelessWidget {
   const StatusBadge(this.label, this.color, {super.key});
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.7),
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: color),
-        ),
-        child: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.7),
+      borderRadius: BorderRadius.circular(6),
+      border: Border.all(color: color),
+    ),
+    child: Text(
+      label,
+      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+    ),
+  );
 }

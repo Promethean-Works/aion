@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../providers/app_providers.dart';
 import '../services/saf_storage_service.dart';
 import '../widgets/aion_scaffold.dart';
@@ -82,72 +83,112 @@ class _SafManagerScreenState extends ConsumerState<SafManagerScreen> {
       ],
       body: Padding(
         padding: const EdgeInsets.all(24),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: ListView(children: [
-              const SectionLabel('Access granted (SAF)'),
-              GamepadFocusCard(
-                autofocus: true,
-                accentColor: accent,
-                onActivate: _pick,
-                child: Container(
-                  padding: const EdgeInsets.all(18),
-                  color: const Color(0xFF123047),
-                  child: Row(children: [
-                    const Icon(Icons.folder, size: 40),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        const Text('Grant SAF Tree Access (content://)',
-                            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                        const SizedBox(height: 6),
-                        Text(_treeName ?? _treeUri ?? 'No folder selected',
-                            style: const TextStyle(color: accent), maxLines: 2, overflow: TextOverflow.ellipsis),
-                        if (_treeUri != null) ...[
-                          const SizedBox(height: 8),
-                          const StatusChip('Persistable Read Granted', Colors.white70),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  const SectionLabel('Access granted (SAF)'),
+                  GamepadFocusCard(
+                    autofocus: true,
+                    accentColor: accent,
+                    onActivate: _pick,
+                    child: Container(
+                      padding: const EdgeInsets.all(18),
+                      color: const Color(0xFF123047),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.folder, size: 40),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Grant SAF Tree Access (content://)',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  _treeName ?? _treeUri ?? 'No folder selected',
+                                  style: const TextStyle(color: accent),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                if (_treeUri != null) ...[
+                                  const SizedBox(height: 8),
+                                  const StatusChip(
+                                    'Persistable Read Granted',
+                                    Colors.white70,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ],
-                      ]),
+                      ),
                     ),
-                  ]),
-                ),
+                  ),
+                  const SizedBox(height: 14),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF151C2C),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      _error ??
+                          'Select the root directory to persist storage access for emulation. '
+                              'Use this on Android 13+ or SD cards where All Files Access is unavailable.',
+                      style: TextStyle(
+                        color: _error == null
+                            ? Colors.white70
+                            : Colors.redAccent,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 14),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                    color: const Color(0xFF151C2C), borderRadius: BorderRadius.circular(12)),
-                child: Text(
-                  _error ??
-                      'Select the root directory to persist storage access for emulation. '
-                          'Use this on Android 13+ or SD cards where All Files Access is unavailable.',
-                  style: TextStyle(color: _error == null ? Colors.white70 : Colors.redAccent, fontSize: 16),
-                ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(
+              child: ListView(
+                children: [
+                  SectionLabel('Scanned SAF content (${_entries.length})'),
+                  if (_busy) const LinearProgressIndicator(),
+                  for (final e in _entries)
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF151C2C),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.insert_drive_file_outlined),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              e.fileName,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 17),
+                            ),
+                          ),
+                          const StatusChip('URI READY', Colors.greenAccent),
+                        ],
+                      ),
+                    ),
+                ],
               ),
-            ]),
-          ),
-          const SizedBox(width: 24),
-          Expanded(
-            child: ListView(children: [
-              SectionLabel('Scanned SAF content (${_entries.length})'),
-              if (_busy) const LinearProgressIndicator(),
-              for (final e in _entries)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                      color: const Color(0xFF151C2C), borderRadius: BorderRadius.circular(12)),
-                  child: Row(children: [
-                    const Icon(Icons.insert_drive_file_outlined),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(e.fileName, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 17))),
-                    const StatusChip('URI READY', Colors.greenAccent),
-                  ]),
-                ),
-            ]),
-          ),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }

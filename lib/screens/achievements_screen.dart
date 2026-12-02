@@ -1,8 +1,10 @@
 import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
+
 import '../providers/app_providers.dart';
 import '../widgets/aion_scaffold.dart';
 import '../widgets/controller_legend_bar.dart';
@@ -59,26 +61,33 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
       return;
     }
     try {
-      final uri = Uri.https('retroachievements.org', '/API/API_GetUserSummary.php',
-          {'z': user, 'y': key, 'u': user, 'g': '10'});
+      final uri = Uri.https(
+        'retroachievements.org',
+        '/API/API_GetUserSummary.php',
+        {'z': user, 'y': key, 'u': user, 'g': '10'},
+      );
       final res = await http.get(uri).timeout(const Duration(seconds: 10));
       if (res.statusCode == 200) {
         final json = jsonDecode(res.body) as Map<String, dynamic>;
-        final recent = (json['RecentlyPlayed'] as List? ?? const []).cast<Map<String, dynamic>>();
-        final awarded = (json['Awarded'] as Map?)?.cast<String, dynamic>() ?? const {};
+        final recent = (json['RecentlyPlayed'] as List? ?? const [])
+            .cast<Map<String, dynamic>>();
+        final awarded =
+            (json['Awarded'] as Map?)?.cast<String, dynamic>() ?? const {};
         final list = <AchievementGameProgress>[];
         for (final g in recent) {
           final a = awarded['${g['GameID']}'] as Map<String, dynamic>?;
           final total = (a?['NumPossibleAchievements'] as num?)?.toInt() ?? 0;
           final got = (a?['NumAchieved'] as num?)?.toInt() ?? 0;
           final hard = (a?['NumAchievedHardcore'] as num?)?.toInt() ?? 0;
-          list.add(AchievementGameProgress(
-            title: g['Title'] as String? ?? 'Unknown',
-            consoleName: g['ConsoleName'] as String? ?? '',
-            unlocked: got,
-            total: total,
-            hardcoreMastered: total > 0 && hard == total,
-          ));
+          list.add(
+            AchievementGameProgress(
+              title: g['Title'] as String? ?? 'Unknown',
+              consoleName: g['ConsoleName'] as String? ?? '',
+              unlocked: got,
+              total: total,
+              hardcoreMastered: total > 0 && hard == total,
+            ),
+          );
         }
         if (mounted) {
           setState(() {
@@ -89,7 +98,9 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
           });
         }
       } else if (mounted) {
-        setState(() => _message = 'RetroAchievements returned HTTP ${res.statusCode}.');
+        setState(
+          () => _message = 'RetroAchievements returned HTTP ${res.statusCode}.',
+        );
       }
     } catch (e) {
       if (mounted) setState(() => _message = 'Sync failed: $e');
@@ -106,10 +117,15 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
 
     return AionScaffold(
       title: 'RetroAchievements & Stats',
-      extraBindings: {const SingleActivator(LogicalKeyboardKey.gameButtonY): _sync},
+      extraBindings: {
+        const SingleActivator(LogicalKeyboardKey.gameButtonY): _sync,
+      },
       legend: [
         const LegendPrompt(buttonLabel: 'A', actionLabel: 'View Trophies'),
-        LegendPrompt(buttonLabel: 'Y', actionLabel: _syncing ? 'Syncing...' : 'Sync Profile'),
+        LegendPrompt(
+          buttonLabel: 'Y',
+          actionLabel: _syncing ? 'Syncing...' : 'Sync Profile',
+        ),
         const LegendPrompt(buttonLabel: 'B', actionLabel: 'Back'),
       ],
       trailing: Container(
@@ -119,68 +135,96 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
           borderRadius: BorderRadius.circular(10),
           border: Border.all(color: Colors.amberAccent.withValues(alpha: 0.4)),
         ),
-        child: Text('$_username • $_totalPoints pts • Hardcore Mode',
-            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.amberAccent)),
+        child: Text(
+          '$_username • $_totalPoints pts • Hardcore Mode',
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.amberAccent,
+          ),
+        ),
       ),
-      body: Column(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
-          child: Row(children: [
-            _Stat('Total Launches', '$plays'),
-            const SizedBox(width: 14),
-            _Stat('Mastered Games', '$mastered'),
-            const SizedBox(width: 14),
-            _Stat('Indexed Titles', '${games.length}'),
-          ]),
-        ),
-        if (_message != null)
+      body: Column(
+        children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
-            child: Text(_message!, style: const TextStyle(color: Colors.white60)),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 6),
+            child: Row(
+              children: [
+                _Stat('Total Launches', '$plays'),
+                const SizedBox(width: 14),
+                _Stat('Mastered Games', '$mastered'),
+                const SizedBox(width: 14),
+                _Stat('Indexed Titles', '${games.length}'),
+              ],
+            ),
           ),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(24, 14, 24, 16),
-            itemCount: _progress.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 10),
-            itemBuilder: (_, i) {
-              final item = _progress[i];
-              final c = item.hardcoreMastered ? Colors.amberAccent : accent;
-              return GamepadFocusCard(
-                autofocus: i == 0,
-                accentColor: c,
-                onActivate: () {},
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  color: const Color(0xFF151C2C),
-                  child: Row(children: [
-                    Icon(Icons.emoji_events_rounded, size: 34, color: c),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('${item.title}  •  ${item.consoleName}',
-                            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 8),
-                        LinearProgressIndicator(
-                            value: item.ratio,
-                            minHeight: 7,
-                            borderRadius: BorderRadius.circular(6),
+          if (_message != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+              child: Text(
+                _message!,
+                style: const TextStyle(color: Colors.white60),
+              ),
+            ),
+          Expanded(
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(24, 14, 24, 16),
+              itemCount: _progress.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              itemBuilder: (_, i) {
+                final item = _progress[i];
+                final c = item.hardcoreMastered ? Colors.amberAccent : accent;
+                return GamepadFocusCard(
+                  autofocus: i == 0,
+                  accentColor: c,
+                  onActivate: () {},
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    color: const Color(0xFF151C2C),
+                    child: Row(
+                      children: [
+                        Icon(Icons.emoji_events_rounded, size: 34, color: c),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${item.title}  •  ${item.consoleName}',
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              LinearProgressIndicator(
+                                value: item.ratio,
+                                minHeight: 7,
+                                borderRadius: BorderRadius.circular(6),
+                                color: c,
+                                backgroundColor: Colors.white10,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 18),
+                        Text(
+                          item.hardcoreMastered
+                              ? '100% Mastered'
+                              : '${(item.ratio * 100).round()}% Complete',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
                             color: c,
-                            backgroundColor: Colors.white10),
-                      ]),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 18),
-                    Text(item.hardcoreMastered
-                        ? '100% Mastered'
-                        : '${(item.ratio * 100).round()}% Complete',
-                        style: TextStyle(fontWeight: FontWeight.bold, color: c)),
-                  ]),
-                ),
-              );
-            },
+                  ),
+                );
+              },
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -191,19 +235,31 @@ class _Stat extends StatelessWidget {
   const _Stat(this.label, this.value);
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: const Color(0xFF151C2C),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white10),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF151C2C),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+              color: Colors.white54,
+            ),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label.toUpperCase(),
-                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.white54)),
-            const SizedBox(height: 4),
-            Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-          ]),
-        ),
-      );
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -16,8 +16,10 @@ class SafRomEntry {
 class SafStorageService {
   final SafUtil _safUtil = SafUtil();
 
-  Future<SafDocumentFile?> pickSafRomTree() =>
-      _safUtil.pickDirectory(writePermission: false, persistablePermission: true);
+  Future<SafDocumentFile?> pickSafRomTree() => _safUtil.pickDirectory(
+    writePermission: false,
+    persistablePermission: true,
+  );
 
   Future<List<SafRomEntry>> scanSafTree({
     required String treeUri,
@@ -27,8 +29,12 @@ class SafStorageService {
     final files = await _safUtil.list(treeUri);
     for (final doc in files) {
       if (doc.isDir) {
-        results.addAll(await scanSafTree(
-            treeUri: doc.uri, supportedExtensions: supportedExtensions));
+        results.addAll(
+          await scanSafTree(
+            treeUri: doc.uri,
+            supportedExtensions: supportedExtensions,
+          ),
+        );
         continue;
       }
       final ext = p.extension(doc.name).toLowerCase();
@@ -37,11 +43,13 @@ class SafStorageService {
           .basenameWithoutExtension(doc.name)
           .replaceAll(RegExp(r'\s*[\(\[][^\)\]]*[\)\]]'), '')
           .trim();
-      results.add(SafRomEntry(
-        title: cleanTitle.isEmpty ? doc.name : cleanTitle,
-        contentUri: doc.uri,
-        fileName: doc.name,
-      ));
+      results.add(
+        SafRomEntry(
+          title: cleanTitle.isEmpty ? doc.name : cleanTitle,
+          contentUri: doc.uri,
+          fileName: doc.name,
+        ),
+      );
     }
     return results;
   }

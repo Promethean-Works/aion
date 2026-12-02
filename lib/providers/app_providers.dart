@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+
 import '../database/app_database.dart';
 import '../models/config_models.dart';
 import '../services/audio_service.dart';
@@ -15,7 +16,10 @@ class ControllerConfig {
   final double analogDeadzone;
   final bool swapAcceptBack; // Nintendo B/A vs Xbox A/B layout
 
-  const ControllerConfig({this.analogDeadzone = 0.55, this.swapAcceptBack = false});
+  const ControllerConfig({
+    this.analogDeadzone = 0.55,
+    this.swapAcceptBack = false,
+  });
 
   ControllerConfig copyWith({double? analogDeadzone, bool? swapAcceptBack}) =>
       ControllerConfig(
@@ -45,14 +49,13 @@ class AppearanceState {
     bool? showPlatformBadges,
     Color? accentColor,
     String? layoutMode,
-  }) =>
-      AppearanceState(
-        gridColumns: gridColumns ?? this.gridColumns,
-        oledPureBlack: oledPureBlack ?? this.oledPureBlack,
-        showPlatformBadges: showPlatformBadges ?? this.showPlatformBadges,
-        accentColor: accentColor ?? this.accentColor,
-        layoutMode: layoutMode ?? this.layoutMode,
-      );
+  }) => AppearanceState(
+    gridColumns: gridColumns ?? this.gridColumns,
+    oledPureBlack: oledPureBlack ?? this.oledPureBlack,
+    showPlatformBadges: showPlatformBadges ?? this.showPlatformBadges,
+    accentColor: accentColor ?? this.accentColor,
+    layoutMode: layoutMode ?? this.layoutMode,
+  );
 }
 
 const kFavoritesFilter = '__favorites__';
@@ -67,7 +70,9 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final launcherServiceProvider = Provider((ref) => AndroidEmulatorLauncherService());
+final launcherServiceProvider = Provider(
+  (ref) => AndroidEmulatorLauncherService(),
+);
 final scannerServiceProvider = Provider((ref) => RomScannerService());
 final scraperServiceProvider = Provider((ref) => MetadataScraperService());
 final saveSyncServiceProvider = Provider((ref) => SaveSyncService());
@@ -82,45 +87,68 @@ final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
     final raw = await db.getSetting('folders_${s.id}');
     final names = raw == null || raw.trim().isEmpty
         ? s.folderNames
-        : raw.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
-    out.add(SystemConfig(
-      id: s.id,
-      name: s.name,
-      shortName: s.shortName,
-      folderNames: names,
-      accentColor: s.accentColor,
-      supportedExtensions: s.supportedExtensions,
-      defaultEmulatorId: s.defaultEmulatorId,
-    ));
+        : raw
+              .split(',')
+              .map((e) => e.trim())
+              .where((e) => e.isNotEmpty)
+              .toList();
+    out.add(
+      SystemConfig(
+        id: s.id,
+        name: s.name,
+        shortName: s.shortName,
+        folderNames: names,
+        accentColor: s.accentColor,
+        supportedExtensions: s.supportedExtensions,
+        defaultEmulatorId: s.defaultEmulatorId,
+      ),
+    );
   }
   return out;
 });
 
 final emulatorsConfigProvider = FutureProvider<List<EmulatorProfile>>(
-    (ref) => ConfigLoaderService.loadEmulators());
+  (ref) => ConfigLoaderService.loadEmulators(),
+);
 
-final emulatorInstallStatusProvider =
-    FutureProvider<Map<String, bool>>((ref) async {
+final emulatorInstallStatusProvider = FutureProvider<Map<String, bool>>((
+  ref,
+) async {
   final emulators = await ref.watch(emulatorsConfigProvider.future);
-  return ref.read(launcherServiceProvider).checkAllEmulatorsInstalled(emulators);
+  return ref
+      .read(launcherServiceProvider)
+      .checkAllEmulatorsInstalled(emulators);
 });
 
 final allGamesStreamProvider = StreamProvider<List<Game>>(
-    (ref) => ref.watch(databaseProvider).watchAllGames());
+  (ref) => ref.watch(databaseProvider).watchAllGames(),
+);
+
+/// Systems that have at least one ROM in the library.
+final systemsWithGamesProvider = Provider<List<SystemConfig>>((ref) {
+  final systems =
+      ref.watch(systemsConfigProvider).value ?? const <SystemConfig>[];
+  final games = ref.watch(allGamesStreamProvider).value ?? const <Game>[];
+  final ids = {for (final g in games) g.systemId};
+  return systems.where((s) => ids.contains(s.id)).toList();
+});
 
 /// `null` = All Games; otherwise one of the k*Filter constants or a SystemConfig.id.
 final selectedSystemFilterProvider = StateProvider<String?>((ref) => null);
 final searchQueryProvider = StateProvider<String>((ref) => '');
-final controllerConfigProvider =
-    StateProvider<ControllerConfig>((ref) => const ControllerConfig());
-final appearanceProvider =
-    StateProvider<AppearanceState>((ref) => const AppearanceState());
+final controllerConfigProvider = StateProvider<ControllerConfig>(
+  (ref) => const ControllerConfig(),
+);
+final appearanceProvider = StateProvider<AppearanceState>(
+  (ref) => const AppearanceState(),
+);
 
 final filteredGamesProvider = Provider<AsyncValue<List<Game>>>((ref) {
   final gamesAsync = ref.watch(allGamesStreamProvider);
   final selected = ref.watch(selectedSystemFilterProvider);
   final query = ref.watch(searchQueryProvider).trim().toLowerCase();
-  final members = ref.watch(collectionMembersProvider).value ?? const <int, Set<int>>{};
+  final members =
+      ref.watch(collectionMembersProvider).value ?? const <int, Set<int>>{};
 
   return gamesAsync.whenData((games) {
     final result = games.where((game) {
@@ -130,10 +158,13 @@ final filteredGamesProvider = Provider<AsyncValue<List<Game>>>((ref) {
         kRecentFilter => game.lastPlayedAt != null,
         kUnplayedFilter => game.playCount == 0,
         final String s when s.startsWith(kCollectionPrefix) =>
-          (members[int.tryParse(s.substring(kCollectionPrefix.length))] ?? const {}).contains(game.id),
+          (members[int.tryParse(s.substring(kCollectionPrefix.length))] ??
+                  const {})
+              .contains(game.id),
         _ => game.systemId == selected,
       };
-      final matchesQuery = query.isEmpty || game.title.toLowerCase().contains(query);
+      final matchesQuery =
+          query.isEmpty || game.title.toLowerCase().contains(query);
       return matchesSystem && matchesQuery;
     }).toList();
     if (selected == kRecentFilter) {
@@ -144,9 +175,11 @@ final filteredGamesProvider = Provider<AsyncValue<List<Game>>>((ref) {
 });
 
 final collectionsStreamProvider = StreamProvider<List<Collection>>(
-    (ref) => ref.watch(databaseProvider).watchCollections());
+  (ref) => ref.watch(databaseProvider).watchCollections(),
+);
 final collectionMembersProvider = StreamProvider<Map<int, Set<int>>>(
-    (ref) => ref.watch(databaseProvider).watchCollectionMembers());
+  (ref) => ref.watch(databaseProvider).watchCollectionMembers(),
+);
 
 final audioInitProvider = FutureProvider<void>((ref) async {
   final db = ref.watch(databaseProvider);
@@ -158,9 +191,12 @@ final audioInitProvider = FutureProvider<void>((ref) async {
 });
 
 final rootRomPathProvider = FutureProvider<String?>(
-    (ref) => ref.watch(databaseProvider).getSetting('root_rom_path'));
+  (ref) => ref.watch(databaseProvider).getSetting('root_rom_path'),
+);
 
 final onboardingCompleteProvider = FutureProvider<bool>((ref) async {
-  final flag = await ref.watch(databaseProvider).getSetting('onboarding_complete');
+  final flag = await ref
+      .watch(databaseProvider)
+      .getSetting('onboarding_complete');
   return flag == 'true';
 });

@@ -30,12 +30,13 @@ class AionScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bindings = <ShortcutActivator, VoidCallback>{
+      const SingleActivator(LogicalKeyboardKey.gameButtonB): () =>
+          Navigator.of(context).maybePop(),
+      ...extraBindings,
+    };
     return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.gameButtonB): () =>
-            Navigator.of(context).maybePop(),
-        ...extraBindings,
-      },
+      bindings: bindings,
       child: Scaffold(
         backgroundColor: background,
         body: SafeArea(
@@ -94,7 +95,7 @@ class AionScaffold extends StatelessWidget {
                 ),
               ),
               Expanded(child: body),
-              ControllerLegendBar(prompts: legend),
+              ControllerLegendBar(prompts: legend, bindings: bindings),
             ],
           ),
         ),

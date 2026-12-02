@@ -98,12 +98,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
     };
 
+    final bindings = <ShortcutActivator, VoidCallback>{
+      const SingleActivator(LogicalKeyboardKey.gameButtonB): () =>
+          SystemNavigator.pop(),
+      const SingleActivator(LogicalKeyboardKey.gameButtonY): _finish,
+    };
     return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.gameButtonB): () =>
-            SystemNavigator.pop(),
-        const SingleActivator(LogicalKeyboardKey.gameButtonY): _finish,
-      },
+      bindings: bindings,
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -243,7 +244,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                 ),
               ),
-              const ControllerLegendBar(
+              ControllerLegendBar(
+                bindings: bindings,
                 prompts: [
                   LegendPrompt(buttonLabel: 'A', actionLabel: 'Confirm'),
                   LegendPrompt(buttonLabel: 'Y', actionLabel: 'Skip Setup'),

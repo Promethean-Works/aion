@@ -1,6 +1,7 @@
 import 'package:android_intent_plus/android_intent.dart';
 import 'package:android_intent_plus/flag.dart';
 import 'package:installed_apps/installed_apps.dart';
+
 import '../database/app_database.dart';
 import '../models/config_models.dart';
 import 'archive_extraction_service.dart';
@@ -9,16 +10,38 @@ class AndroidEmulatorLauncherService {
   final _archives = ArchiveExtractionService();
 
   Future<Map<String, bool>> checkAllEmulatorsInstalled(
-      List<EmulatorProfile> emulators) async {
+    List<EmulatorProfile> emulators,
+  ) async {
     final result = <String, bool>{};
     for (final e in emulators) {
       try {
-        result[e.id] = await InstalledApps.isAppInstalled(e.packageName) ?? false;
+        result[e.id] =
+            await InstalledApps.isAppInstalled(e.packageName) ?? false;
       } catch (_) {
         result[e.id] = false;
       }
     }
     return result;
+  }
+
+  /// Opens the emulator's download page: its explicit `downloadUrl` if set,
+  /// otherwise the Play Store listing (falling back to the Play web page when
+  /// no Play Store is present).
+  Future<void> openInstallPage(EmulatorProfile emulator) async {
+    Future<void> view(String url) => AndroidIntent(
+      action: 'android.intent.action.VIEW',
+      data: url,
+      flags: const [Flag.FLAG_ACTIVITY_NEW_TASK],
+    ).launch();
+    final direct = emulator.downloadUrl;
+    if (direct != null) return view(direct);
+    try {
+      await view('market://details?id=${emulator.packageName}');
+    } catch (_) {
+      await view(
+        'https://play.google.com/store/apps/details?id=${emulator.packageName}',
+      );
+    }
   }
 
   /// Picks emulator: per-game override, else the system's default.

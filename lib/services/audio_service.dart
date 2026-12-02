@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/widgets.dart';
 
@@ -22,7 +23,11 @@ class AudioService with WidgetsBindingObserver {
   DateTime _lastTick = DateTime.fromMillisecondsSinceEpoch(0);
   late final Uint8List _tick = _tone([(1200, 0.025)], 0.5);
   late final Uint8List _confirm = _tone([(660, 0.06), (990, 0.09)], 0.6);
-  late final Uint8List _launch = _tone([(520, 0.08), (780, 0.08), (1040, 0.16)], 0.7);
+  late final Uint8List _launch = _tone([
+    (520, 0.08),
+    (780, 0.08),
+    (1040, 0.16),
+  ], 0.7);
 
   void init() {
     if (_observing) return;
@@ -35,7 +40,10 @@ class AudioService with WidgetsBindingObserver {
     try {
       _sfx ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
       await _sfx!.stop();
-      await _sfx!.play(BytesSource(wav, mimeType: 'audio/wav'), volume: sfxVolume);
+      await _sfx!.play(
+        BytesSource(wav, mimeType: 'audio/wav'),
+        volume: sfxVolume,
+      );
     } catch (_) {}
   }
 
@@ -70,10 +78,13 @@ class AudioService with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final bgm = _bgm;
     if (bgm == null) return;
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
       _bgmWasPlaying = bgm.state == PlayerState.playing;
       if (_bgmWasPlaying) bgm.pause();
-    } else if (state == AppLifecycleState.resumed && _bgmWasPlaying && bgmEnabled) {
+    } else if (state == AppLifecycleState.resumed &&
+        _bgmWasPlaying &&
+        bgmEnabled) {
       bgm.resume();
     }
   }
@@ -86,7 +97,9 @@ class AudioService with WidgetsBindingObserver {
       final n = (rate * dur).round();
       for (var i = 0; i < n; i++) {
         final env = math.min(1.0, math.min(i, n - i) / (rate * 0.006));
-        samples.add((math.sin(2 * math.pi * freq * i / rate) * env * amp * 32767).round());
+        samples.add(
+          (math.sin(2 * math.pi * freq * i / rate) * env * amp * 32767).round(),
+        );
       }
     }
     final data = ByteData(44 + samples.length * 2);
@@ -95,6 +108,7 @@ class AudioService with WidgetsBindingObserver {
         data.setUint8(o + i, s.codeUnitAt(i));
       }
     }
+
     str(0, 'RIFF');
     data.setUint32(4, 36 + samples.length * 2, Endian.little);
     str(8, 'WAVEfmt ');
