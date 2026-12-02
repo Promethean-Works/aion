@@ -104,4 +104,4 @@ If Aion saves you time, you can [buy Promethean Works a pizza](https://buymeacof
 
 ## Credits and licenses
 
-Aion is made by [Promethean Works](https://promethean-works.github.io/website/). Headings use Libre Baskerville, licensed under the SIL Open Font License ([text](assets/fonts/LibreBaskerville-OFL.txt)). Game metadata comes from [TheGamesDB](https://thegamesdb.net/) and [ScreenScraper](https://www.screenscraper.fr/); achievements from [RetroAchievements](https://retroachievements.org/). All trademarks belong to their owners; Aion is not affiliated with any emulator or console maker.
+Aion is made by [Promethean Works](https://promethean-works.github.io/website/) and is licensed under the Apache License 2.0 ([text](LICENSE)). Headings use Libre Baskerville, licensed under the SIL Open Font License ([text](assets/fonts/LibreBaskerville-OFL.txt)). Game metadata comes from [TheGamesDB](https://thegamesdb.net/) and [ScreenScraper](https://www.screenscraper.fr/); achievements from [RetroAchievements](https://retroachievements.org/). All trademarks belong to their owners; Aion is not affiliated with any emulator or console maker.
