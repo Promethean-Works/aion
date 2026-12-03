@@ -264,6 +264,35 @@ void main() {
       expect(s.cwd, '/usr/bin');
     });
 
+    test('{home} expands to the user home folder', () async {
+      files.add('/usr/bin/retroarch');
+      final r = profile({
+        'linux': {
+          'executable': 'retroarch',
+          'args': [
+            '-L',
+            '{home}/.config/retroarch/cores/x_libretro.so',
+            '{file.path}',
+          ],
+        },
+      });
+      await launcher(
+        'linux',
+        env: {'PATH': '/usr/bin', 'HOME': '/home/me'},
+      ).launch(
+        LaunchRequest(
+          filePath: '/roms/a.gba',
+          emulator: r,
+          systemExtensions: const ['.gba'],
+        ),
+      );
+      expect(started.single.args, [
+        '-L',
+        '/home/me/.config/retroarch/cores/x_libretro.so',
+        '/roms/a.gba',
+      ]);
+    });
+
     test('prefix args come before the game args', () async {
       flatpakExit = 0;
       final f = profile({
