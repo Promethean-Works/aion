@@ -58,3 +58,22 @@ Rules:
 - `EmulatorProfile` still holds the flat Android fields. The next step is to give it `Map<String, LaunchSpec> launch` from `parseLaunchSpecs`.
 - The `Games` table is keyed on `filePath`. Store games need `sourceId` and `externalId` columns plus a migration.
 - The existing `AndroidEmulatorLauncherService` should implement `EmulatorLauncher` unchanged in behavior.
+
+## Store libraries (Steam, Epic, GOG)
+
+`LibrarySyncService` (`lib/library/library_sync_service.dart`) runs each supported `LibrarySource` and reconciles the `Games` table, like Playnite's library plugins. It runs when the library screen opens.
+
+| Source | Platforms | Detection (local files only, no login) | Launch |
+| --- | --- | --- | --- |
+| `SteamSource` | Windows, Linux, macOS | `libraryfolders.vdf` + `appmanifest_*.acf` | `steam://rungameid/<id>` |
+| `EpicSource` | Windows, macOS | `Data/Manifests/*.item` | `com.epicgames.launcher://apps/<name>?action=launch&silent=true` |
+| `GogSource` | Windows | registry `GOG.com\Games` | the game's own executable |
+
+Sync rules:
+- New games are inserted. Known games (matched by source and external id) keep favorites, play counts, collections and scraped metadata.
+- Games a source stops reporting are flagged `isInstalled = false`, not deleted, and are hidden from the library. They return intact after a reinstall.
+- A source whose scan throws is left untouched, so a failure never looks like an uninstall.
+- ROM scans only delete `roms` rows.
+- Store games use the tabs `steam`, `epic`, `gog` (`storeSystems`), no emulator, and a synthetic `filePath` of `<source>:<externalId>`.
+
+Not implemented: itch.io, EA app, Ubisoft Connect, Xbox/Microsoft Store, Battle.net, Heroic/Legendary, GameNative; owned-but-not-installed games (needs store login); a manual "Sync now" button and per-source enable switches.

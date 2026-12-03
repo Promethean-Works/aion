@@ -151,6 +151,55 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _sourceIdMeta = const VerificationMeta(
+    'sourceId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceId = GeneratedColumn<String>(
+    'source_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('roms'),
+  );
+  static const VerificationMeta _externalIdMeta = const VerificationMeta(
+    'externalId',
+  );
+  @override
+  late final GeneratedColumn<String> externalId = GeneratedColumn<String>(
+    'external_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _launchTargetMeta = const VerificationMeta(
+    'launchTarget',
+  );
+  @override
+  late final GeneratedColumn<String> launchTarget = GeneratedColumn<String>(
+    'launch_target',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isInstalledMeta = const VerificationMeta(
+    'isInstalled',
+  );
+  @override
+  late final GeneratedColumn<bool> isInstalled = GeneratedColumn<bool>(
+    'is_installed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_installed" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -165,6 +214,10 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
     playCount,
     lastPlayedAt,
     emulatorOverrideId,
+    sourceId,
+    externalId,
+    launchTarget,
+    isInstalled,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -262,6 +315,36 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
         ),
       );
     }
+    if (data.containsKey('source_id')) {
+      context.handle(
+        _sourceIdMeta,
+        sourceId.isAcceptableOrUnknown(data['source_id']!, _sourceIdMeta),
+      );
+    }
+    if (data.containsKey('external_id')) {
+      context.handle(
+        _externalIdMeta,
+        externalId.isAcceptableOrUnknown(data['external_id']!, _externalIdMeta),
+      );
+    }
+    if (data.containsKey('launch_target')) {
+      context.handle(
+        _launchTargetMeta,
+        launchTarget.isAcceptableOrUnknown(
+          data['launch_target']!,
+          _launchTargetMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_installed')) {
+      context.handle(
+        _isInstalledMeta,
+        isInstalled.isAcceptableOrUnknown(
+          data['is_installed']!,
+          _isInstalledMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -319,6 +402,22 @@ class $GamesTable extends Games with TableInfo<$GamesTable, Game> {
         DriftSqlType.string,
         data['${effectivePrefix}emulator_override_id'],
       ),
+      sourceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_id'],
+      )!,
+      externalId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}external_id'],
+      ),
+      launchTarget: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}launch_target'],
+      ),
+      isInstalled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_installed'],
+      )!,
     );
   }
 
@@ -341,6 +440,23 @@ class Game extends DataClass implements Insertable<Game> {
   final int playCount;
   final DateTime? lastPlayedAt;
   final String? emulatorOverrideId;
+
+  /// Which [LibrarySource] produced the row: `roms` for scanned ROMs, or a
+  /// store id such as `steam`, `epic`, `gog`.
+  final String sourceId;
+
+  /// Id inside the source (Steam app id, Epic app name, GOG game id).
+  /// Null for ROMs, which are identified by [filePath].
+  final String? externalId;
+
+  /// What starts a store game: a URI (`steam://rungameid/1`) or an
+  /// executable path. Null for ROMs.
+  final String? launchTarget;
+
+  /// False once a source stops reporting the game (uninstalled, drive
+  /// unplugged). The row is kept so favorites, play counts and collections
+  /// survive a reinstall.
+  final bool isInstalled;
   const Game({
     required this.id,
     required this.systemId,
@@ -354,6 +470,10 @@ class Game extends DataClass implements Insertable<Game> {
     required this.playCount,
     this.lastPlayedAt,
     this.emulatorOverrideId,
+    required this.sourceId,
+    this.externalId,
+    this.launchTarget,
+    required this.isInstalled,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -376,6 +496,14 @@ class Game extends DataClass implements Insertable<Game> {
     if (!nullToAbsent || emulatorOverrideId != null) {
       map['emulator_override_id'] = Variable<String>(emulatorOverrideId);
     }
+    map['source_id'] = Variable<String>(sourceId);
+    if (!nullToAbsent || externalId != null) {
+      map['external_id'] = Variable<String>(externalId);
+    }
+    if (!nullToAbsent || launchTarget != null) {
+      map['launch_target'] = Variable<String>(launchTarget);
+    }
+    map['is_installed'] = Variable<bool>(isInstalled);
     return map;
   }
 
@@ -399,6 +527,14 @@ class Game extends DataClass implements Insertable<Game> {
       emulatorOverrideId: emulatorOverrideId == null && nullToAbsent
           ? const Value.absent()
           : Value(emulatorOverrideId),
+      sourceId: Value(sourceId),
+      externalId: externalId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(externalId),
+      launchTarget: launchTarget == null && nullToAbsent
+          ? const Value.absent()
+          : Value(launchTarget),
+      isInstalled: Value(isInstalled),
     );
   }
 
@@ -422,6 +558,10 @@ class Game extends DataClass implements Insertable<Game> {
       emulatorOverrideId: serializer.fromJson<String?>(
         json['emulatorOverrideId'],
       ),
+      sourceId: serializer.fromJson<String>(json['sourceId']),
+      externalId: serializer.fromJson<String?>(json['externalId']),
+      launchTarget: serializer.fromJson<String?>(json['launchTarget']),
+      isInstalled: serializer.fromJson<bool>(json['isInstalled']),
     );
   }
   @override
@@ -440,6 +580,10 @@ class Game extends DataClass implements Insertable<Game> {
       'playCount': serializer.toJson<int>(playCount),
       'lastPlayedAt': serializer.toJson<DateTime?>(lastPlayedAt),
       'emulatorOverrideId': serializer.toJson<String?>(emulatorOverrideId),
+      'sourceId': serializer.toJson<String>(sourceId),
+      'externalId': serializer.toJson<String?>(externalId),
+      'launchTarget': serializer.toJson<String?>(launchTarget),
+      'isInstalled': serializer.toJson<bool>(isInstalled),
     };
   }
 
@@ -456,6 +600,10 @@ class Game extends DataClass implements Insertable<Game> {
     int? playCount,
     Value<DateTime?> lastPlayedAt = const Value.absent(),
     Value<String?> emulatorOverrideId = const Value.absent(),
+    String? sourceId,
+    Value<String?> externalId = const Value.absent(),
+    Value<String?> launchTarget = const Value.absent(),
+    bool? isInstalled,
   }) => Game(
     id: id ?? this.id,
     systemId: systemId ?? this.systemId,
@@ -471,6 +619,10 @@ class Game extends DataClass implements Insertable<Game> {
     emulatorOverrideId: emulatorOverrideId.present
         ? emulatorOverrideId.value
         : this.emulatorOverrideId,
+    sourceId: sourceId ?? this.sourceId,
+    externalId: externalId.present ? externalId.value : this.externalId,
+    launchTarget: launchTarget.present ? launchTarget.value : this.launchTarget,
+    isInstalled: isInstalled ?? this.isInstalled,
   );
   Game copyWithCompanion(GamesCompanion data) {
     return Game(
@@ -494,6 +646,16 @@ class Game extends DataClass implements Insertable<Game> {
       emulatorOverrideId: data.emulatorOverrideId.present
           ? data.emulatorOverrideId.value
           : this.emulatorOverrideId,
+      sourceId: data.sourceId.present ? data.sourceId.value : this.sourceId,
+      externalId: data.externalId.present
+          ? data.externalId.value
+          : this.externalId,
+      launchTarget: data.launchTarget.present
+          ? data.launchTarget.value
+          : this.launchTarget,
+      isInstalled: data.isInstalled.present
+          ? data.isInstalled.value
+          : this.isInstalled,
     );
   }
 
@@ -511,7 +673,11 @@ class Game extends DataClass implements Insertable<Game> {
           ..write('isFavorite: $isFavorite, ')
           ..write('playCount: $playCount, ')
           ..write('lastPlayedAt: $lastPlayedAt, ')
-          ..write('emulatorOverrideId: $emulatorOverrideId')
+          ..write('emulatorOverrideId: $emulatorOverrideId, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('externalId: $externalId, ')
+          ..write('launchTarget: $launchTarget, ')
+          ..write('isInstalled: $isInstalled')
           ..write(')'))
         .toString();
   }
@@ -530,6 +696,10 @@ class Game extends DataClass implements Insertable<Game> {
     playCount,
     lastPlayedAt,
     emulatorOverrideId,
+    sourceId,
+    externalId,
+    launchTarget,
+    isInstalled,
   );
   @override
   bool operator ==(Object other) =>
@@ -546,7 +716,11 @@ class Game extends DataClass implements Insertable<Game> {
           other.isFavorite == this.isFavorite &&
           other.playCount == this.playCount &&
           other.lastPlayedAt == this.lastPlayedAt &&
-          other.emulatorOverrideId == this.emulatorOverrideId);
+          other.emulatorOverrideId == this.emulatorOverrideId &&
+          other.sourceId == this.sourceId &&
+          other.externalId == this.externalId &&
+          other.launchTarget == this.launchTarget &&
+          other.isInstalled == this.isInstalled);
 }
 
 class GamesCompanion extends UpdateCompanion<Game> {
@@ -562,6 +736,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
   final Value<int> playCount;
   final Value<DateTime?> lastPlayedAt;
   final Value<String?> emulatorOverrideId;
+  final Value<String> sourceId;
+  final Value<String?> externalId;
+  final Value<String?> launchTarget;
+  final Value<bool> isInstalled;
   const GamesCompanion({
     this.id = const Value.absent(),
     this.systemId = const Value.absent(),
@@ -575,6 +753,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
     this.playCount = const Value.absent(),
     this.lastPlayedAt = const Value.absent(),
     this.emulatorOverrideId = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.launchTarget = const Value.absent(),
+    this.isInstalled = const Value.absent(),
   });
   GamesCompanion.insert({
     this.id = const Value.absent(),
@@ -589,6 +771,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
     this.playCount = const Value.absent(),
     this.lastPlayedAt = const Value.absent(),
     this.emulatorOverrideId = const Value.absent(),
+    this.sourceId = const Value.absent(),
+    this.externalId = const Value.absent(),
+    this.launchTarget = const Value.absent(),
+    this.isInstalled = const Value.absent(),
   }) : systemId = Value(systemId),
        title = Value(title),
        filePath = Value(filePath);
@@ -605,6 +791,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
     Expression<int>? playCount,
     Expression<DateTime>? lastPlayedAt,
     Expression<String>? emulatorOverrideId,
+    Expression<String>? sourceId,
+    Expression<String>? externalId,
+    Expression<String>? launchTarget,
+    Expression<bool>? isInstalled,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -620,6 +810,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
       if (lastPlayedAt != null) 'last_played_at': lastPlayedAt,
       if (emulatorOverrideId != null)
         'emulator_override_id': emulatorOverrideId,
+      if (sourceId != null) 'source_id': sourceId,
+      if (externalId != null) 'external_id': externalId,
+      if (launchTarget != null) 'launch_target': launchTarget,
+      if (isInstalled != null) 'is_installed': isInstalled,
     });
   }
 
@@ -636,6 +830,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
     Value<int>? playCount,
     Value<DateTime?>? lastPlayedAt,
     Value<String?>? emulatorOverrideId,
+    Value<String>? sourceId,
+    Value<String?>? externalId,
+    Value<String?>? launchTarget,
+    Value<bool>? isInstalled,
   }) {
     return GamesCompanion(
       id: id ?? this.id,
@@ -650,6 +848,10 @@ class GamesCompanion extends UpdateCompanion<Game> {
       playCount: playCount ?? this.playCount,
       lastPlayedAt: lastPlayedAt ?? this.lastPlayedAt,
       emulatorOverrideId: emulatorOverrideId ?? this.emulatorOverrideId,
+      sourceId: sourceId ?? this.sourceId,
+      externalId: externalId ?? this.externalId,
+      launchTarget: launchTarget ?? this.launchTarget,
+      isInstalled: isInstalled ?? this.isInstalled,
     );
   }
 
@@ -692,6 +894,18 @@ class GamesCompanion extends UpdateCompanion<Game> {
     if (emulatorOverrideId.present) {
       map['emulator_override_id'] = Variable<String>(emulatorOverrideId.value);
     }
+    if (sourceId.present) {
+      map['source_id'] = Variable<String>(sourceId.value);
+    }
+    if (externalId.present) {
+      map['external_id'] = Variable<String>(externalId.value);
+    }
+    if (launchTarget.present) {
+      map['launch_target'] = Variable<String>(launchTarget.value);
+    }
+    if (isInstalled.present) {
+      map['is_installed'] = Variable<bool>(isInstalled.value);
+    }
     return map;
   }
 
@@ -709,7 +923,11 @@ class GamesCompanion extends UpdateCompanion<Game> {
           ..write('isFavorite: $isFavorite, ')
           ..write('playCount: $playCount, ')
           ..write('lastPlayedAt: $lastPlayedAt, ')
-          ..write('emulatorOverrideId: $emulatorOverrideId')
+          ..write('emulatorOverrideId: $emulatorOverrideId, ')
+          ..write('sourceId: $sourceId, ')
+          ..write('externalId: $externalId, ')
+          ..write('launchTarget: $launchTarget, ')
+          ..write('isInstalled: $isInstalled')
           ..write(')'))
         .toString();
   }
@@ -1447,6 +1665,10 @@ typedef $$GamesTableCreateCompanionBuilder = GamesCompanion Function({
   Value<int> playCount,
   Value<DateTime?> lastPlayedAt,
   Value<String?> emulatorOverrideId,
+  Value<String> sourceId,
+  Value<String?> externalId,
+  Value<String?> launchTarget,
+  Value<bool> isInstalled,
 });
 typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<int> id,
@@ -1461,6 +1683,10 @@ typedef $$GamesTableUpdateCompanionBuilder = GamesCompanion Function({
   Value<int> playCount,
   Value<DateTime?> lastPlayedAt,
   Value<String?> emulatorOverrideId,
+  Value<String> sourceId,
+  Value<String?> externalId,
+  Value<String?> launchTarget,
+  Value<bool> isInstalled,
 });
 
 final class $$GamesTableReferences
@@ -1553,6 +1779,26 @@ class $$GamesTableFilterComposer extends Composer<_$AppDatabase, $GamesTable> {
 
   ColumnFilters<String> get emulatorOverrideId => $composableBuilder(
     column: $table.emulatorOverrideId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get launchTarget => $composableBuilder(
+    column: $table.launchTarget,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isInstalled => $composableBuilder(
+    column: $table.isInstalled,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1650,6 +1896,26 @@ class $$GamesTableOrderingComposer
     column: $table.emulatorOverrideId,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get sourceId => $composableBuilder(
+    column: $table.sourceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get launchTarget => $composableBuilder(
+    column: $table.launchTarget,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isInstalled => $composableBuilder(
+    column: $table.isInstalled,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$GamesTableAnnotationComposer
@@ -1702,6 +1968,24 @@ class $$GamesTableAnnotationComposer
 
   GeneratedColumn<String> get emulatorOverrideId => $composableBuilder(
     column: $table.emulatorOverrideId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sourceId =>
+      $composableBuilder(column: $table.sourceId, builder: (column) => column);
+
+  GeneratedColumn<String> get externalId => $composableBuilder(
+    column: $table.externalId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get launchTarget => $composableBuilder(
+    column: $table.launchTarget,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isInstalled => $composableBuilder(
+    column: $table.isInstalled,
     builder: (column) => column,
   );
 
@@ -1771,6 +2055,10 @@ class $$GamesTableTableManager
                 Value<int> playCount = const Value.absent(),
                 Value<DateTime?> lastPlayedAt = const Value.absent(),
                 Value<String?> emulatorOverrideId = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> launchTarget = const Value.absent(),
+                Value<bool> isInstalled = const Value.absent(),
               }) => GamesCompanion(
                 id: id,
                 systemId: systemId,
@@ -1784,6 +2072,10 @@ class $$GamesTableTableManager
                 playCount: playCount,
                 lastPlayedAt: lastPlayedAt,
                 emulatorOverrideId: emulatorOverrideId,
+                sourceId: sourceId,
+                externalId: externalId,
+                launchTarget: launchTarget,
+                isInstalled: isInstalled,
               ),
           createCompanionCallback:
               ({
@@ -1799,6 +2091,10 @@ class $$GamesTableTableManager
                 Value<int> playCount = const Value.absent(),
                 Value<DateTime?> lastPlayedAt = const Value.absent(),
                 Value<String?> emulatorOverrideId = const Value.absent(),
+                Value<String> sourceId = const Value.absent(),
+                Value<String?> externalId = const Value.absent(),
+                Value<String?> launchTarget = const Value.absent(),
+                Value<bool> isInstalled = const Value.absent(),
               }) => GamesCompanion.insert(
                 id: id,
                 systemId: systemId,
@@ -1812,6 +2108,10 @@ class $$GamesTableTableManager
                 playCount: playCount,
                 lastPlayedAt: lastPlayedAt,
                 emulatorOverrideId: emulatorOverrideId,
+                sourceId: sourceId,
+                externalId: externalId,
+                launchTarget: launchTarget,
+                isInstalled: isInstalled,
               ),
           withReferenceMapper: (p0) => p0
               .map(

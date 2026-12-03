@@ -77,7 +77,10 @@ class ScrapeWorker {
   /// Returns [ScrapeResult.completed] = false when stopped early.
   Future<ScrapeResult> run() async {
     final games = await database.watchAllGames().first;
-    final targets = games.where((g) => g.coverPath == null).toList();
+    // Store games get their art from the store, not from ScreenScraper.
+    final targets = games
+        .where((g) => g.coverPath == null && g.sourceId == romsSourceId)
+        .toList();
 
     final resume = ScrapeProgress.decode(
       await database.getSetting(ScrapeProgress.key),

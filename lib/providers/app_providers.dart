@@ -8,6 +8,9 @@ import '../database/app_database.dart';
 import '../models/config_models.dart';
 import '../services/audio_service.dart';
 import '../services/config_loader_service.dart';
+import '../library/host_access.dart';
+import '../library/library_source.dart';
+import '../library/library_sync_service.dart';
 import '../platform/emulator_launcher.dart';
 import '../services/emulator_launcher_service.dart';
 import '../services/metadata_scraper_service.dart';
@@ -76,6 +79,11 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 final launcherServiceProvider = Provider(
   (ref) => AndroidEmulatorLauncherService(),
 );
+final hostAccessProvider = Provider((ref) => HostAccess());
+final librarySourcesProvider = Provider<List<LibrarySource>>(
+  (ref) => defaultLibrarySources(ref.watch(hostAccessProvider)),
+);
+final librarySyncServiceProvider = Provider((ref) => LibrarySyncService());
 final scannerServiceProvider = Provider((ref) => RomScannerService());
 final scraperServiceProvider = Provider((ref) => MetadataScraperService());
 final saveSyncServiceProvider = Provider((ref) => SaveSyncService());
@@ -110,7 +118,7 @@ final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
       ),
     );
   }
-  return out;
+  return [...out, ...storeSystems];
 });
 
 /// Emulator profiles that can run on this platform. Every picker reads this,

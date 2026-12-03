@@ -19,6 +19,10 @@ class SystemConfig {
   /// ScreenScraper `systemeid`, used for metadata lookups.
   final int? screenscraperId;
 
+  /// A store tab (Steam, Epic, GOG) filled by a library source, not by
+  /// scanning ROM folders. Has no emulator and no folder mapping.
+  final bool isStore;
+
   const SystemConfig({
     required this.id,
     required this.name,
@@ -28,6 +32,7 @@ class SystemConfig {
     required this.supportedExtensions,
     required this.defaultEmulatorId,
     this.screenscraperId,
+    this.isStore = false,
   });
 
   factory SystemConfig.fromJson(Map<String, dynamic> j) => SystemConfig(
@@ -41,6 +46,41 @@ class SystemConfig {
     screenscraperId: j['screenscraperId'] as int?,
   );
 }
+
+/// Tabs for store libraries. Not in `systems.json` because they are not
+/// emulated systems; `systemsConfigProvider` appends them.
+const storeSystems = [
+  SystemConfig(
+    id: 'steam',
+    name: 'Steam',
+    shortName: 'Steam',
+    folderNames: [],
+    accentColor: Color(0xFF1B9AF7),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+  SystemConfig(
+    id: 'epic',
+    name: 'Epic Games',
+    shortName: 'Epic',
+    folderNames: [],
+    accentColor: Color(0xFF9CA3AF),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+  SystemConfig(
+    id: 'gog',
+    name: 'GOG',
+    shortName: 'GOG',
+    folderNames: [],
+    accentColor: Color(0xFFA855F7),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+];
 
 class EmulatorProfile {
   final String id;

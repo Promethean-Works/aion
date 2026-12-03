@@ -10,14 +10,18 @@ class SourceEntry {
   /// System tab it belongs to (`ps2`, ... or `pc` / `android` for non-ROMs).
   final String systemId;
 
-  /// Remote artwork (e.g. the Steam CDN); null when the scraper should find it.
+  /// Remote artwork (e.g. the Steam CDN); null when there is none.
   final Uri? coverUrl;
+
+  /// What starts the game: a URI (`steam://rungameid/1`) or an executable path.
+  final String launchTarget;
 
   const SourceEntry({
     required this.sourceId,
     required this.externalId,
     required this.title,
     required this.systemId,
+    required this.launchTarget,
     this.coverUrl,
   });
 }
@@ -39,7 +43,7 @@ abstract interface class LibrarySource {
   /// an empty list.
   Future<List<SourceEntry>> scan();
 
-  /// Starts [entry]: the emulator path for ROMs, a URI such as
-  /// `steam://rungameid/<id>` for stores, an intent for Android apps.
+  /// Starts [entry]: the emulator path for ROMs, its `launchTarget` URI or
+  /// executable for stores, an intent for Android apps.
   Future<void> launch(SourceEntry entry);
 }
