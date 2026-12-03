@@ -8,6 +8,7 @@ import '../database/app_database.dart';
 import '../models/config_models.dart';
 import '../services/audio_service.dart';
 import '../services/config_loader_service.dart';
+import '../platform/emulator_launcher.dart';
 import '../services/emulator_launcher_service.dart';
 import '../services/metadata_scraper_service.dart';
 import '../services/rom_scanner_service.dart';
@@ -112,17 +113,23 @@ final systemsConfigProvider = FutureProvider<List<SystemConfig>>((ref) async {
   return out;
 });
 
-final emulatorsConfigProvider = FutureProvider<List<EmulatorProfile>>(
-  (ref) => ConfigLoaderService.loadEmulators(),
-);
+/// Emulator profiles that can run on this platform. Every picker reads this,
+/// so profiles without a launch spec for the current platform never show up.
+final emulatorsConfigProvider = FutureProvider<List<EmulatorProfile>>((
+  ref,
+) async {
+  final all = await ConfigLoaderService.loadEmulators();
+  return emulatorsForPlatform(
+    all,
+    ref.read(launcherServiceProvider).platformKey,
+  );
+});
 
 final emulatorInstallStatusProvider = FutureProvider<Map<String, bool>>((
   ref,
 ) async {
   final emulators = await ref.watch(emulatorsConfigProvider.future);
-  return ref
-      .read(launcherServiceProvider)
-      .checkAllEmulatorsInstalled(emulators);
+  return ref.read(launcherServiceProvider).checkInstalled(emulators);
 });
 
 final allGamesStreamProvider = StreamProvider<List<Game>>(

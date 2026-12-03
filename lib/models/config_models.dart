@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../platform/launch_spec.dart';
+
 Color _parseColor(String hex) {
   final h = hex.replaceFirst('#', '');
   return Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
@@ -44,44 +46,40 @@ class EmulatorProfile {
   final String id;
   final String displayName;
   final List<String> systemIds;
-  final String packageName;
-  final String intentAction;
-  final bool useDataUri;
 
   /// True when the emulator/core opens `.zip` ROMs itself, so Aion passes the
   /// archive through instead of extracting it first.
   final bool readsZip;
 
-  /// Optional explicit activity class (e.g. `xyz.aethersx2.android.EmulationActivity`).
-  final String? activity;
-  final Map<String, dynamic> extras;
-
-  /// Optional direct download page for emulators that aren't on Google Play.
-  final String? downloadUrl;
+  /// How to start this emulator, keyed by platform (`android`, `windows`,
+  /// `linux`, `macos`). A platform missing here is unsupported for this
+  /// profile.
+  final Map<String, LaunchSpec> launch;
 
   const EmulatorProfile({
     required this.id,
     required this.displayName,
     required this.systemIds,
-    required this.packageName,
-    required this.intentAction,
-    required this.useDataUri,
+    required this.launch,
     this.readsZip = false,
-    this.activity,
-    this.extras = const {},
-    this.downloadUrl,
   });
 
   factory EmulatorProfile.fromJson(Map<String, dynamic> j) => EmulatorProfile(
     id: j['id'] as String,
     displayName: j['displayName'] as String,
     systemIds: List<String>.from(j['systemIds'] as List),
-    packageName: j['packageName'] as String,
-    intentAction: j['intentAction'] as String,
-    useDataUri: j['useDataUri'] as bool? ?? false,
     readsZip: j['readsZip'] as bool? ?? false,
-    activity: j['activity'] as String?,
-    extras: Map<String, dynamic>.from(j['extras'] as Map? ?? {}),
-    downloadUrl: j['downloadUrl'] as String?,
+    launch: parseLaunchSpecs(j),
   );
+
+  /// Launch details for [platformKey], or null if unsupported there.
+  LaunchSpec? specFor(String platformKey) => launch[platformKey];
+
+  bool isAvailableOn(String platformKey) => launch.containsKey(platformKey);
+
+  /// The Android intent spec, if this profile supports Android.
+  AndroidLaunchSpec? get android {
+    final spec = launch['android'];
+    return spec is AndroidLaunchSpec ? spec : null;
+  }
 }

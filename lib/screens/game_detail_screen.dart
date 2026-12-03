@@ -44,8 +44,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
       setState(() => _error = 'No emulator configured for this system.');
       return;
     }
-    final installed =
-        (await launcher.checkAllEmulatorsInstalled([emu]))[emu.id] ?? false;
+    final installed = (await launcher.checkInstalled([emu]))[emu.id] ?? false;
     if (!installed) {
       if (mounted) await _offerInstall(game, emu, emus);
       return;
@@ -75,7 +74,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     List<EmulatorProfile> emus,
   ) async {
     final launcher = ref.read(launcherServiceProvider);
-    final status = await launcher.checkAllEmulatorsInstalled(emus);
+    final status = await launcher.checkInstalled(emus);
     final alternatives = emus
         .where(
           (e) =>
@@ -93,7 +92,9 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
           SimpleDialogOption(
             onPressed: () => Navigator.pop(ctx, 'install'),
             child: Text(
-              emu.downloadUrl != null ? 'Download page' : 'Find on Play Store',
+              emu.specFor(launcher.platformKey)?.downloadUrl != null
+                  ? 'Download page'
+                  : 'Find on Play Store',
             ),
           ),
           for (final alt in alternatives)
