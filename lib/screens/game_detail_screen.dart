@@ -34,6 +34,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     List<EmulatorProfile> emus,
   ) async {
     AudioService.instance.launch();
+    if (game.sourceId != romsSourceId) return _playStoreGame(game);
     final launcher = ref.read(launcherServiceProvider);
     final emu = launcher.resolveEmulator(
       game: game,
@@ -65,6 +66,23 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     } catch (e) {
       if (mounted)
         setState(() => _error = 'Could not launch ${emu.displayName}: $e');
+    }
+  }
+
+  Future<void> _playStoreGame(Game game) async {
+    try {
+      await ref
+          .read(librarySyncServiceProvider)
+          .launch(
+            game,
+            ref.read(librarySourcesProvider),
+            ref.read(databaseProvider),
+          );
+      if (mounted) setState(() => _error = null);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = 'Could not launch ${game.title}: $e');
+      }
     }
   }
 
@@ -371,31 +389,34 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                             ),
                                           ),
                                         ),
-                                        GamepadFocusCard(
-                                          accentColor: accent,
-                                          borderRadius: BorderRadius.circular(
-                                            30,
-                                          ),
-                                          onActivate: () => _pickEmulator(
-                                            game,
-                                            system,
-                                            emus,
-                                            emu,
-                                          ),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 26,
-                                              vertical: 16,
+                                        if (game.sourceId == romsSourceId)
+                                          GamepadFocusCard(
+                                            accentColor: accent,
+                                            borderRadius: BorderRadius.circular(
+                                              30,
                                             ),
-                                            color: context.aion.cardAlt,
-                                            child: Text(
-                                              emu?.displayName ?? 'No emulator',
-                                              style: const TextStyle(
-                                                fontSize: 18,
+                                            onActivate: () => _pickEmulator(
+                                              game,
+                                              system,
+                                              emus,
+                                              emu,
+                                            ),
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 26,
+                                                    vertical: 16,
+                                                  ),
+                                              color: context.aion.cardAlt,
+                                              child: Text(
+                                                emu?.displayName ??
+                                                    'No emulator',
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
                                         GamepadFocusCard(
                                           accentColor: accent,
                                           borderRadius: BorderRadius.circular(
