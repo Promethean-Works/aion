@@ -40,7 +40,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       dialogTitle: 'Select Root ROMs Directory',
     );
     final dir = pick.path;
-    if (dir == null) return;
+    if (dir == null) {
+      if (pick.error != null) {
+        setState(() => _status = 'Could not open the folder picker.');
+      }
+      return;
+    }
     await ref.read(databaseProvider).setSetting('root_rom_path', dir);
     ref.invalidate(rootRomPathProvider);
     await _rescan();

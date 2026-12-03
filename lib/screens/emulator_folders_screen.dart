@@ -1,9 +1,9 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../platform/desktop_emulator_launcher.dart';
 import '../providers/app_providers.dart';
+import '../services/directory_picker.dart';
 import '../theme/aion_theme.dart';
 import '../widgets/aion_scaffold.dart';
 import '../widgets/controller_legend_bar.dart';
@@ -28,11 +28,11 @@ class _EmulatorFoldersScreenState extends ConsumerState<EmulatorFoldersScreen> {
   }
 
   Future<void> _add(List<String> roots) async {
-    final uri = await FilePicker.pickDirectory(
+    final path = (await pickDirectoryPath(
+      context,
       dialogTitle: 'Select an emulators folder',
-    );
-    if (uri == null) return;
-    final path = uri.toFilePath();
+    )).path;
+    if (path == null) return;
     if (!roots.contains(path)) await _save([...roots, path]);
   }
 
