@@ -33,7 +33,7 @@ Aion ships with two JSON files in `assets/config/`. Editing them adds systems or
 
 ## Emulator profiles
 
-`assets/config/emulators.json` describes how to launch each emulator. Aion ships 46 profiles.
+`assets/config/emulators.json` describes how to launch each emulator. Aion ships 47 profiles.
 
 ```json
 {
@@ -66,6 +66,35 @@ Aion ships with two JSON files in `assets/config/`. Editing them adds systems or
 | `extras` | Intent extras. `{file.path}` is replaced with the game's path at launch |
 | `readsZip` | If true, `.zip` ROMs are passed as is, without extraction |
 | `downloadUrl` | Optional page opened when the emulator is missing |
+
+### Desktop profiles
+
+On Windows, Linux and macOS a profile launches a program instead of an Android intent. Launch details go under `platforms`, one block per platform (`android`, `windows`, `linux`, `macos`); a profile without a block for the running platform is hidden there. A profile with no `platforms` key is read as the older Android-only format.
+
+```json
+"platforms": {
+  "android": { "packageName": "org.dolphinemu.dolphinemu", "intentAction": "android.intent.action.MAIN", "...": "..." },
+  "linux": {
+    "executable": "dolphin-emu",
+    "flatpak": "org.DolphinEmu.dolphin-emu",
+    "args": ["--batch", "--exec={file.path}"],
+    "downloadUrl": "https://dolphin-emu.org/download/"
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `executable` | File name to look for |
+| `searchPaths` | Extra folders to check. `~` and `%VAR%` are expanded |
+| `flatpak` | Flatpak id (Linux); used first when installed |
+| `macApp` | macOS app name, started with `open -a` |
+| `args` | Arguments, one list item per argument. `{file.path}`, `{file.dir}` and `{home}` are replaced |
+| `downloadUrl` | Page opened when the emulator is missing |
+
+Aion looks for the program in this order: the executable chosen in settings, Flatpak, the macOS app, `searchPaths`, then `PATH`.
+
+Bundled desktop profiles: Dolphin (GameCube, Wii), PCSX2 (PS2) and every RetroArch core. RetroArch cores are loaded from `cores\` next to `retroarch.exe` on Windows, from `~/.config/retroarch/cores` on Linux and from `~/Library/Application Support/RetroArch/cores` on macOS. If your cores live elsewhere, or you use a Flatpak or distro package with a different folder, edit the profile. Windows has no standard install folder for Dolphin, PCSX2 or RetroArch, so put the emulator on `PATH` or choose its executable in settings.
 
 ### Adding an emulator
 

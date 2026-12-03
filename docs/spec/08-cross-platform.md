@@ -50,7 +50,7 @@ Shared fields stay at the top level. Launch details move under `platforms`.
 Rules:
 - A profile without `platforms` is the legacy flat Android format and parses as Android only, so profiles migrate one at a time.
 - A profile with no entry for the running platform is hidden there.
-- `args` is a list: one item is one argv entry, so paths with spaces need no quoting. Tokens: `{file.path}`, `{file.dir}`.
+- `args` is a list: one item is one argv entry, so paths with spaces need no quoting. Tokens: `{file.path}`, `{file.dir}`, `{home}` (the user's home folder).
 - Executable lookup order: user-set path (Settings), Flatpak (Linux), `searchPaths`, `PATH`.
 - Desktop argument lists above are examples and must be checked against each emulator's CLI before shipping.
 

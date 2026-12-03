@@ -15,18 +15,100 @@
     "downloadUrl": "https://github.com/Trixarian/NetherSX2-patch/releases"
   },
   {
+    "id": "pcsx2",
+    "displayName": "PCSX2",
+    "systemIds": [
+      "ps2"
+    ],
+    "platforms": {
+      "windows": {
+        "executable": "pcsx2-qt.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\PCSX2"
+        ],
+        "args": [
+          "-batch",
+          "-fullscreen",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://pcsx2.net/downloads/"
+      },
+      "linux": {
+        "executable": "pcsx2-qt",
+        "flatpak": "net.pcsx2.PCSX2",
+        "args": [
+          "-batch",
+          "-fullscreen",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://pcsx2.net/downloads/"
+      },
+      "macos": {
+        "executable": "PCSX2",
+        "searchPaths": [
+          "/Applications/PCSX2.app/Contents/MacOS"
+        ],
+        "args": [
+          "-batch",
+          "-fullscreen",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://pcsx2.net/downloads/"
+      }
+    }
+  },
+  {
     "id": "dolphin_gc",
     "displayName": "Dolphin Emulator",
     "systemIds": [
       "gc"
     ],
-    "packageName": "org.dolphinemu.dolphinemu",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "AutoStartFile": "{file.path}"
-    },
-    "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity"
+    "platforms": {
+      "android": {
+        "packageName": "org.dolphinemu.dolphinemu",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity",
+        "extras": {
+          "AutoStartFile": "{file.path}"
+        }
+      },
+      "windows": {
+        "executable": "Dolphin.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\Dolphin-x64",
+          "%ProgramFiles%\\Dolphin"
+        ],
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      },
+      "linux": {
+        "executable": "dolphin-emu",
+        "flatpak": "org.DolphinEmu.dolphin-emu",
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      },
+      "macos": {
+        "executable": "Dolphin",
+        "searchPaths": [
+          "/Applications/Dolphin.app/Contents/MacOS"
+        ],
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      }
+    }
   },
   {
     "id": "ppsspp",
@@ -46,18 +128,60 @@
     "systemIds": [
       "gba"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mgba_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mgba_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mgba_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mgba_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mgba_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_nestopia",
@@ -66,18 +190,60 @@
       "nes",
       "fds"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/nestopia_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/nestopia_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\nestopia_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/nestopia_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/nestopia_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_snes9x",
@@ -85,18 +251,60 @@
     "systemIds": [
       "snes"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/snes9x_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\snes9x_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/snes9x_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/snes9x_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_mupen64plus_next",
@@ -104,17 +312,59 @@
     "systemIds": [
       "n64"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mupen64plus_next_gles3_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mupen64plus_next_gles3_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mupen64plus_next_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mupen64plus_next_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mupen64plus_next_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_gambatte",
@@ -123,18 +373,60 @@
       "gb",
       "gbc"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gambatte_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gambatte_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\gambatte_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/gambatte_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/gambatte_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_mednafen_vb",
@@ -142,18 +434,60 @@
     "systemIds": [
       "vb"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_vb_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_vb_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mednafen_vb_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mednafen_vb_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mednafen_vb_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_pokemini",
@@ -161,17 +495,59 @@
     "systemIds": [
       "pokemini"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pokemini_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pokemini_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\pokemini_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/pokemini_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/pokemini_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_genesis_plus_gx",
@@ -183,18 +559,60 @@
       "sg1000",
       "segacd"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/genesis_plus_gx_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/genesis_plus_gx_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\genesis_plus_gx_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/genesis_plus_gx_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/genesis_plus_gx_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_picodrive",
@@ -202,18 +620,60 @@
     "systemIds": [
       "sega32x"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\picodrive_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/picodrive_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/picodrive_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_mednafen_pce",
@@ -222,18 +682,60 @@
       "pcengine",
       "pcenginecd"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_pce_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_pce_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mednafen_pce_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mednafen_pce_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mednafen_pce_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_fbneo",
@@ -242,18 +744,60 @@
       "neogeo",
       "arcade"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fbneo_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fbneo_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\fbneo_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/fbneo_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/fbneo_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_neocd",
@@ -261,17 +805,59 @@
     "systemIds": [
       "neogeocd"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/neocd_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/neocd_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\neocd_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/neocd_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/neocd_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_mednafen_ngp",
@@ -280,18 +866,60 @@
       "ngp",
       "ngpc"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_ngp_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_ngp_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mednafen_ngp_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mednafen_ngp_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mednafen_ngp_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_stella",
@@ -299,18 +927,60 @@
     "systemIds": [
       "atari2600"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/stella_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/stella_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\stella_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/stella_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/stella_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_a5200",
@@ -318,17 +988,59 @@
     "systemIds": [
       "atari5200"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/a5200_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/a5200_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\a5200_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/a5200_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/a5200_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_prosystem",
@@ -336,17 +1048,59 @@
     "systemIds": [
       "atari7800"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/prosystem_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/prosystem_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\prosystem_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/prosystem_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/prosystem_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_handy",
@@ -354,18 +1108,60 @@
     "systemIds": [
       "lynx"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/handy_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/handy_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\handy_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/handy_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/handy_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_virtualjaguar",
@@ -373,17 +1169,59 @@
     "systemIds": [
       "jaguar"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/virtualjaguar_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/virtualjaguar_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\virtualjaguar_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/virtualjaguar_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/virtualjaguar_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_mednafen_wswan",
@@ -392,18 +1230,60 @@
       "wonderswan",
       "wonderswancolor"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_wswan_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/mednafen_wswan_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\mednafen_wswan_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/mednafen_wswan_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/mednafen_wswan_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_opera",
@@ -411,17 +1291,59 @@
     "systemIds": [
       "3do"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/opera_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/opera_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\opera_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/opera_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/opera_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_bluemsx",
@@ -430,17 +1352,59 @@
       "colecovision",
       "msx"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bluemsx_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bluemsx_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\bluemsx_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/bluemsx_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/bluemsx_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_freeintv",
@@ -448,17 +1412,59 @@
     "systemIds": [
       "intellivision"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freeintv_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freeintv_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\freeintv_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/freeintv_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/freeintv_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_vecx",
@@ -466,17 +1472,59 @@
     "systemIds": [
       "vectrex"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vecx_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vecx_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\vecx_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/vecx_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/vecx_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_o2em",
@@ -484,17 +1532,59 @@
     "systemIds": [
       "odyssey2"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/o2em_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/o2em_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\o2em_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/o2em_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/o2em_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_freechaf",
@@ -502,17 +1592,59 @@
     "systemIds": [
       "channelf"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freechaf_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/freechaf_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\freechaf_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/freechaf_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/freechaf_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_potator",
@@ -520,17 +1652,59 @@
     "systemIds": [
       "supervision"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/potator_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/potator_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\potator_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/potator_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/potator_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_vice_x64sc",
@@ -538,17 +1712,59 @@
     "systemIds": [
       "c64"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vice_x64sc_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/vice_x64sc_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\vice_x64sc_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/vice_x64sc_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/vice_x64sc_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_puae",
@@ -556,17 +1772,59 @@
     "systemIds": [
       "amiga"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/puae_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/puae_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\puae_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/puae_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/puae_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_dosbox_pure",
@@ -574,17 +1832,59 @@
     "systemIds": [
       "dos"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/dosbox_pure_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/dosbox_pure_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\dosbox_pure_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/dosbox_pure_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/dosbox_pure_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_scummvm",
@@ -592,17 +1892,59 @@
     "systemIds": [
       "scummvm"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/scummvm_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/scummvm_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\scummvm_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/scummvm_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/scummvm_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "melonds",
@@ -635,13 +1977,49 @@
     "systemIds": [
       "wii"
     ],
-    "packageName": "org.dolphinemu.dolphinemu",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "AutoStartFile": "{file.path}"
-    },
-    "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity"
+    "platforms": {
+      "android": {
+        "packageName": "org.dolphinemu.dolphinemu",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "org.dolphinemu.dolphinemu.ui.main.MainActivity",
+        "extras": {
+          "AutoStartFile": "{file.path}"
+        }
+      },
+      "windows": {
+        "executable": "Dolphin.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\Dolphin-x64",
+          "%ProgramFiles%\\Dolphin"
+        ],
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      },
+      "linux": {
+        "executable": "dolphin-emu",
+        "flatpak": "org.DolphinEmu.dolphin-emu",
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      },
+      "macos": {
+        "executable": "Dolphin",
+        "searchPaths": [
+          "/Applications/Dolphin.app/Contents/MacOS"
+        ],
+        "args": [
+          "--batch",
+          "--exec={file.path}"
+        ],
+        "downloadUrl": "https://dolphin-emu.org/download/"
+      }
+    }
   },
   {
     "id": "eden",
@@ -711,18 +2089,60 @@
     "systemIds": [
       "gba"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gpsp_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/gpsp_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\gpsp_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/gpsp_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/gpsp_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_fceumm",
@@ -731,18 +2151,60 @@
       "nes",
       "fds"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
     "readsZip": true,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fceumm_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/fceumm_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\fceumm_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/fceumm_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/fceumm_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_bsnes",
@@ -750,17 +2212,59 @@
     "systemIds": [
       "snes"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bsnes_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/bsnes_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\bsnes_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/bsnes_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/bsnes_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_pcsx_rearmed",
@@ -768,17 +2272,59 @@
     "systemIds": [
       "psx"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pcsx_rearmed_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/pcsx_rearmed_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\pcsx_rearmed_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/pcsx_rearmed_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/pcsx_rearmed_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   },
   {
     "id": "retroarch_picodrive_md",
@@ -788,16 +2334,58 @@
       "mastersystem",
       "segacd"
     ],
-    "packageName": "com.retroarch.aarch64",
-    "intentAction": "android.intent.action.MAIN",
-    "useDataUri": false,
-    "extras": {
-      "ROM": "{file.path}",
-      "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
-      "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
-      "QUITFOCUS": ""
-    },
-    "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
-    "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+    "platforms": {
+      "android": {
+        "packageName": "com.retroarch.aarch64",
+        "intentAction": "android.intent.action.MAIN",
+        "useDataUri": false,
+        "activity": "com.retroarch.browser.retroactivity.RetroActivityFuture",
+        "extras": {
+          "ROM": "{file.path}",
+          "LIBRETRO": "/data/data/com.retroarch.aarch64/cores/picodrive_libretro_android.so",
+          "CONFIGFILE": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg",
+          "QUITFOCUS": ""
+        },
+        "downloadUrl": "https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk"
+      },
+      "windows": {
+        "executable": "retroarch.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\RetroArch-Win64",
+          "%ProgramFiles%\\RetroArch",
+          "%APPDATA%\\RetroArch"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "cores\\picodrive_libretro.dll",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "linux": {
+        "executable": "retroarch",
+        "args": [
+          "-f",
+          "-L",
+          "{home}/.config/retroarch/cores/picodrive_libretro.so",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      },
+      "macos": {
+        "executable": "RetroArch",
+        "searchPaths": [
+          "/Applications/RetroArch.app/Contents/MacOS"
+        ],
+        "args": [
+          "-f",
+          "-L",
+          "{home}/Library/Application Support/RetroArch/cores/picodrive_libretro.dylib",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.retroarch.com/?page=platforms"
+      }
+    }
   }
 ]
