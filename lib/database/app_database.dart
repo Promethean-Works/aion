@@ -21,6 +21,23 @@ class Games extends Table {
   IntColumn get playCount => integer().withDefault(const Constant(0))();
   DateTimeColumn get lastPlayedAt => dateTime().nullable()();
   TextColumn get emulatorOverrideId => text().nullable()();
+
+  /// Which [LibrarySource] produced the row: `roms` for scanned ROMs, or a
+  /// store id such as `steam`, `epic`, `gog`.
+  TextColumn get sourceId => text().withDefault(const Constant('roms'))();
+
+  /// Id inside the source (Steam app id, Epic app name, GOG game id).
+  /// Null for ROMs, which are identified by [filePath].
+  TextColumn get externalId => text().nullable()();
+
+  /// What starts a store game: a URI (`steam://rungameid/1`) or an
+  /// executable path. Null for ROMs.
+  TextColumn get launchTarget => text().nullable()();
+
+  /// False once a source stops reporting the game (uninstalled, drive
+  /// unplugged). The row is kept so favorites, play counts and collections
+  /// survive a reinstall.
+  BoolColumn get isInstalled => boolean().withDefault(const Constant(true))();
 }
 
 class AppSettings extends Table {
@@ -47,10 +64,13 @@ class CollectionGames extends Table {
   Set<Column> get primaryKey => {collectionId, gameId};
 }
 
-@DriftDatabase(tables: [Games, AppSettings, Collections, CollectionGames])
+/// `Games.sourceId` of scanned ROMs.
+const romsSourceId = 'roms';
+
 /// Settings key holding the emulator/core chosen for every game of a system.
 String systemEmulatorSettingKey(String systemId) => 'emulator_$systemId';
 
+@DriftDatabase(tables: [Games, AppSettings, Collections, CollectionGames])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'aion_library'));
 
@@ -58,7 +78,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forExecutor(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,6 +87,12 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.createTable(collections);
         await m.createTable(collectionGames);
+      }
+      if (from < 3) {
+        await m.addColumn(games, games.sourceId);
+        await m.addColumn(games, games.externalId);
+        await m.addColumn(games, games.launchTarget);
+        await m.addColumn(games, games.isInstalled);
       }
     },
     beforeOpen: (details) async {
@@ -116,12 +142,15 @@ class AppDatabase extends _$AppDatabase {
     }
   }
 
+  /// Games to show: ROMs plus store games that are still installed.
   Stream<List<Game>> watchAllGames() {
-    return (select(games)..orderBy([
-          (t) =>
-              OrderingTerm(expression: t.isFavorite, mode: OrderingMode.desc),
-          (t) => OrderingTerm(expression: t.title, mode: OrderingMode.asc),
-        ]))
+    return (select(games)
+          ..where((t) => t.isInstalled.equals(true))
+          ..orderBy([
+            (t) =>
+                OrderingTerm(expression: t.isFavorite, mode: OrderingMode.desc),
+            (t) => OrderingTerm(expression: t.title, mode: OrderingMode.asc),
+          ]))
         .watch();
   }
 
@@ -144,14 +173,52 @@ class AppDatabase extends _$AppDatabase {
     });
   }
 
+  /// Removes ROM rows whose file is gone. Store games are left alone: they
+  /// are reconciled by [markSourceGamesMissing].
   Future<void> deleteMissingGames(Set<String> validFilePaths) async {
-    if (validFilePaths.isEmpty) {
-      await delete(games).go();
-      return;
+    final roms = delete(games)..where((t) => t.sourceId.equals(romsSourceId));
+    if (validFilePaths.isNotEmpty) {
+      roms.where((t) => t.filePath.isNotIn(validFilePaths));
     }
-    await (delete(
-      games,
-    )..where((t) => t.filePath.isNotIn(validFilePaths))).go();
+    await roms.go();
+  }
+
+  /// Inserts new store games and refreshes known ones (matched by source and
+  /// external id). User data (favorite, play count, override, scraped
+  /// metadata) is never overwritten; an uninstalled game that is reported
+  /// again becomes installed.
+  Future<void> upsertSourceGames(List<GamesCompanion> entries) async {
+    await batch((b) {
+      for (final entry in entries) {
+        b.insert(
+          games,
+          entry,
+          onConflict: DoUpdate(
+            (old) => GamesCompanion(
+              title: entry.title,
+              systemId: entry.systemId,
+              launchTarget: entry.launchTarget,
+              isInstalled: const Value(true),
+            ),
+            target: [games.filePath],
+          ),
+        );
+      }
+    });
+  }
+
+  /// Flags [sourceId]'s games that are not in [presentExternalIds] as not
+  /// installed. Returns how many rows changed.
+  Future<int> markSourceGamesMissing(
+    String sourceId,
+    Set<String> presentExternalIds,
+  ) {
+    final stmt = update(games)
+      ..where((t) => t.sourceId.equals(sourceId) & t.isInstalled.equals(true));
+    if (presentExternalIds.isNotEmpty) {
+      stmt.where((t) => t.externalId.isNotIn(presentExternalIds));
+    }
+    return stmt.write(const GamesCompanion(isInstalled: Value(false)));
   }
 
   Future<void> updateScrapedMetadata({

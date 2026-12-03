@@ -55,6 +55,8 @@ Game testGame(
   isFavorite: fav,
   playCount: plays,
   lastPlayedAt: plays > 0 ? DateTime(2026, 11, 20) : null,
+  sourceId: 'roms',
+  isInstalled: true,
 );
 
 final testGames = [
