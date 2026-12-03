@@ -16,6 +16,14 @@
   <a href="docs/troubleshooting.md">Troubleshooting</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/Promethean-Works/aion/actions/workflows/pages.yml"><img src="https://github.com/Promethean-Works/aion/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Promethean-Works/aion" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/Promethean-Works/aion/stargazers"><img src="https://img.shields.io/github/stars/Promethean-Works/aion?style=social" alt="GitHub stars"></a>
+</p>
+
+<p align="center">⭐ <strong>Like it? <a href="https://github.com/Promethean-Works/aion">Star Aion on GitHub</a>.</strong> It helps other people find the project.</p>
+
 > **Status: in development.** Aion has no public release yet. This repository is the source; you build it yourself for now.
 
 ![The Aion library: a grid of game covers, system tabs along the top and controller hints along the bottom](site/assets/library.png)
