@@ -42,7 +42,7 @@ Press **START** in the library.
 - **Select Root ROMs Directory.** Choose the folder that holds your system folders.
 - **Rescan All Configured Systems.** Scans recursively, drops tags such as `(USA)` or `[!]` from titles, groups multi-disc games and removes entries whose files no longer exist.
 - **System Folder Mapping & Launcher Mode.** Lists each system with its default emulator and supported extensions, and whether its folder was found. Press **A** to edit the folder names for a system (comma separated).
-- **Configured Emulators.** Each emulator shows **INSTALLED** or **MISSING**.
+- **Configured Emulators.** Each emulator shows **INSTALLED** or **MISSING**. On Windows, Linux and macOS, press **A** on an emulator to see which program Aion will launch. **Choose program…** lets you pick the emulator's executable (on macOS, its `.app`), **Use automatic detection** goes back to searching, and **Download page** opens the emulator's site. The picker is the system file dialog, so it needs a mouse or keyboard.
 - **Tools.** Links to the scraper, controller mapper, core and BIOS manager, achievements, collections, appearance and cloud save sync.
 
 ### Multi-disc games

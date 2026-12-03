@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:aion_launcher/database/app_database.dart';
 import 'package:aion_launcher/models/config_models.dart';
+import 'package:aion_launcher/platform/emulator_launcher.dart';
 import 'package:aion_launcher/providers/app_providers.dart';
 import 'package:aion_launcher/services/background_scrape.dart';
+import 'package:aion_launcher/services/emulator_launcher_service.dart';
 
 /// Real sqlite IO and asset loading never complete reliably under FakeAsync,
 /// so tests use a stub DB and config parsed straight from disk.
@@ -85,10 +87,18 @@ Future<void> loadTestConfig() async {
           .toList();
 }
 
-List<Override> testOverrides({List<Game>? games}) => [
-  databaseProvider.overrideWithValue(StubDb(games ?? testGames)),
+List<Override> testOverrides({
+  List<Game>? games,
+  AppDatabase? database,
+  EmulatorLauncher? launcher,
+}) => [
+  databaseProvider.overrideWithValue(database ?? StubDb(games ?? testGames)),
   // No store sync in widget tests: the host may have Steam installed.
   librarySourcesProvider.overrideWithValue(const []),
+  // The goldens depict the Android app, whatever the test host is.
+  launcherServiceProvider.overrideWithValue(
+    launcher ?? AndroidEmulatorLauncherService(),
+  ),
   systemsConfigProvider.overrideWith((ref) async => _systems),
   emulatorsConfigProvider.overrideWith((ref) async => _emulators),
   onboardingCompleteProvider.overrideWith((ref) async => true),

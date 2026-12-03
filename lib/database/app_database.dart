@@ -282,6 +282,10 @@ class AppDatabase extends _$AppDatabase {
         (rows) => rows.isEmpty ? null : rows.first.value,
       );
 
+  Future<void> deleteSetting(String key) async {
+    await (delete(appSettings)..where((t) => t.key.equals(key))).go();
+  }
+
   Future<void> setSetting(String key, String value) async {
     await into(appSettings).insertOnConflictUpdate(
       AppSettingsCompanion(key: Value(key), value: Value(value)),

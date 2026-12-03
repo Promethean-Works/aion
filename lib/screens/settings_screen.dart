@@ -4,10 +4,12 @@ import '../theme/aion_theme.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/config_models.dart';
 import '../providers/app_providers.dart';
 import '../services/directory_picker.dart';
 import '../widgets/aion_scaffold.dart';
 import '../widgets/controller_legend_bar.dart';
+import '../widgets/emulator_executable_dialog.dart';
 import '../widgets/gamepad_focus_card.dart';
 import 'achievements_screen.dart';
 import 'appearance_screen.dart';
@@ -68,12 +70,48 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     });
   }
 
+  /// One emulator line. On Android the "missing" chip opens the install page;
+  /// on desktop the whole row is focusable and opens the program picker.
+  Widget _emulatorRow(
+    EmulatorProfile e,
+    Map<String, bool> status, {
+    required bool tappable,
+  }) {
+    final installed = status[e.id] == true;
+    return Container(
+      margin: tappable ? const EdgeInsets.only(bottom: 10) : null,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      decoration: BoxDecoration(
+        color: context.aion.card,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(e.displayName, style: const TextStyle(fontSize: 18)),
+          ),
+          if (installed)
+            const StatusChip('INSTALLED', Colors.greenAccent)
+          else if (tappable)
+            InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => ref.read(launcherServiceProvider).openInstallPage(e),
+              child: const StatusChip('MISSING · GET', Colors.amberAccent),
+            )
+          else
+            const StatusChip('MISSING · SET', Colors.amberAccent),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final accent = Theme.of(context).colorScheme.primary;
     final root = ref.watch(rootRomPathProvider).value;
     final emus = ref.watch(emulatorsConfigProvider).value ?? const [];
     final status = ref.watch(emulatorInstallStatusProvider).value ?? const {};
+    final desktop = ref.watch(launcherServiceProvider).platformKey != 'android';
 
     Widget row(
       String title,
@@ -200,46 +238,24 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             Expanded(
               child: ListView(
                 children: [
-                  const SectionLabel(
-                    'Configured Emulators (installed_apps check)',
+                  SectionLabel(
+                    desktop
+                        ? 'Configured Emulators'
+                        : 'Configured Emulators (installed_apps check)',
                   ),
                   for (final e in emus)
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 10),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: context.aion.card,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              e.displayName,
-                              style: const TextStyle(fontSize: 18),
+                    desktop
+                        ? Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: GamepadFocusCard(
+                              accentColor: accent,
+                              borderRadius: BorderRadius.circular(12),
+                              onActivate: () =>
+                                  showEmulatorExecutableDialog(context, e),
+                              child: _emulatorRow(e, status, tappable: false),
                             ),
-                          ),
-                          status[e.id] == true
-                              ? const StatusChip(
-                                  'INSTALLED',
-                                  Colors.greenAccent,
-                                )
-                              : InkWell(
-                                  borderRadius: BorderRadius.circular(8),
-                                  onTap: () => ref
-                                      .read(launcherServiceProvider)
-                                      .openInstallPage(e),
-                                  child: const StatusChip(
-                                    'MISSING · GET',
-                                    Colors.amberAccent,
-                                  ),
-                                ),
-                        ],
-                      ),
-                    ),
+                          )
+                        : _emulatorRow(e, status, tappable: true),
                 ],
               ),
             ),

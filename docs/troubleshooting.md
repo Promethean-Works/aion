@@ -16,6 +16,10 @@ Grant **All files access**: Android Settings, Apps, Aion, Permissions, then allo
 
 Aion detects emulators by package name. If your build uses a different package (a gold or fork build, for example), add or edit its profile in `emulators.json` and add the package to `<queries>` in the manifest, then rebuild. Android 11 and newer hide apps that are not declared there.
 
+## An emulator shows MISSING on Windows, Linux or macOS
+
+Aion looks for the program in the folders listed in its profile and on your `PATH`. If yours is somewhere else, open **Settings**, press **A** on the emulator and choose **Choose program…** (on macOS, pick the `.app`). Flatpak builds can only read folders they were granted access to, so a Flatpak emulator may not see your ROM folder.
+
 ## The game does not start, or the emulator opens to its menu
 
 Launch intents differ by emulator and version. Check the profile's `activity` and `extras` in `emulators.json` against your emulator's documentation. For RetroArch, make sure the core in the `LIBRETRO` extra is installed and the path matches your device. Try a different core or emulator from the game's page.
