@@ -34,6 +34,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     List<EmulatorProfile> emus,
   ) async {
     AudioService.instance.launch();
+    if (game.sourceId != romsSourceId) return _playStoreGame(game);
     final launcher = ref.read(launcherServiceProvider);
     final emu = launcher.resolveEmulator(
       game: game,
@@ -44,8 +45,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
       setState(() => _error = 'No emulator configured for this system.');
       return;
     }
-    final installed =
-        (await launcher.checkAllEmulatorsInstalled([emu]))[emu.id] ?? false;
+    final installed = (await launcher.checkInstalled([emu]))[emu.id] ?? false;
     if (!installed) {
       if (mounted) await _offerInstall(game, emu, emus);
       return;
@@ -69,13 +69,30 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
     }
   }
 
+  Future<void> _playStoreGame(Game game) async {
+    try {
+      await ref
+          .read(librarySyncServiceProvider)
+          .launch(
+            game,
+            ref.read(librarySourcesProvider),
+            ref.read(databaseProvider),
+          );
+      if (mounted) setState(() => _error = null);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = 'Could not launch ${game.title}: $e');
+      }
+    }
+  }
+
   Future<void> _offerInstall(
     Game game,
     EmulatorProfile emu,
     List<EmulatorProfile> emus,
   ) async {
     final launcher = ref.read(launcherServiceProvider);
-    final status = await launcher.checkAllEmulatorsInstalled(emus);
+    final status = await launcher.checkInstalled(emus);
     final alternatives = emus
         .where(
           (e) =>
@@ -93,7 +110,9 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
           SimpleDialogOption(
             onPressed: () => Navigator.pop(ctx, 'install'),
             child: Text(
-              emu.downloadUrl != null ? 'Download page' : 'Find on Play Store',
+              emu.specFor(launcher.platformKey)?.downloadUrl != null
+                  ? 'Download page'
+                  : 'Find on Play Store',
             ),
           ),
           for (final alt in alternatives)
@@ -370,31 +389,34 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
                                             ),
                                           ),
                                         ),
-                                        GamepadFocusCard(
-                                          accentColor: accent,
-                                          borderRadius: BorderRadius.circular(
-                                            30,
-                                          ),
-                                          onActivate: () => _pickEmulator(
-                                            game,
-                                            system,
-                                            emus,
-                                            emu,
-                                          ),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 26,
-                                              vertical: 16,
+                                        if (game.sourceId == romsSourceId)
+                                          GamepadFocusCard(
+                                            accentColor: accent,
+                                            borderRadius: BorderRadius.circular(
+                                              30,
                                             ),
-                                            color: context.aion.cardAlt,
-                                            child: Text(
-                                              emu?.displayName ?? 'No emulator',
-                                              style: const TextStyle(
-                                                fontSize: 18,
+                                            onActivate: () => _pickEmulator(
+                                              game,
+                                              system,
+                                              emus,
+                                              emu,
+                                            ),
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 26,
+                                                    vertical: 16,
+                                                  ),
+                                              color: context.aion.cardAlt,
+                                              child: Text(
+                                                emu?.displayName ??
+                                                    'No emulator',
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
                                         GamepadFocusCard(
                                           accentColor: accent,
                                           borderRadius: BorderRadius.circular(

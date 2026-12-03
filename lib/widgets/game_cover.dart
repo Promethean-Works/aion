@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/aion_theme.dart';
 
-/// Cover art from a local file, or a generated placeholder with the title.
+/// Cover art from a local file or a store URL, or a generated placeholder with the title.
 class GameCover extends StatelessWidget {
   final String? coverPath;
   final String title;
@@ -21,6 +21,14 @@ class GameCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final path = coverPath;
+    if (path != null && path.startsWith('http')) {
+      // Store artwork: fetched on demand, cached by Flutter's image cache.
+      return Image.network(
+        path,
+        fit: fit,
+        errorBuilder: (_, _, _) => _placeholder(context),
+      );
+    }
     if (path != null && File(path).existsSync()) {
       return Image.file(
         File(path),

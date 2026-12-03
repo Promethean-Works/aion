@@ -128,8 +128,9 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
     final accent = Theme.of(context).colorScheme.primary;
     final emulators = ref.watch(emulatorsConfigProvider).value ?? const [];
     final cores = emulators
-        .where((e) => e.extras.containsKey('LIBRETRO'))
-        .map((e) => p.basename(e.extras['LIBRETRO'].toString()))
+        .map((e) => e.android?.extras['LIBRETRO'])
+        .whereType<Object>()
+        .map((core) => p.basename(core.toString()))
         .toSet()
         .toList();
 

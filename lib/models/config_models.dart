@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../platform/launch_spec.dart';
+
 Color _parseColor(String hex) {
   final h = hex.replaceFirst('#', '');
   return Color(int.parse(h.length == 6 ? 'FF$h' : h, radix: 16));
@@ -17,6 +19,10 @@ class SystemConfig {
   /// ScreenScraper `systemeid`, used for metadata lookups.
   final int? screenscraperId;
 
+  /// A store tab (Steam, Epic, GOG) filled by a library source, not by
+  /// scanning ROM folders. Has no emulator and no folder mapping.
+  final bool isStore;
+
   const SystemConfig({
     required this.id,
     required this.name,
@@ -26,6 +32,7 @@ class SystemConfig {
     required this.supportedExtensions,
     required this.defaultEmulatorId,
     this.screenscraperId,
+    this.isStore = false,
   });
 
   factory SystemConfig.fromJson(Map<String, dynamic> j) => SystemConfig(
@@ -40,48 +47,79 @@ class SystemConfig {
   );
 }
 
+/// Tabs for store libraries. Not in `systems.json` because they are not
+/// emulated systems; `systemsConfigProvider` appends them.
+const storeSystems = [
+  SystemConfig(
+    id: 'steam',
+    name: 'Steam',
+    shortName: 'Steam',
+    folderNames: [],
+    accentColor: Color(0xFF1B9AF7),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+  SystemConfig(
+    id: 'epic',
+    name: 'Epic Games',
+    shortName: 'Epic',
+    folderNames: [],
+    accentColor: Color(0xFF9CA3AF),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+  SystemConfig(
+    id: 'gog',
+    name: 'GOG',
+    shortName: 'GOG',
+    folderNames: [],
+    accentColor: Color(0xFFA855F7),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+];
+
 class EmulatorProfile {
   final String id;
   final String displayName;
   final List<String> systemIds;
-  final String packageName;
-  final String intentAction;
-  final bool useDataUri;
 
   /// True when the emulator/core opens `.zip` ROMs itself, so Aion passes the
   /// archive through instead of extracting it first.
   final bool readsZip;
 
-  /// Optional explicit activity class (e.g. `xyz.aethersx2.android.EmulationActivity`).
-  final String? activity;
-  final Map<String, dynamic> extras;
-
-  /// Optional direct download page for emulators that aren't on Google Play.
-  final String? downloadUrl;
+  /// How to start this emulator, keyed by platform (`android`, `windows`,
+  /// `linux`, `macos`). A platform missing here is unsupported for this
+  /// profile.
+  final Map<String, LaunchSpec> launch;
 
   const EmulatorProfile({
     required this.id,
     required this.displayName,
     required this.systemIds,
-    required this.packageName,
-    required this.intentAction,
-    required this.useDataUri,
+    required this.launch,
     this.readsZip = false,
-    this.activity,
-    this.extras = const {},
-    this.downloadUrl,
   });
 
   factory EmulatorProfile.fromJson(Map<String, dynamic> j) => EmulatorProfile(
     id: j['id'] as String,
     displayName: j['displayName'] as String,
     systemIds: List<String>.from(j['systemIds'] as List),
-    packageName: j['packageName'] as String,
-    intentAction: j['intentAction'] as String,
-    useDataUri: j['useDataUri'] as bool? ?? false,
     readsZip: j['readsZip'] as bool? ?? false,
-    activity: j['activity'] as String?,
-    extras: Map<String, dynamic>.from(j['extras'] as Map? ?? {}),
-    downloadUrl: j['downloadUrl'] as String?,
+    launch: parseLaunchSpecs(j),
   );
+
+  /// Launch details for [platformKey], or null if unsupported there.
+  LaunchSpec? specFor(String platformKey) => launch[platformKey];
+
+  bool isAvailableOn(String platformKey) => launch.containsKey(platformKey);
+
+  /// The Android intent spec, if this profile supports Android.
+  AndroidLaunchSpec? get android {
+    final spec = launch['android'];
+    return spec is AndroidLaunchSpec ? spec : null;
+  }
 }
