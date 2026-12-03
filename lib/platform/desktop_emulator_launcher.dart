@@ -41,6 +41,7 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     String? platformKey,
     Map<String, String>? environment,
     bool Function(String path)? fileExists,
+    bool Function(String path)? bundleExists,
     Future<ProcessResult> Function(String exe, List<String> args)? run,
     Future<void> Function(
       String exe,
@@ -53,6 +54,12 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
   }) : platformKey = platformKey ?? _hostPlatformKey(),
        _env = environment ?? Platform.environment,
        _fileExists = fileExists ?? ((path) => File(path).existsSync()),
+       // A macOS `.app` is a directory, so it needs its own check. When only
+       // `fileExists` is injected (tests) it answers for both.
+       _bundleExists =
+           bundleExists ??
+           fileExists ??
+           ((path) => Directory(path).existsSync()),
        _run = run ?? Process.run,
        _start = start ?? _spawnDetached,
        _archives = archives ?? ArchiveExtractionService();
@@ -65,6 +72,7 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
 
   final Map<String, String> _env;
   final bool Function(String path) _fileExists;
+  final bool Function(String path) _bundleExists;
   final Future<ProcessResult> Function(String exe, List<String> args) _run;
   final Future<void> Function(
     String exe,
@@ -115,8 +123,9 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     if (spec == null) return null;
 
     final chosen = await userExecutable?.call(emulator.id);
-    if (chosen != null && chosen.isNotEmpty && _fileExists(chosen)) {
-      return _directCommand(chosen);
+    if (chosen != null && chosen.isNotEmpty) {
+      final command = _chosenCommand(chosen, spec);
+      if (command != null) return command;
     }
 
     if (_isLinux && spec.flatpak != null && await _flatpakInstalled(spec)) {
@@ -127,7 +136,7 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     if (_isMac && app != null) {
       for (final dir in ['/Applications', _expand('~/Applications')]) {
         final bundle = '$dir/$app.app';
-        if (_fileExists(bundle)) {
+        if (_bundleExists(bundle)) {
           return ResolvedCommand('open', prefixArgs: ['-a', bundle, '--args']);
         }
       }
@@ -145,6 +154,19 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
       if (found != null) return _directCommand(found);
     }
     return null;
+  }
+
+  /// A path the user picked: an executable, or on macOS an `.app` bundle,
+  /// which runs through the binary inside it (so arguments reach an already
+  /// running app) or, failing that, `open -a`.
+  ResolvedCommand? _chosenCommand(String chosen, DesktopLaunchSpec spec) {
+    if (_isMac && chosen.endsWith('.app') && _bundleExists(chosen)) {
+      final inner = _path.join(chosen, 'Contents', 'MacOS', spec.executable);
+      return _fileExists(inner)
+          ? _directCommand(inner)
+          : ResolvedCommand('open', prefixArgs: ['-a', chosen, '--args']);
+    }
+    return _fileExists(chosen) ? _directCommand(chosen) : null;
   }
 
   ResolvedCommand _directCommand(String exe) =>
