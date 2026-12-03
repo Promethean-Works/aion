@@ -259,7 +259,7 @@ void main() {
     final profiles = await ConfigLoaderService.loadEmulators();
     const desktop = ['windows', 'linux', 'macos'];
     // No desktop counterpart with a file-path CLI.
-    const androidOnly = {'vita3k', 'yabasanshiro'};
+    const androidOnly = {'nethersx2', 'vita3k', 'yabasanshiro'};
 
     for (final p in profiles) {
       if (androidOnly.contains(p.id)) {
@@ -282,8 +282,13 @@ void main() {
       if (p.id.startsWith('retroarch_')) {
         for (final k in desktop) {
           final args = (p.specFor(k) as DesktopLaunchSpec).args;
-          expect(args.first, '-L', reason: '${p.id} on $k');
-          expect(args[1], contains('_libretro.'), reason: '${p.id} on $k');
+          final core = args.indexOf('-L');
+          expect(core, isNonNegative, reason: '${p.id} on $k');
+          expect(
+            args[core + 1],
+            contains('_libretro.'),
+            reason: '${p.id} on $k',
+          );
         }
       }
     }

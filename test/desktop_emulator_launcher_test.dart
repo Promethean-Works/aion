@@ -107,10 +107,10 @@ void main() {
     });
   });
 
-  test('buildArgs expands ~ in the template but not in the file path', () {
+  test('buildArgs expands {home} in the template but not in the file path', () {
     final spec = DesktopLaunchSpec.fromJson({
       'executable': 'retroarch',
-      'args': ['-L', '~/cores/x.so', '{file.path}'],
+      'args': ['-L', '{home}/cores/x.so', '{file.path}'],
     });
     expect(
       launcher('linux', env: {'HOME': '/home/u'}).buildArgs(spec, '~/rom.gba'),
