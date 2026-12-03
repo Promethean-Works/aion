@@ -5,6 +5,8 @@ import 'host_access.dart';
 import 'library_source.dart';
 import 'sources/epic_source.dart';
 import 'sources/gog_source.dart';
+import 'sources/heroic_source.dart';
+import 'sources/itch_source.dart';
 import 'sources/steam_source.dart';
 
 /// Every store source Aion knows about. Unsupported ones (Epic on Linux, GOG
@@ -13,6 +15,8 @@ List<LibrarySource> defaultLibrarySources(HostAccess host) => [
   SteamSource(host),
   EpicSource(host),
   GogSource(host),
+  ItchSource(host),
+  HeroicSource(host),
 ];
 
 class SourceSyncResult {
