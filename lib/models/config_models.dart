@@ -80,6 +80,26 @@ const storeSystems = [
     defaultEmulatorId: '',
     isStore: true,
   ),
+  SystemConfig(
+    id: 'itch',
+    name: 'itch.io',
+    shortName: 'itch',
+    folderNames: [],
+    accentColor: Color(0xFFFA5C5C),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
+  SystemConfig(
+    id: 'heroic',
+    name: 'Heroic',
+    shortName: 'Heroic',
+    folderNames: [],
+    accentColor: Color(0xFF38BDF8),
+    supportedExtensions: [],
+    defaultEmulatorId: '',
+    isStore: true,
+  ),
 ];
 
 class EmulatorProfile {
