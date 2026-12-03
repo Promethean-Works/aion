@@ -196,6 +196,35 @@ void main() {
       expect(c?.executable, '/custom/dolphin');
     });
 
+    test('a chosen macOS .app runs the binary inside it', () async {
+      files.addAll([
+        '/Apps/Dolphin.app',
+        '/Apps/Dolphin.app/Contents/MacOS/Dolphin',
+      ]);
+      final e = profile({
+        'macos': {'executable': 'Dolphin'},
+      });
+      final c = await launcher(
+        'macos',
+        userExecutable: (_) async => '/Apps/Dolphin.app',
+      ).resolveCommand(e);
+      expect(c?.executable, '/Apps/Dolphin.app/Contents/MacOS/Dolphin');
+      expect(c?.prefixArgs, isEmpty);
+    });
+
+    test('a chosen .app without the expected binary uses open -a', () async {
+      files.add('/Apps/Odd.app');
+      final e = profile({
+        'macos': {'executable': 'Dolphin'},
+      });
+      final c = await launcher(
+        'macos',
+        userExecutable: (_) async => '/Apps/Odd.app',
+      ).resolveCommand(e);
+      expect(c?.executable, 'open');
+      expect(c?.prefixArgs, ['-a', '/Apps/Odd.app', '--args']);
+    });
+
     test('a stale user-chosen path is ignored', () async {
       files.add('/usr/bin/dolphin-emu');
       final e = profile({
@@ -344,5 +373,38 @@ void main() {
       await launcher('linux').openInstallPage(none);
       expect(ran, isEmpty);
     });
+  });
+
+  test('default existence checks see .app directories and files', () async {
+    final tmp = Directory.systemTemp.createTempSync('aion_app_bundle');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final bin = File('${tmp.path}/Dolphin.app/Contents/MacOS/Dolphin')
+      ..createSync(recursive: true);
+    final plain = File('${tmp.path}/dolphin-emu')..createSync();
+    final e = profile({
+      'macos': {'executable': 'Dolphin'},
+      'linux': {'executable': 'dolphin-emu'},
+    });
+
+    final app = await DesktopEmulatorLauncher(
+      platformKey: 'macos',
+      environment: const {},
+      userExecutable: (_) async => '${tmp.path}/Dolphin.app',
+    ).resolveCommand(e);
+    expect(app?.executable, bin.path);
+
+    final file = await DesktopEmulatorLauncher(
+      platformKey: 'linux',
+      environment: const {},
+      userExecutable: (_) async => plain.path,
+    ).resolveCommand(e);
+    expect(file?.executable, plain.path);
+
+    final missing = await DesktopEmulatorLauncher(
+      platformKey: 'linux',
+      environment: const {},
+      userExecutable: (_) async => '${tmp.path}/nope',
+    ).resolveCommand(e);
+    expect(missing, isNull);
   });
 }
