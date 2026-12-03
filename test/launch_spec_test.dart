@@ -157,14 +157,101 @@ void main() {
     });
   });
 
-  test('every bundled emulator profile parses and supports Android', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    final profiles = await ConfigLoaderService.loadEmulators();
+  group('bundled emulator profiles', () {
+    // Profiles that exist only on desktop; every other profile must keep
+    // working on Android.
+    const desktopOnly = {'pcsx2'};
+    late List<EmulatorProfile> profiles;
 
-    expect(profiles, isNotEmpty);
-    for (final p in profiles) {
-      expect(p.android, isNotNull, reason: '${p.id} lost its Android spec');
-    }
+    setUpAll(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      profiles = await ConfigLoaderService.loadEmulators();
+    });
+
+    test('all parse and keep their Android spec', () {
+      expect(profiles, isNotEmpty);
+      for (final p in profiles) {
+        if (desktopOnly.contains(p.id)) {
+          expect(p.android, isNull, reason: '${p.id} is desktop-only');
+        } else {
+          expect(p.android, isNotNull, reason: '${p.id} lost its Android spec');
+        }
+      }
+    });
+
+    test('desktop specs pass the game and have a way to find the app', () {
+      for (final p in profiles) {
+        for (final key in const ['windows', 'linux', 'macos']) {
+          final spec = p.specFor(key);
+          if (spec == null) continue;
+          spec as DesktopLaunchSpec;
+          expect(spec.executable, isNotEmpty, reason: '${p.id}/$key');
+          expect(
+            spec.args.where((a) => a.contains('{file.path}')),
+            hasLength(1),
+            reason: '${p.id}/$key must pass the game exactly once',
+          );
+        }
+      }
+    });
+
+    test('Dolphin, PCSX2 and every RetroArch core run on all desktops', () {
+      final ids = {for (final p in profiles) p.id: p};
+      final wanted = [
+        'dolphin_gc',
+        'dolphin_wii',
+        'pcsx2',
+        ...ids.keys.where((id) => id.startsWith('retroarch_')),
+      ];
+      for (final id in wanted) {
+        for (final key in const ['windows', 'linux', 'macos']) {
+          expect(
+            ids[id]!.isAvailableOn(key),
+            isTrue,
+            reason: '$id is missing a $key spec',
+          );
+        }
+      }
+    });
+
+    test('RetroArch cores load a desktop library with the right extension', () {
+      const ext = {'windows': 'dll', 'linux': 'so', 'macos': 'dylib'};
+      for (final p in profiles.where((p) => p.id.startsWith('retroarch_'))) {
+        for (final e in ext.entries) {
+          final args = (p.specFor(e.key) as DesktopLaunchSpec).args;
+          final core = args[args.indexOf('-L') + 1];
+          expect(
+            core,
+            matches(RegExp('_libretro\\.${e.value}\$')),
+            reason: '${p.id}/${e.key}: $core',
+          );
+          expect(core, isNot(contains('android')));
+          expect(core, isNot(contains('gles')));
+        }
+      }
+    });
+
+    test('PS2 falls back to PCSX2 on desktop', () {
+      final onLinux = emulatorsForPlatform(profiles, 'linux');
+      final systems = [
+        const SystemConfig(
+          id: 'ps2',
+          name: 'PlayStation 2',
+          shortName: 'PS2',
+          folderNames: ['ps2'],
+          accentColor: Color(0xFF000000),
+          supportedExtensions: ['.iso'],
+          defaultEmulatorId: 'nethersx2',
+        ),
+      ];
+      final emu = resolveEmulatorFor(
+        systemId: 'ps2',
+        overrideId: null,
+        systems: systems,
+        emulators: onLinux,
+      );
+      expect(emu?.id, 'pcsx2');
+    });
   });
 
   test('emulatorsForPlatform keeps only profiles with a spec there', () {

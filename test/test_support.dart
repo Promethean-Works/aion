@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:aion_launcher/database/app_database.dart';
 import 'package:aion_launcher/models/config_models.dart';
+import 'package:aion_launcher/platform/emulator_launcher.dart';
 import 'package:aion_launcher/providers/app_providers.dart';
 import 'package:aion_launcher/services/background_scrape.dart';
 
@@ -90,7 +91,10 @@ List<Override> testOverrides({List<Game>? games}) => [
   // No store sync in widget tests: the host may have Steam installed.
   librarySourcesProvider.overrideWithValue(const []),
   systemsConfigProvider.overrideWith((ref) async => _systems),
-  emulatorsConfigProvider.overrideWith((ref) async => _emulators),
+  // Same filter as the real provider; the goldens depict the Android app.
+  emulatorsConfigProvider.overrideWith(
+    (ref) async => emulatorsForPlatform(_emulators, 'android'),
+  ),
   onboardingCompleteProvider.overrideWith((ref) async => true),
   rootRomPathProvider.overrideWith((ref) async => '/storage/emulated/0/ROMs'),
   backgroundScrapeServiceProvider.overrideWithValue(_NoopBackgroundScrape()),
