@@ -3,16 +3,18 @@ import 'dart:convert';
 import '../host_access.dart';
 import '../library_source.dart';
 
-/// Games installed through Heroic Games Launcher (Epic, GOG and sideloaded
-/// apps), read from Heroic's own JSON files. Heroic is mostly used on Linux,
+/// Games installed through Heroic Games Launcher (Epic, GOG, Amazon and
+/// sideloaded apps), read from Heroic's own JSON files. Heroic is mostly used on Linux,
 /// where there are no official Epic or GOG launchers.
 ///
 /// Files, relative to Heroic's config folder:
 /// - `legendaryConfig/legendary/installed.json`: Epic, an object keyed by app name
 /// - `gog_store/installed.json`: GOG, `{"installed": [...]}`
+/// - `nile_config/nile/installed.json`: Amazon, an array of `{id, version, path}`;
+///   titles come from `nile_config/nile/library.json`, an array of
+///   `{id, product: {id, title}}`
 /// - `sideload_apps/library.json`: added by hand, `{"games": [...]}`
 ///
-/// Amazon (Nile) is not read: its file layout was not verified.
 /// A game that you also own through the Epic or GOG launcher itself shows up
 /// under both sources.
 class HeroicSource implements LibrarySource {
@@ -60,6 +62,14 @@ class HeroicSource implements LibrarySource {
         ),
         ...parseGog(
           await host.readText(join(folder, 'gog_store', 'installed.json')),
+        ),
+        ...parseNile(
+          await host.readText(
+            join(folder, 'nile_config', 'nile', 'installed.json'),
+          ),
+          await host.readText(
+            join(folder, 'nile_config', 'nile', 'library.json'),
+          ),
         ),
         ...parseSideload(
           await host.readText(join(folder, 'sideload_apps', 'library.json')),
@@ -125,6 +135,39 @@ class HeroicSource implements LibrarySource {
       if (item['is_dlc'] == true) continue;
       out.add(
         _entry('gog', appName, _folderName(item['install_path']) ?? appName),
+      );
+    }
+    return out;
+  }
+
+  /// Amazon via Nile. `installed.json` is an array of `{id, version, path}`,
+  /// where `id` is the product id; `library.json` is an array of
+  /// `{id, product: {id, title}}` and supplies the titles (a title can be
+  /// missing, then the install folder's name is used).
+  static List<SourceEntry> parseNile(String? installed, String? library) {
+    final list = _decode(installed);
+    if (list is! List) return const [];
+
+    final titles = <String, String>{};
+    final lib = _decode(library);
+    if (lib is List) {
+      for (final item in lib) {
+        if (item is! Map<String, dynamic>) continue;
+        final product = item['product'];
+        final productMap = product is Map<String, dynamic> ? product : null;
+        final id = _text(productMap?['id']) ?? _text(item['id']);
+        final title = _text(productMap?['title']);
+        if (id != null && title != null) titles[id] = title;
+      }
+    }
+
+    final out = <SourceEntry>[];
+    for (final item in list) {
+      if (item is! Map<String, dynamic>) continue;
+      final id = _text(item['id']);
+      if (id == null) continue;
+      out.add(
+        _entry('nile', id, titles[id] ?? _folderName(item['path']) ?? id),
       );
     }
     return out;
