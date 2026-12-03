@@ -7,7 +7,6 @@ import 'package:installed_apps/installed_apps.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../database/app_database.dart';
 import '../models/config_models.dart';
 import '../platform/emulator_launcher.dart';
 import '../platform/launch_spec.dart';
@@ -116,39 +115,11 @@ class AndroidEmulatorLauncherService implements EmulatorLauncher {
   static const retroArchDirectDownloadUrl =
       'https://buildbot.libretro.com/stable/1.22.2/android/RetroArch_aarch64.apk';
 
-  Future<void> openRetroArchDirectDownload() => AndroidIntent(
+  static Future<void> openRetroArchDirectDownload() => AndroidIntent(
     action: 'android.intent.action.VIEW',
     data: retroArchDirectDownloadUrl,
     flags: const [Flag.FLAG_ACTIVITY_NEW_TASK],
   ).launch();
-
-  /// Picks emulator: per-game override, else the system's default.
-  EmulatorProfile? resolveEmulator({
-    required Game game,
-    required List<SystemConfig> systems,
-    required List<EmulatorProfile> emulators,
-  }) => resolveEmulatorFor(
-    systemId: game.systemId,
-    overrideId: game.emulatorOverrideId,
-    systems: systems,
-    emulators: emulators,
-  );
-
-  Future<void> launchGame({
-    required Game game,
-    required EmulatorProfile emulator,
-    required AppDatabase database,
-    List<String> systemExtensions = const [],
-  }) async {
-    await launch(
-      LaunchRequest(
-        filePath: game.filePath,
-        emulator: emulator,
-        systemExtensions: systemExtensions,
-      ),
-    );
-    await database.recordGameLaunch(game.id, game.playCount);
-  }
 
   @override
   Future<void> launch(LaunchRequest request) async {

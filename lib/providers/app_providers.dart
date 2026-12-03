@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import '../services/config_loader_service.dart';
 import '../library/host_access.dart';
 import '../library/library_source.dart';
 import '../library/library_sync_service.dart';
+import '../platform/desktop_emulator_launcher.dart';
 import '../platform/emulator_launcher.dart';
 import '../services/emulator_launcher_service.dart';
 import '../services/metadata_scraper_service.dart';
@@ -76,9 +78,20 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final launcherServiceProvider = Provider(
-  (ref) => AndroidEmulatorLauncherService(),
-);
+/// Settings key holding the executable the user picked for a desktop
+/// emulator, used before any automatic lookup.
+String emulatorExecutableSettingKey(String emulatorId) =>
+    'emulator_exe_$emulatorId';
+
+/// The launcher for this platform: Android intents, or spawned processes on
+/// Windows, Linux and macOS.
+final launcherServiceProvider = Provider<EmulatorLauncher>((ref) {
+  if (Platform.isAndroid) return AndroidEmulatorLauncherService();
+  final db = ref.watch(databaseProvider);
+  return DesktopEmulatorLauncher(
+    userExecutable: (id) => db.getSetting(emulatorExecutableSettingKey(id)),
+  );
+});
 final hostAccessProvider = Provider((ref) => HostAccess());
 final librarySourcesProvider = Provider<List<LibrarySource>>(
   (ref) => defaultLibrarySources(ref.watch(hostAccessProvider)),

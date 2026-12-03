@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../database/app_database.dart';
 import '../models/config_models.dart';
+import '../platform/emulator_launcher.dart';
 import '../providers/app_providers.dart';
 import '../services/audio_service.dart';
 import '../widgets/controller_legend_bar.dart';
@@ -93,6 +94,8 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
   ) async {
     final launcher = ref.read(launcherServiceProvider);
     final status = await launcher.checkInstalled(emus);
+    final hasDownloadPage =
+        emu.specFor(launcher.platformKey)?.downloadUrl != null;
     final alternatives = emus
         .where(
           (e) =>
@@ -107,14 +110,14 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen> {
       builder: (ctx) => SimpleDialog(
         title: Text('${emu.displayName} is not installed'),
         children: [
-          SimpleDialogOption(
-            onPressed: () => Navigator.pop(ctx, 'install'),
-            child: Text(
-              emu.specFor(launcher.platformKey)?.downloadUrl != null
-                  ? 'Download page'
-                  : 'Find on Play Store',
+          // Android falls back to the Play Store; desktop needs a download URL.
+          if (hasDownloadPage || launcher.platformKey == 'android')
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, 'install'),
+              child: Text(
+                hasDownloadPage ? 'Download page' : 'Find on Play Store',
+              ),
             ),
-          ),
           for (final alt in alternatives)
             SimpleDialogOption(
               onPressed: () => Navigator.pop(ctx, alt),

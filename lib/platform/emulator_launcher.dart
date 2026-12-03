@@ -1,3 +1,4 @@
+import '../database/app_database.dart';
 import '../models/config_models.dart';
 
 /// What the UI asks the platform to start. The caller has already resolved
@@ -71,3 +72,36 @@ List<EmulatorProfile> emulatorsForPlatform(
   for (final e in emulators)
     if (e.isAvailableOn(platformKey)) e,
 ];
+
+/// Game-level helpers shared by every launcher.
+extension GameLaunching on EmulatorLauncher {
+  /// The emulator for [game]: its override, else the system default, else the
+  /// first available one for the system (see [resolveEmulatorFor]).
+  EmulatorProfile? resolveEmulator({
+    required Game game,
+    required List<SystemConfig> systems,
+    required List<EmulatorProfile> emulators,
+  }) => resolveEmulatorFor(
+    systemId: game.systemId,
+    overrideId: game.emulatorOverrideId,
+    systems: systems,
+    emulators: emulators,
+  );
+
+  /// Starts [game] in [emulator], then records the launch.
+  Future<void> launchGame({
+    required Game game,
+    required EmulatorProfile emulator,
+    required AppDatabase database,
+    List<String> systemExtensions = const [],
+  }) async {
+    await launch(
+      LaunchRequest(
+        filePath: game.filePath,
+        emulator: emulator,
+        systemExtensions: systemExtensions,
+      ),
+    );
+    await database.recordGameLaunch(game.id, game.playCount);
+  }
+}
