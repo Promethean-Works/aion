@@ -18,7 +18,10 @@ class FolderMappingScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final systems = ref.watch(systemsConfigProvider).value ?? const [];
+    final systems = [
+      for (final s in ref.watch(systemsConfigProvider).value ?? const [])
+        if (!s.isStore) s,
+    ];
     final emus = ref.watch(emulatorsConfigProvider).value ?? const [];
     final root = ref.watch(rootRomPathProvider).value;
     final accent = Theme.of(context).colorScheme.primary;

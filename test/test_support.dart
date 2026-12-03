@@ -55,6 +55,8 @@ Game testGame(
   isFavorite: fav,
   playCount: plays,
   lastPlayedAt: plays > 0 ? DateTime(2026, 11, 20) : null,
+  sourceId: 'roms',
+  isInstalled: true,
 );
 
 final testGames = [
@@ -85,6 +87,8 @@ Future<void> loadTestConfig() async {
 
 List<Override> testOverrides({List<Game>? games}) => [
   databaseProvider.overrideWithValue(StubDb(games ?? testGames)),
+  // No store sync in widget tests: the host may have Steam installed.
+  librarySourcesProvider.overrideWithValue(const []),
   systemsConfigProvider.overrideWith((ref) async => _systems),
   emulatorsConfigProvider.overrideWith((ref) async => _emulators),
   onboardingCompleteProvider.overrideWith((ref) async => true),

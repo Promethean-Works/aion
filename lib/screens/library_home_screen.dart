@@ -29,6 +29,19 @@ class _LibraryHomeScreenState extends ConsumerState<LibraryHomeScreen> {
   bool _searching = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Pick up installed/uninstalled store games (no-op where no store runs).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Best effort: a failing store must never break the library screen.
+      ref
+          .read(librarySyncServiceProvider)
+          .sync(ref.read(librarySourcesProvider), ref.read(databaseProvider))
+          .then<void>((_) {}, onError: (Object _) {});
+    });
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     _searchFocus.dispose();
