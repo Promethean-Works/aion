@@ -116,11 +116,42 @@
     "systemIds": [
       "psp"
     ],
-    "packageName": "org.ppsspp.ppsspp",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "org.ppsspp.ppsspp.PpssppActivity"
+    "platforms": {
+      "android": {
+        "packageName": "org.ppsspp.ppsspp",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "org.ppsspp.ppsspp.PpssppActivity",
+        "extras": {}
+      },
+      "windows": {
+        "executable": "PPSSPPWindows64.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\PPSSPP",
+          "%ProgramFiles(x86)%\\PPSSPP"
+        ],
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.ppsspp.org/download"
+      },
+      "linux": {
+        "flatpak": "org.ppsspp.PPSSPP",
+        "executable": "PPSSPPSDL",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.ppsspp.org/download"
+      },
+      "macos": {
+        "macApp": "PPSSPP",
+        "executable": "PPSSPP",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.ppsspp.org/download"
+      }
+    }
   },
   {
     "id": "retroarch_mgba",
@@ -1952,11 +1983,41 @@
     "systemIds": [
       "nds"
     ],
-    "packageName": "me.magnum.melonds",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "me.magnum.melonds.ui.emulator.EmulatorActivity"
+    "platforms": {
+      "android": {
+        "packageName": "me.magnum.melonds",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "me.magnum.melonds.ui.emulator.EmulatorActivity",
+        "extras": {}
+      },
+      "windows": {
+        "executable": "melonDS.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\melonDS"
+        ],
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://melonds.kuribo64.net/downloads.php"
+      },
+      "linux": {
+        "flatpak": "net.kuribo64.melonDS",
+        "executable": "melonDS",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://melonds.kuribo64.net/downloads.php"
+      },
+      "macos": {
+        "macApp": "melonDS",
+        "executable": "melonDS",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://melonds.kuribo64.net/downloads.php"
+      }
+    }
   },
   {
     "id": "azahar",
@@ -1964,12 +2025,43 @@
     "systemIds": [
       "3ds"
     ],
-    "packageName": "org.azahar_emu.azahar",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "org.citra.citra_emu.activities.EmulationActivity",
-    "downloadUrl": "https://github.com/azahar-emu/azahar/releases"
+    "platforms": {
+      "android": {
+        "packageName": "org.azahar_emu.azahar",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "org.citra.citra_emu.activities.EmulationActivity",
+        "extras": {},
+        "downloadUrl": "https://github.com/azahar-emu/azahar/releases"
+      },
+      "windows": {
+        "executable": "azahar.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\Azahar",
+          "%LOCALAPPDATA%\\Azahar"
+        ],
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://azahar-emu.org/pages/download/"
+      },
+      "linux": {
+        "flatpak": "org.azahar_emu.azahar",
+        "executable": "azahar",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://azahar-emu.org/pages/download/"
+      },
+      "macos": {
+        "macApp": "Azahar",
+        "executable": "Azahar",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://azahar-emu.org/pages/download/"
+      }
+    }
   },
   {
     "id": "dolphin_wii",
@@ -2027,12 +2119,45 @@
     "systemIds": [
       "switch"
     ],
-    "packageName": "dev.eden.eden_emulator",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "org.yuzu.yuzu_emu.activities.EmulationActivity",
-    "downloadUrl": "https://github.com/eden-emu/eden/releases"
+    "platforms": {
+      "android": {
+        "packageName": "dev.eden.eden_emulator",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "org.yuzu.yuzu_emu.activities.EmulationActivity",
+        "extras": {},
+        "downloadUrl": "https://github.com/eden-emu/eden/releases"
+      },
+      "windows": {
+        "executable": "eden.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\Eden",
+          "%LOCALAPPDATA%\\Eden"
+        ],
+        "args": [
+          "-g",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://eden-emu.dev/download"
+      },
+      "linux": {
+        "executable": "eden",
+        "args": [
+          "-g",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://eden-emu.dev/download"
+      },
+      "macos": {
+        "macApp": "Eden",
+        "executable": "Eden",
+        "args": [
+          "-g",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://eden-emu.dev/download"
+      }
+    }
   },
   {
     "id": "duckstation",
@@ -2040,11 +2165,48 @@
     "systemIds": [
       "psx"
     ],
-    "packageName": "com.github.stenzek.duckstation",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "com.github.stenzek.duckstation.EmulationActivity"
+    "platforms": {
+      "android": {
+        "packageName": "com.github.stenzek.duckstation",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "com.github.stenzek.duckstation.EmulationActivity",
+        "extras": {}
+      },
+      "windows": {
+        "executable": "duckstation-qt-x64-ReleaseLTCG.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\DuckStation",
+          "%LOCALAPPDATA%\\DuckStation"
+        ],
+        "args": [
+          "-batch",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.duckstation.org/"
+      },
+      "linux": {
+        "flatpak": "org.duckstation.DuckStation",
+        "executable": "duckstation-qt",
+        "args": [
+          "-batch",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.duckstation.org/"
+      },
+      "macos": {
+        "macApp": "DuckStation",
+        "executable": "DuckStation",
+        "args": [
+          "-batch",
+          "--",
+          "{file.path}"
+        ],
+        "downloadUrl": "https://www.duckstation.org/"
+      }
+    }
   },
   {
     "id": "vita3k",
@@ -2077,11 +2239,41 @@
     "systemIds": [
       "dreamcast"
     ],
-    "packageName": "com.flycast.emulator",
-    "intentAction": "android.intent.action.VIEW",
-    "useDataUri": true,
-    "extras": {},
-    "activity": "com.flycast.emulator.MainActivity"
+    "platforms": {
+      "android": {
+        "packageName": "com.flycast.emulator",
+        "intentAction": "android.intent.action.VIEW",
+        "useDataUri": true,
+        "activity": "com.flycast.emulator.MainActivity",
+        "extras": {}
+      },
+      "windows": {
+        "executable": "flycast.exe",
+        "searchPaths": [
+          "%ProgramFiles%\\Flycast"
+        ],
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://flycast.github.io/"
+      },
+      "linux": {
+        "flatpak": "org.flycast.Flycast",
+        "executable": "flycast",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://flycast.github.io/"
+      },
+      "macos": {
+        "macApp": "Flycast",
+        "executable": "Flycast",
+        "args": [
+          "{file.path}"
+        ],
+        "downloadUrl": "https://flycast.github.io/"
+      }
+    }
   },
   {
     "id": "retroarch_gpsp",
