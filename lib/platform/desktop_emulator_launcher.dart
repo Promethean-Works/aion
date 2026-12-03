@@ -208,13 +208,18 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     return out;
   }
 
-  /// Replaces `{file.path}` and `{file.dir}` in each argument.
-  List<String> buildArgs(DesktopLaunchSpec spec, String filePath) => [
-    for (final a in spec.args)
-      a
-          .replaceAll('{file.path}', filePath)
-          .replaceAll('{file.dir}', _path.dirname(filePath)),
-  ];
+  /// Replaces `{file.path}`, `{file.dir}` and `{home}` (the user's home
+  /// folder, for per-user data such as RetroArch's cores) in each argument.
+  List<String> buildArgs(DesktopLaunchSpec spec, String filePath) {
+    final home = _env['HOME'] ?? _env['USERPROFILE'] ?? '';
+    return [
+      for (final a in spec.args)
+        a
+            .replaceAll('{file.path}', filePath)
+            .replaceAll('{file.dir}', _path.dirname(filePath))
+            .replaceAll('{home}', home),
+    ];
+  }
 
   @override
   Future<void> launch(LaunchRequest request) async {

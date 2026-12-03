@@ -100,7 +100,10 @@ List<Override> testOverrides({
     launcher ?? AndroidEmulatorLauncherService(),
   ),
   systemsConfigProvider.overrideWith((ref) async => _systems),
-  emulatorsConfigProvider.overrideWith((ref) async => _emulators),
+  // Same filter as the real provider; the goldens depict the Android app.
+  emulatorsConfigProvider.overrideWith(
+    (ref) async => emulatorsForPlatform(_emulators, 'android'),
+  ),
   onboardingCompleteProvider.overrideWith((ref) async => true),
   rootRomPathProvider.overrideWith((ref) async => '/storage/emulated/0/ROMs'),
   backgroundScrapeServiceProvider.overrideWithValue(_NoopBackgroundScrape()),
