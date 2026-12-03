@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
 import '../providers/app_providers.dart';
+import '../services/emulator_launcher_service.dart';
 import '../services/directory_picker.dart';
 import '../widgets/aion_scaffold.dart';
 import '../widgets/controller_legend_bar.dart';
@@ -114,7 +115,7 @@ class _CoreBiosManagerScreenState extends ConsumerState<CoreBiosManagerScreen> {
 
   Future<void> _downloadRetroArch() async {
     try {
-      await ref.read(launcherServiceProvider).openRetroArchDirectDownload();
+      await AndroidEmulatorLauncherService.openRetroArchDirectDownload();
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
