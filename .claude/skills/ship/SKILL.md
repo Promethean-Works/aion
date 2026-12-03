@@ -1,9 +1,9 @@
 ---
 name: ship
-description: Takes a Aion change from "code written" to an open PR with auto-merge: branch, local checks, commit, PR, handoff. Never waits for CI. Use whenever you are about to commit, push or open a pull request, or when finishing a task.
+description: Takes an Aion change from "code written" to an open PR with auto-merge: branch, local checks, commit, PR, handoff. Never waits for CI. Use whenever you are about to commit, push or open a pull request, or when finishing a task.
 ---
 
-# Ship a Aion change
+# Ship an Aion change
 
 Follow in order. Run what the diff needs, not everything.
 

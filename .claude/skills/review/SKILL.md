@@ -1,9 +1,9 @@
 ---
 name: review
-description: Reviews a Aion diff for bugs and rule breaks (analyzer, tests, database migrations, offline-first, docs) without editing anything. Use before opening a PR or when asked to review a change or PR.
+description: Reviews an Aion diff for bugs and rule breaks (analyzer, tests, database migrations, docs) without editing anything. Use before opening a PR or when asked to review a change or PR.
 ---
 
-# Review a Aion diff
+# Review an Aion diff
 
 Read-only: never edit. Get the diff with `git diff origin/main...HEAD` (or `gh pr diff <n>`). Read the surrounding code, not just the hunks, and `AGENTS.md` first.
 
