@@ -11,6 +11,7 @@ class HostAccess {
     Future<String?> Function(String path)? readText,
     Future<List<String>> Function(String dir)? listFiles,
     Future<bool> Function(String dir)? dirExists,
+    bool Function(String path)? fileExists,
     Future<ProcessResult> Function(String exe, List<String> args)? run,
     Future<void> Function(String exe, List<String> args, String? cwd)? start,
   }) : platformKey = platformKey ?? _hostPlatformKey(),
@@ -18,6 +19,7 @@ class HostAccess {
        _readText = readText ?? _defaultReadText,
        _listFiles = listFiles ?? _defaultListFiles,
        _dirExists = dirExists ?? ((d) => Directory(d).exists()),
+       _fileExists = fileExists ?? ((f) => File(f).existsSync()),
        _run = run ?? Process.run,
        _start = start ?? _defaultStart;
 
@@ -26,6 +28,7 @@ class HostAccess {
   final Future<String?> Function(String path) _readText;
   final Future<List<String>> Function(String dir) _listFiles;
   final Future<bool> Function(String dir) _dirExists;
+  final bool Function(String path) _fileExists;
   final Future<ProcessResult> Function(String exe, List<String> args) _run;
   final Future<void> Function(String exe, List<String> args, String? cwd)
   _start;
@@ -51,6 +54,8 @@ class HostAccess {
   Future<List<String>> listFiles(String dir) => _listFiles(dir);
 
   Future<bool> dirExists(String dir) => _dirExists(dir);
+
+  bool fileExists(String file) => _fileExists(file);
 
   Future<ProcessResult> run(String exe, List<String> args) => _run(exe, args);
 
