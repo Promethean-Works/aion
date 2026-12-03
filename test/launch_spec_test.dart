@@ -254,6 +254,41 @@ void main() {
     });
   });
 
+  test('bundled desktop specs are complete and consistent', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final profiles = await ConfigLoaderService.loadEmulators();
+    const desktop = ['windows', 'linux', 'macos'];
+    // No desktop counterpart with a file-path CLI.
+    const androidOnly = {'vita3k', 'yabasanshiro'};
+
+    for (final p in profiles) {
+      if (androidOnly.contains(p.id)) {
+        for (final k in desktop) {
+          expect(p.isAvailableOn(k), isFalse, reason: '${p.id} on $k');
+        }
+        continue;
+      }
+      for (final k in desktop) {
+        final spec = p.specFor(k);
+        expect(spec, isA<DesktopLaunchSpec>(), reason: '${p.id} on $k');
+        spec as DesktopLaunchSpec;
+        expect(
+          spec.args.any((a) => a.contains('{file.path}')),
+          isTrue,
+          reason: '${p.id} on $k never passes the game',
+        );
+        expect(spec.downloadUrl, isNotNull, reason: '${p.id} on $k');
+      }
+      if (p.id.startsWith('retroarch_')) {
+        for (final k in desktop) {
+          final args = (p.specFor(k) as DesktopLaunchSpec).args;
+          expect(args.first, '-L', reason: '${p.id} on $k');
+          expect(args[1], contains('_libretro.'), reason: '${p.id} on $k');
+        }
+      }
+    }
+  });
+
   test('emulatorsForPlatform keeps only profiles with a spec there', () {
     EmulatorProfile profile(String id, Map<String, dynamic> platforms) =>
         EmulatorProfile.fromJson({

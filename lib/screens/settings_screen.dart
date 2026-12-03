@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/aion_theme.dart';
@@ -16,6 +18,7 @@ import 'appearance_screen.dart';
 import 'collections_screen.dart';
 import 'controller_mapper_screen.dart';
 import 'core_bios_manager_screen.dart';
+import 'emulator_folders_screen.dart';
 import 'saf_manager_screen.dart';
 import 'folder_mapping_screen.dart';
 import 'save_sync_screen.dart';
@@ -190,6 +193,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     'Configured subfolders per system',
                     () => go(const FolderMappingScreen()),
                   ),
+                  if (!Platform.isAndroid)
+                    row(
+                      'Emulator Folders',
+                      'Where Aion looks for installed emulators',
+                      () => go(const EmulatorFoldersScreen()),
+                    ),
                   const SectionLabel('Tools'),
                   row(
                     'Artwork & Metadata Scraper',

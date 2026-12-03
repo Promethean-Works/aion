@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:aion_launcher/models/config_models.dart';
 import 'package:aion_launcher/platform/desktop_emulator_launcher.dart';
 import 'package:aion_launcher/platform/emulator_launcher.dart';
+import 'package:aion_launcher/platform/launch_spec.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 EmulatorProfile profile(
@@ -33,6 +34,7 @@ void main() {
     String platform, {
     Map<String, String> env = const {},
     Future<String?> Function(String)? userExecutable,
+    Future<List<String>> Function()? roots,
   }) => DesktopEmulatorLauncher(
     platformKey: platform,
     environment: env,
@@ -45,6 +47,12 @@ void main() {
     start: (exe, args, {workingDirectory}) async =>
         started.add(Started(exe, args, workingDirectory)),
     userExecutable: userExecutable,
+    userSearchRoots: roots,
+    listSubdirs: (dir) => [
+      for (final f in files)
+        if (f.startsWith('$dir/') && f.substring(dir.length + 1).contains('/'))
+          '$dir/${f.substring(dir.length + 1).split('/').first}',
+    ].toSet().toList(),
   );
 
   setUp(() {
@@ -52,6 +60,62 @@ void main() {
     started = [];
     ran = [];
     flatpakExit = 1;
+  });
+
+  group('emulator folder scan', () {
+    final e = profile({
+      'linux': {'executable': 'dolphin-emu'},
+    });
+
+    test('finds an emulator nested in a user-added folder', () async {
+      files.add('/mnt/batocera/emulators/dolphin/bin/dolphin-emu');
+      final r = await launcher(
+        'linux',
+        roots: () async => ['/mnt/batocera/emulators'],
+      ).resolveCommand(e);
+      expect(r!.executable, '/mnt/batocera/emulators/dolphin/bin/dolphin-emu');
+      expect(r.workingDirectory, '/mnt/batocera/emulators/dolphin/bin');
+    });
+
+    test('finds it in a default location', () async {
+      files.add('/home/u/Emulators/Dolphin/dolphin-emu');
+      final r = await launcher(
+        'linux',
+        env: {'HOME': '/home/u'},
+      ).resolveCommand(e);
+      expect(r!.executable, '/home/u/Emulators/Dolphin/dolphin-emu');
+    });
+
+    test('does not go deeper than three levels', () async {
+      files.add('/r/a/b/c/d/dolphin-emu');
+      expect(
+        await launcher('linux', roots: () async => ['/r']).resolveCommand(e),
+        isNull,
+      );
+    });
+
+    test('PATH wins over the scan', () async {
+      files
+        ..add('/usr/bin/dolphin-emu')
+        ..add('/r/dolphin-emu');
+      final r = await launcher(
+        'linux',
+        env: {'PATH': '/usr/bin'},
+        roots: () async => ['/r'],
+      ).resolveCommand(e);
+      expect(r!.executable, '/usr/bin/dolphin-emu');
+    });
+  });
+
+  test('buildArgs expands ~ in the template but not in the file path', () {
+    final spec = DesktopLaunchSpec.fromJson({
+      'executable': 'retroarch',
+      'args': ['-L', '~/cores/x.so', '{file.path}'],
+    });
+    expect(
+      launcher('linux', env: {'HOME': '/home/u'}).buildArgs(spec, '~/rom.gba'),
+      ['-L', '/home/u/cores/x.so', '~/rom.gba'],
+    );
   });
 
   group('resolveCommand', () {

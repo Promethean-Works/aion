@@ -32,7 +32,8 @@ class ResolvedCommand {
 ///
 /// Lookup order for a profile: the user's chosen executable
 /// ([userExecutable]), Flatpak (Linux), the macOS app bundle, the spec's
-/// `searchPaths`, then `PATH`.
+/// `searchPaths`, `PATH`, then a scan of emulator folders (user-added ones
+/// first, then common Batocera/RetroBat/EmuDeck-style locations).
 ///
 /// Every platform dependency is injectable so the lookup and argument logic
 /// can be tested on any host.
@@ -50,6 +51,8 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     })?
     start,
     this.userExecutable,
+    this.userSearchRoots,
+    List<String> Function(String dir)? listSubdirs,
     ArchiveExtractionService? archives,
   }) : platformKey = platformKey ?? _hostPlatformKey(),
        _env = environment ?? Platform.environment,
@@ -62,6 +65,7 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
            ((path) => Directory(path).existsSync()),
        _run = run ?? Process.run,
        _start = start ?? _spawnDetached,
+       _listSubdirs = listSubdirs ?? _listSubdirsOnDisk,
        _archives = archives ?? ArchiveExtractionService();
 
   @override
@@ -70,6 +74,11 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
   /// The executable the user picked for an emulator id (Settings), if any.
   final Future<String?> Function(String emulatorId)? userExecutable;
 
+  /// Folders the user added (Settings) to scan for emulators, for example a
+  /// Batocera/RetroBat/EmuDeck `emulators` share or a portable-apps folder.
+  final Future<List<String>> Function()? userSearchRoots;
+
+  final List<String> Function(String dir) _listSubdirs;
   final Map<String, String> _env;
   final bool Function(String path) _fileExists;
   final bool Function(String path) _bundleExists;
@@ -91,6 +100,74 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
     if (Platform.isWindows) return 'windows';
     if (Platform.isMacOS) return 'macos';
     return 'linux';
+  }
+
+  static List<String> _listSubdirsOnDisk(String dir) {
+    try {
+      return [
+        for (final e in Directory(dir).listSync(followLinks: false))
+          if (e is Directory) e.path,
+      ];
+    } on FileSystemException {
+      return const [];
+    }
+  }
+
+  /// Folders where frontends and emulator bundles (Batocera, RetroBat,
+  /// EmuDeck, hand-made `Emulators` folders) keep their emulators.
+  List<String> get defaultSearchRoots => switch (platformKey) {
+    'windows' => [
+      for (final drive in const ['C:', 'D:', 'E:', 'F:']) ...[
+        '$drive\\Emulators',
+        '$drive\\Emulation',
+        '$drive\\RetroBat\\emulators',
+        '$drive\\Batocera\\emulators',
+        '$drive\\Games\\Emulators',
+      ],
+      '%USERPROFILE%\\Emulators',
+      '%USERPROFILE%\\Games\\Emulators',
+      '%USERPROFILE%\\Desktop\\Emulators',
+      '%USERPROFILE%\\scoop\\apps',
+      '%LOCALAPPDATA%\\Programs',
+    ],
+    'macos' => [
+      '~/Emulators',
+      '~/Emulation',
+      '~/Games/Emulators',
+      '/Applications/Emulators',
+    ],
+    _ => [
+      '~/Emulators',
+      '~/Emulation/tools',
+      '~/Emulation',
+      '~/Games/Emulators',
+      '~/Applications',
+      '~/.local/bin',
+      '~/bin',
+      '/userdata/system', // Batocera
+      '/opt',
+    ],
+  };
+
+  static const _maxScanDepth = 3;
+  static const _maxScanDirs = 1500;
+
+  /// Breadth-first search of [roots] (and their subfolders, a few levels
+  /// deep) for [spec]'s executable. Shallow folders win over deep ones.
+  String? _scanRoots(Iterable<String> roots, DesktopLaunchSpec spec) {
+    var queue = [for (final r in roots) _expand(r)];
+    final seen = <String>{};
+    for (var depth = 0; depth <= _maxScanDepth; depth++) {
+      final next = <String>[];
+      for (final dir in queue) {
+        if (!seen.add(dir) || seen.length > _maxScanDirs) continue;
+        final found = _firstExisting(dir, spec.executable);
+        if (found != null) return found;
+        if (depth < _maxScanDepth) next.addAll(_listSubdirs(dir));
+      }
+      queue = next;
+    }
+    return null;
   }
 
   static Future<void> _spawnDetached(
@@ -153,6 +230,13 @@ class DesktopEmulatorLauncher implements EmulatorLauncher {
       final found = _firstExisting(dir, spec.executable);
       if (found != null) return _directCommand(found);
     }
+
+    // Last resort: emulator folders, the user's first.
+    final found = _scanRoots([
+      ...?await userSearchRoots?.call(),
+      ...defaultSearchRoots,
+    ], spec);
+    if (found != null) return _directCommand(found);
     return null;
   }
 

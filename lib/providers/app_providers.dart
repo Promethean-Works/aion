@@ -83,6 +83,16 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 String emulatorExecutableSettingKey(String emulatorId) =>
     'emulator_exe_$emulatorId';
 
+/// Settings key holding extra folders to scan for emulators, one per line.
+const emulatorSearchRootsSettingKey = 'emulator_search_roots';
+
+List<String> parseSearchRoots(String? raw) => [
+  for (final l in (raw ?? '').split('\n'))
+    if (l.trim().isNotEmpty) l.trim(),
+];
+
+String encodeSearchRoots(List<String> roots) => roots.join('\n');
+
 /// The launcher for this platform: Android intents, or spawned processes on
 /// Windows, Linux and macOS.
 final launcherServiceProvider = Provider<EmulatorLauncher>((ref) {
@@ -90,6 +100,8 @@ final launcherServiceProvider = Provider<EmulatorLauncher>((ref) {
   final db = ref.watch(databaseProvider);
   return DesktopEmulatorLauncher(
     userExecutable: (id) => db.getSetting(emulatorExecutableSettingKey(id)),
+    userSearchRoots: () async =>
+        parseSearchRoots(await db.getSetting(emulatorSearchRootsSettingKey)),
   );
 });
 final hostAccessProvider = Provider((ref) => HostAccess());
@@ -145,6 +157,13 @@ final emulatorsConfigProvider = FutureProvider<List<EmulatorProfile>>((
     ref.read(launcherServiceProvider).platformKey,
   );
 });
+
+/// Folders the user added for the emulator scan (desktop).
+final emulatorSearchRootsProvider = FutureProvider<List<String>>(
+  (ref) async => parseSearchRoots(
+    await ref.watch(databaseProvider).getSetting(emulatorSearchRootsSettingKey),
+  ),
+);
 
 final emulatorInstallStatusProvider = FutureProvider<Map<String, bool>>((
   ref,
