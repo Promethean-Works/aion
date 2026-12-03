@@ -382,6 +382,82 @@ void main() {
       expect(games.first.launchTarget, contains('runner=sideload'));
     });
 
+    const nileInstalled = '''
+[
+  {"id": "amzn1.adg.product.aaa", "version": "1.2", "path": "/games/Amazon/Tomb Raider", "size": 123},
+  {"id": "amzn1.adg.product.bbb", "version": "1", "path": "C:\\\\Games\\\\Fallback Game"},
+  {"id": "amzn1.adg.product.ccc"},
+  {"version": "1", "path": "/no/id"},
+  7
+]''';
+    const nileLibrary = '''
+[
+  {"id": "x1", "product": {"id": "amzn1.adg.product.aaa", "title": "Tomb Raider"}},
+  {"id": "amzn1.adg.product.bbb", "product": {"id": "amzn1.adg.product.bbb"}},
+  {"id": "amzn1.adg.product.ddd", "product": {"id": "amzn1.adg.product.ddd", "title": "Not installed"}},
+  "junk"
+]''';
+
+    test(
+      'nile: titles come from the library, with folder and id fallbacks',
+      () {
+        final games = HeroicSource.parseNile(nileInstalled, nileLibrary);
+        expect(games.map((g) => g.title), [
+          'Tomb Raider', // product.title
+          'Fallback Game', // library entry without a title -> install folder
+          'amzn1.adg.product.ccc', // no title, no path -> the id
+        ]);
+        final first = games.first;
+        expect(first.externalId, 'nile:amzn1.adg.product.aaa');
+        expect(first.systemId, 'heroic');
+        expect(
+          first.launchTarget,
+          'heroic://launch?appName=amzn1.adg.product.aaa&runner=nile',
+        );
+      },
+    );
+
+    test('nile: library games that are not installed are not listed', () {
+      final games = HeroicSource.parseNile(nileInstalled, nileLibrary);
+      expect(
+        games.map((g) => g.externalId),
+        isNot(contains('nile:amzn1.adg.product.ddd')),
+      );
+    });
+
+    test('nile: works without a library file', () {
+      final games = HeroicSource.parseNile(nileInstalled, null);
+      expect(games.first.title, 'Tomb Raider'); // from the install folder
+      expect(games, hasLength(3));
+      expect(HeroicSource.parseNile(nileInstalled, 'not json'), hasLength(3));
+    });
+
+    test('nile: missing or malformed installed list gives no games', () {
+      expect(HeroicSource.parseNile(null, nileLibrary), isEmpty);
+      expect(HeroicSource.parseNile('not json', nileLibrary), isEmpty);
+      expect(HeroicSource.parseNile('{"installed": []}', nileLibrary), isEmpty);
+      expect(HeroicSource.parseNile('[]', nileLibrary), isEmpty);
+    });
+
+    test('scan reads the Nile files from nile_config/nile', () async {
+      const base = '/home/me/.config/heroic';
+      final games = await HeroicSource(
+        host(
+          'linux',
+          dirs: {base},
+          texts: {
+            '$base/nile_config/nile/installed.json': nileInstalled,
+            '$base/nile_config/nile/library.json': nileLibrary,
+          },
+        ),
+      ).scan();
+      expect(games.map((g) => g.externalId).toSet(), {
+        'nile:amzn1.adg.product.aaa',
+        'nile:amzn1.adg.product.bbb',
+        'nile:amzn1.adg.product.ccc',
+      });
+    });
+
     test('app names are URL-encoded in the launch target', () {
       final g = HeroicSource.parseLegendary('{"a b&c": {"title": "T"}}').single;
       expect(

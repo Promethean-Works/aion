@@ -69,11 +69,11 @@ Rules:
 | `EpicSource` | Windows, macOS | `Data/Manifests/*.item` | `com.epicgames.launcher://apps/<name>?action=launch&silent=true` |
 | `GogSource` | Windows | registry `GOG.com\Games` | the game's own executable |
 | `ItchSource` | Windows, Linux, macOS | itch app's `butler.db` (SQLite, read from a temporary copy) | `itch://install?game_id=<id>&launch` |
-| `HeroicSource` | Windows, Linux, macOS | Heroic's JSON files: Epic `legendaryConfig/legendary/installed.json`, GOG `gog_store/installed.json`, sideloaded `sideload_apps/library.json` | `heroic://launch?appName=<name>&runner=<runner>` |
+| `HeroicSource` | Windows, Linux, macOS | Heroic's JSON files: Epic `legendaryConfig/legendary/installed.json`, GOG `gog_store/installed.json`, Amazon `nile_config/nile/installed.json` (+ `library.json` for titles), sideloaded `sideload_apps/library.json` | `heroic://launch?appName=<name>&runner=<runner>` |
 
 itch and Heroic notes:
 - The itch table and column names come from butler's Go models and community tools, not from a schema specification. `ItchSource` checks the layout first and throws on an unexpected one (so a sync leaves the stored games alone). Optional columns may be missing. Aion never writes to `butler.db`; it opens a copy, including the `-wal` side file.
-- Heroic's GOG list has no titles, so the install folder's name is used. Amazon (Nile) is not read. A game owned through both Heroic and the official Epic or GOG launcher appears under both sources.
+- Heroic's GOG list has no titles, so the install folder's name is used. Amazon titles come from Nile's `library.json` (`product.title`, which can be missing), with the same fallback. The Nile paths and fields come from Heroic's and Nile's source, but the per-OS config folder was not verified. A game owned through both Heroic and the official Epic or GOG launcher appears under both sources.
 - The `itch://` and `heroic://` links are handled by the apps, which must be installed and registered with the OS.
 
 Sync rules:
@@ -83,4 +83,4 @@ Sync rules:
 - ROM scans only delete `roms` rows.
 - Store games use the tabs `steam`, `epic`, `gog`, `itch`, `heroic` (`storeSystems`), no emulator, and a synthetic `filePath` of `<source>:<externalId>`.
 
-Not implemented: EA app, Ubisoft Connect, Xbox/Microsoft Store, Battle.net, Amazon Games (Nile), GameNative; owned-but-not-installed games (needs store login); a manual "Sync now" button and per-source enable switches.
+Not implemented: EA app, Ubisoft Connect, Xbox/Microsoft Store, Battle.net, GameNative; owned-but-not-installed games (needs store login); a manual "Sync now" button and per-source enable switches.
