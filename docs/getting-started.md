@@ -12,7 +12,7 @@
 Aion has no public release yet, so build it from source:
 
 ```sh
-git clone git@github.com:Promethean-Works/aion.git
+git clone git@github.com:PrometheanForgeStudio/aion.git
 cd aion
 flutter pub get
 flutter run            # debug build on a connected device

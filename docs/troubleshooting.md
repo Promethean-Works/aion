@@ -57,7 +57,7 @@ No. Bring your own legally obtained files.
 No. Aion launches emulators you install and helps with cores and BIOS files.
 
 **Where do I get it?**
-There is no public release yet. Build it from source ([Getting started](getting-started.md)) and follow the [GitHub repository](https://github.com/Promethean-Works/aion).
+There is no public release yet. Build it from source ([Getting started](getting-started.md)) and follow the [GitHub repository](https://github.com/PrometheanForgeStudio/aion).
 
 **Does it need internet?**
 Only for scraping, RetroAchievements and save sync. Playing and browsing work offline.

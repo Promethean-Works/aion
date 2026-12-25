@@ -11,7 +11,7 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
-GH = "https://github.com/Promethean-Works/aion/blob/main/"
+GH = "https://github.com/PrometheanForgeStudio/aion/blob/main/"
 PAGES = [
     ("getting-started", "Getting started"),
     ("user-guide", "User guide"),
@@ -105,7 +105,7 @@ page_html = f"""<!doctype html>
 <div class="docbody">
 <article class="doc" id="overview">
 <h2>Aion documentation</h2>
-<p>Aion is a controller-first Android launcher for emulated games. These guides cover setup, every screen, configuration and development. The same text lives in the <a href="https://github.com/Promethean-Works/aion/tree/main/docs">docs folder</a> of the repository.</p>
+<p>Aion is a controller-first Android launcher for emulated games. These guides cover setup, every screen, configuration and development. The same text lives in the <a href="https://github.com/PrometheanForgeStudio/aion/tree/main/docs">docs folder</a> of the repository.</p>
 <blockquote><p><strong>Status:</strong> Aion is in development and has no public release. Feature descriptions reflect the current source.</p></blockquote>
 <ul>
 {chr(10).join(f'<li><a href="#{p}">{html.escape(t)}</a></li>' for p, t in PAGES)}

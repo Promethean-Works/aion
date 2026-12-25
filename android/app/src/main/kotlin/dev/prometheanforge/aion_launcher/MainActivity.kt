@@ -1,4 +1,4 @@
-package com.prometheanworks.aion_launcher
+package dev.prometheanforge.aion_launcher
 
 import io.flutter.embedding.android.FlutterActivity
 

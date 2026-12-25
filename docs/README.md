@@ -12,6 +12,6 @@ Aion is a controller-first Android launcher for emulated games. These guides exp
 | [Troubleshooting](troubleshooting.md) | Fix common problems; read the FAQ |
 | [Specification](spec/README.md) | Read the original design spec (historical; the code is the source of truth) |
 
-The same content is on the website: <https://promethean-works.github.io/aion/docs.html>.
+The same content is on the website: <https://aion.prometheanforge.dev/docs.html>.
 
 > **Status:** Aion is in development and has no public release. Feature descriptions reflect the current source.
