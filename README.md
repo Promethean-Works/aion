@@ -10,19 +10,18 @@
 </p>
 
 <p align="center">
-  <a href="https://promethean-works.github.io/aion/">Website</a> ·
+  <a href="https://aion.prometheanforge.dev/">Website</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="docs/getting-started.md">Getting started</a> ·
   <a href="docs/troubleshooting.md">Troubleshooting</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Promethean-Works/aion/actions/workflows/pages.yml"><img src="https://github.com/Promethean-Works/aion/actions/workflows/pages.yml/badge.svg?branch=main" alt="Pages"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Promethean-Works/aion" alt="License: Apache-2.0"></a>
-  <a href="https://github.com/Promethean-Works/aion/stargazers"><img src="https://img.shields.io/github/stars/Promethean-Works/aion?style=social" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/PrometheanForgeStudio/aion" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/PrometheanForgeStudio/aion/stargazers"><img src="https://img.shields.io/github/stars/PrometheanForgeStudio/aion?style=social" alt="GitHub stars"></a>
 </p>
 
-<p align="center">⭐ <strong>Like it? <a href="https://github.com/Promethean-Works/aion">Star Aion on GitHub</a>.</strong> It helps other people find the project.</p>
+<p align="center">⭐ <strong>Like it? <a href="https://github.com/PrometheanForgeStudio/aion">Star Aion on GitHub</a>.</strong> It helps other people find the project.</p>
 
 > **Status: in development.** Aion has no public release yet. This repository is the source; you build it yourself for now.
 
@@ -58,7 +57,7 @@ More detail on each is in the [user guide](docs/user-guide.md).
 You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel, Dart 3.14 or newer) and an Android device or emulator.
 
 ```sh
-git clone git@github.com:Promethean-Works/aion.git
+git clone git@github.com:PrometheanForgeStudio/aion.git
 cd aion
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs   # only if you change the database schema
@@ -96,7 +95,7 @@ Folder names are matched case-insensitively against the aliases in [`assets/conf
 | [Troubleshooting](docs/troubleshooting.md) | Common problems and fixes, FAQ |
 | [Specification](docs/spec/README.md) | The original design specification and mockups notes |
 
-The same documentation is available on the [website](https://promethean-works.github.io/aion/docs.html).
+The same documentation is available on the [website](https://aion.prometheanforge.dev/docs.html).
 
 ## Tech
 
@@ -108,8 +107,8 @@ Issues and pull requests are welcome. Run `flutter analyze` and `flutter test` b
 
 ## Support
 
-If Aion saves you time, you can [buy Promethean Works a pizza](https://buymeacoffee.com/prometheanworks).
+If Aion saves you time, you can [buy Promethean Forge a pizza](https://buymeacoffee.com/prometheanworks).
 
 ## Credits and licenses
 
-Aion is made by [Promethean Works](https://promethean-works.github.io/website/) and is licensed under the Apache License 2.0 ([text](LICENSE)). Headings use Libre Baskerville, licensed under the SIL Open Font License ([text](assets/fonts/LibreBaskerville-OFL.txt)). Game metadata comes from [TheGamesDB](https://thegamesdb.net/) and [ScreenScraper](https://www.screenscraper.fr/); achievements from [RetroAchievements](https://retroachievements.org/). All trademarks belong to their owners; Aion is not affiliated with any emulator or console maker.
+Aion is made by [Promethean Forge](https://prometheanforge.dev/) and is licensed under the Apache License 2.0 ([text](LICENSE)). Headings use Libre Baskerville, licensed under the SIL Open Font License ([text](assets/fonts/LibreBaskerville-OFL.txt)). Game metadata comes from [TheGamesDB](https://thegamesdb.net/) and [ScreenScraper](https://www.screenscraper.fr/); achievements from [RetroAchievements](https://retroachievements.org/). All trademarks belong to their owners; Aion is not affiliated with any emulator or console maker.

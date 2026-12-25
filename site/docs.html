@@ -17,7 +17,7 @@
   <a class="l" href="index.html#faq">FAQ</a>
   <a class="l" href="docs.html">Docs</a>
   <a class="l" href="index.html#support">Support</a>
-  <a class="btn sm" href="https://github.com/Promethean-Works/aion">GitHub</a>
+  <a class="btn sm star" href="https://github.com/PrometheanForgeStudio/aion" data-star="PrometheanForgeStudio/aion"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Star on GitHub</span><b class="count" hidden></b></a>
 </div></header>
 <main id="top">
 <div class="wrap docs">
@@ -28,12 +28,12 @@
 <a class="top" href="#controls">Controls</a><a class="s" href="#controls-button-map">Button map</a><a class="s" href="#controls-face-button-layout">Face button layout</a><a class="s" href="#controls-analog-stick-deadzone">Analog stick deadzone</a><a class="s" href="#controls-input-tester">Input tester</a><a class="s" href="#controls-touch-and-keyboard">Touch and keyboard</a>
 <a class="top" href="#configuration">Configuration</a><a class="s" href="#configuration-systems">Systems</a><a class="s" href="#configuration-emulator-profiles">Emulator profiles</a><a class="s" href="#configuration-settings">Settings</a><a class="s" href="#configuration-where-aion-stores-things">Where Aion stores things</a><a class="s" href="#configuration-android-permissions">Android permissions</a>
 <a class="top" href="#development">Development</a><a class="s" href="#development-stack">Stack</a><a class="s" href="#development-project-layout">Project layout</a><a class="s" href="#development-how-it-fits-together">How it fits together</a><a class="s" href="#development-build-and-run">Build and run</a><a class="s" href="#development-testing">Testing</a><a class="s" href="#development-contributing">Contributing</a><a class="s" href="#development-known-limitations">Known limitations</a><a class="s" href="#development-the-original-specification">The original specification</a>
-<a class="top" href="#troubleshooting">Troubleshooting &amp; FAQ</a><a class="s" href="#troubleshooting-my-games-do-not-show-up">My games do not show up</a><a class="s" href="#troubleshooting-aion-cannot-read-my-storage">Aion cannot read my storage</a><a class="s" href="#troubleshooting-an-emulator-shows-missing-but-it-is-installed">An emulator shows MISSING but it is installed</a><a class="s" href="#troubleshooting-the-game-does-not-start-or-the-emulator-opens-to-its-menu">The game does not start, or the emulator opens to its menu</a><a class="s" href="#troubleshooting-archives-are-not-supported">"Archives are not supported"</a><a class="s" href="#troubleshooting-covers-are-not-downloading">Covers are not downloading</a><a class="s" href="#troubleshooting-a-bios-shows-md5-mismatch">A BIOS shows MD5 MISMATCH</a><a class="s" href="#troubleshooting-controller-buttons-are-swapped-or-wrong">Controller buttons are swapped or wrong</a><a class="s" href="#troubleshooting-the-stick-drifts-or-is-too-sensitive">The stick drifts or is too sensitive</a><a class="s" href="#troubleshooting-faq">FAQ</a>
+<a class="top" href="#troubleshooting">Troubleshooting &amp; FAQ</a><a class="s" href="#troubleshooting-my-games-do-not-show-up">My games do not show up</a><a class="s" href="#troubleshooting-aion-cannot-read-my-storage">Aion cannot read my storage</a><a class="s" href="#troubleshooting-an-emulator-shows-missing-but-it-is-installed">An emulator shows MISSING but it is installed</a><a class="s" href="#troubleshooting-an-emulator-shows-missing-on-windows-linux-or-macos">An emulator shows MISSING on Windows, Linux or macOS</a><a class="s" href="#troubleshooting-the-game-does-not-start-or-the-emulator-opens-to-its-menu">The game does not start, or the emulator opens to its menu</a><a class="s" href="#troubleshooting-archives-are-not-supported">"Archives are not supported"</a><a class="s" href="#troubleshooting-covers-are-not-downloading">Covers are not downloading</a><a class="s" href="#troubleshooting-a-bios-shows-md5-mismatch">A BIOS shows MD5 MISMATCH</a><a class="s" href="#troubleshooting-controller-buttons-are-swapped-or-wrong">Controller buttons are swapped or wrong</a><a class="s" href="#troubleshooting-the-stick-drifts-or-is-too-sensitive">The stick drifts or is too sensitive</a><a class="s" href="#troubleshooting-faq">FAQ</a>
 </nav>
 <div class="docbody">
 <article class="doc" id="overview">
 <h2>Aion documentation</h2>
-<p>Aion is a controller-first Android launcher for emulated games. These guides cover setup, every screen, configuration and development. The same text lives in the <a href="https://github.com/Promethean-Works/aion/tree/main/docs">docs folder</a> of the repository.</p>
+<p>Aion is a controller-first Android launcher for emulated games. These guides cover setup, every screen, configuration and development. The same text lives in the <a href="https://github.com/PrometheanForgeStudio/aion/tree/main/docs">docs folder</a> of the repository.</p>
 <blockquote><p><strong>Status:</strong> Aion is in development and has no public release. Feature descriptions reflect the current source.</p></blockquote>
 <ul>
 <li><a href="#getting-started">Getting started</a></li>
@@ -55,7 +55,7 @@
 </ul>
 <h3 id="getting-started-build-and-install">Build and install</h3>
 <p>Aion has no public release yet, so build it from source:</p>
-<pre><code class="language-sh">git clone git@github.com:Promethean-Works/aion.git
+<pre><code class="language-sh">git clone git@github.com:PrometheanForgeStudio/aion.git
 cd aion
 flutter pub get
 flutter run            # debug build on a connected device
@@ -96,7 +96,7 @@ flutter build apk      # or produce an APK to sideload
 </tr>
 </tbody>
 </table>
-<p>The full list of 52 systems and their aliases is in <a href="https://github.com/Promethean-Works/aion/blob/main/assets/config/systems.json"><code>assets/config/systems.json</code></a>. Files are only indexed if their extension is supported by that system (for example <code>.sfc</code>, <code>.smc</code> for SNES), and <code>.m3u</code> playlists are always accepted.</p>
+<p>The full list of 52 systems and their aliases is in <a href="https://github.com/PrometheanForgeStudio/aion/blob/main/assets/config/systems.json"><code>assets/config/systems.json</code></a>. Files are only indexed if their extension is supported by that system (for example <code>.sfc</code>, <code>.smc</code> for SNES), and <code>.m3u</code> playlists are always accepted.</p>
 <pre><code class="language-text">ROMs/
 ├── ps2/
 ├── psx/
@@ -157,7 +157,7 @@ flutter build apk      # or produce an APK to sideload
 <li><strong>Select Root ROMs Directory.</strong> Choose the folder that holds your system folders.</li>
 <li><strong>Rescan All Configured Systems.</strong> Scans recursively, drops tags such as <code>(USA)</code> or <code>[!]</code> from titles, groups multi-disc games and removes entries whose files no longer exist.</li>
 <li><strong>System Folder Mapping &amp; Launcher Mode.</strong> Lists each system with its default emulator and supported extensions, and whether its folder was found. Press <strong>A</strong> to edit the folder names for a system (comma separated).</li>
-<li><strong>Configured Emulators.</strong> Each emulator shows <strong>INSTALLED</strong> or <strong>MISSING</strong>.</li>
+<li><strong>Configured Emulators.</strong> Each emulator shows <strong>INSTALLED</strong> or <strong>MISSING</strong>. On Windows, Linux and macOS, press <strong>A</strong> on an emulator to see which program Aion will launch. <strong>Choose program…</strong> lets you pick the emulator's executable (on macOS, its <code>.app</code>), <strong>Use automatic detection</strong> goes back to searching, and <strong>Download page</strong> opens the emulator's site. The picker is the system file dialog, so it needs a mouse or keyboard.</li>
 <li><strong>Tools.</strong> Links to the scraper, controller mapper, core and BIOS manager, achievements, collections, appearance and cloud save sync.</li>
 </ul>
 <h4 id="user-guide-multi-disc-games">Multi-disc games</h4>
@@ -384,7 +384,7 @@ flutter build apk      # or produce an APK to sideload
 </table>
 <p><code>.m3u</code> playlists are accepted for every system.</p>
 <h3 id="configuration-emulator-profiles">Emulator profiles</h3>
-<p><code>assets/config/emulators.json</code> describes how to launch each emulator. Aion ships 46 profiles.</p>
+<p><code>assets/config/emulators.json</code> describes how to launch each emulator. Aion ships 47 profiles.</p>
 <pre><code class="language-json">{
   &quot;id&quot;: &quot;retroarch_mgba&quot;,
   &quot;displayName&quot;: &quot;RetroArch (mGBA Core)&quot;,
@@ -452,6 +452,54 @@ flutter build apk      # or produce an APK to sideload
 </tr>
 </tbody>
 </table>
+<h4 id="configuration-desktop-profiles">Desktop profiles</h4>
+<p>On Windows, Linux and macOS a profile launches a program instead of an Android intent. Launch details go under <code>platforms</code>, one block per platform (<code>android</code>, <code>windows</code>, <code>linux</code>, <code>macos</code>); a profile without a block for the running platform is hidden there. A profile with no <code>platforms</code> key is read as the older Android-only format.</p>
+<pre><code class="language-json">&quot;platforms&quot;: {
+  &quot;android&quot;: { &quot;packageName&quot;: &quot;org.dolphinemu.dolphinemu&quot;, &quot;intentAction&quot;: &quot;android.intent.action.MAIN&quot;, &quot;...&quot;: &quot;...&quot; },
+  &quot;linux&quot;: {
+    &quot;executable&quot;: &quot;dolphin-emu&quot;,
+    &quot;flatpak&quot;: &quot;org.DolphinEmu.dolphin-emu&quot;,
+    &quot;args&quot;: [&quot;--batch&quot;, &quot;--exec={file.path}&quot;],
+    &quot;downloadUrl&quot;: &quot;https://dolphin-emu.org/download/&quot;
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>executable</code></td>
+<td>File name to look for</td>
+</tr>
+<tr>
+<td><code>searchPaths</code></td>
+<td>Extra folders to check. <code>~</code> and <code>%VAR%</code> are expanded</td>
+</tr>
+<tr>
+<td><code>flatpak</code></td>
+<td>Flatpak id (Linux); used first when installed</td>
+</tr>
+<tr>
+<td><code>macApp</code></td>
+<td>macOS app name, started with <code>open -a</code></td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>Arguments, one list item per argument. <code>{file.path}</code>, <code>{file.dir}</code> and <code>{home}</code> are replaced</td>
+</tr>
+<tr>
+<td><code>downloadUrl</code></td>
+<td>Page opened when the emulator is missing</td>
+</tr>
+</tbody>
+</table>
+<p>Aion looks for the program in this order: the executable chosen in settings, Flatpak, the macOS app, <code>searchPaths</code>, then <code>PATH</code>.</p>
+<p>Bundled desktop profiles: Dolphin (GameCube, Wii), PCSX2 (PS2) and every RetroArch core. RetroArch cores are loaded from <code>cores\</code> next to <code>retroarch.exe</code> on Windows, from <code>~/.config/retroarch/cores</code> on Linux and from <code>~/Library/Application Support/RetroArch/cores</code> on macOS. If your cores live elsewhere, or you use a Flatpak or distro package with a different folder, edit the profile. Windows has no standard install folder for Dolphin, PCSX2 or RetroArch, so put the emulator on <code>PATH</code> or choose its executable in settings.</p>
 <h4 id="configuration-adding-an-emulator">Adding an emulator</h4>
 <ol>
 <li>Find the emulator's package name and the intent extras it accepts for launching a game. These differ per emulator and are usually in its documentation or source.</li>
@@ -648,7 +696,7 @@ flutter test --update-goldens            # refresh screenshots after intended UI
 <li>Some emulator intent extras are best-effort and unverified for every emulator version.</li>
 </ul>
 <h3 id="development-the-original-specification">The original specification</h3>
-<p><a href="https://github.com/Promethean-Works/aion/blob/main/docs/spec/README.md"><code>docs/spec/</code></a> holds the design spec the project started from. It is useful background but has fallen behind the code (for example it lists four systems; the app ships 52). When they disagree, the code and these guides win.</p>
+<p><a href="https://github.com/PrometheanForgeStudio/aion/blob/main/docs/spec/README.md"><code>docs/spec/</code></a> holds the design spec the project started from. It is useful background but has fallen behind the code (for example it lists four systems; the app ships 52). When they disagree, the code and these guides win.</p>
 </article>
 <article class="doc" id="troubleshooting">
 <h2 id="troubleshooting-top">Troubleshooting and FAQ</h2>
@@ -664,6 +712,8 @@ flutter test --update-goldens            # refresh screenshots after intended UI
 <p>Grant <strong>All files access</strong>: Android Settings, Apps, Aion, Permissions, then allow management of all files. For an SD card that is still unreachable, use the <a href="#user-guide-scoped-storage-saf-manager">SAF manager</a>.</p>
 <h3 id="troubleshooting-an-emulator-shows-missing-but-it-is-installed">An emulator shows MISSING but it is installed</h3>
 <p>Aion detects emulators by package name. If your build uses a different package (a gold or fork build, for example), add or edit its profile in <code>emulators.json</code> and add the package to <code>&lt;queries&gt;</code> in the manifest, then rebuild. Android 11 and newer hide apps that are not declared there.</p>
+<h3 id="troubleshooting-an-emulator-shows-missing-on-windows-linux-or-macos">An emulator shows MISSING on Windows, Linux or macOS</h3>
+<p>Aion looks for the program in the folders listed in its profile and on your <code>PATH</code>. If yours is somewhere else, open <strong>Settings</strong>, press <strong>A</strong> on the emulator and choose <strong>Choose program…</strong> (on macOS, pick the <code>.app</code>). Flatpak builds can only read folders they were granted access to, so a Flatpak emulator may not see your ROM folder.</p>
 <h3 id="troubleshooting-the-game-does-not-start-or-the-emulator-opens-to-its-menu">The game does not start, or the emulator opens to its menu</h3>
 <p>Launch intents differ by emulator and version. Check the profile's <code>activity</code> and <code>extras</code> in <code>emulators.json</code> against your emulator's documentation. For RetroArch, make sure the core in the <code>LIBRETRO</code> extra is installed and the path matches your device. Try a different core or emulator from the game's page.</p>
 <h3 id="troubleshooting-archives-are-not-supported">"Archives are not supported"</h3>
@@ -688,7 +738,7 @@ No. Bring your own legally obtained files.</p>
 <p><strong>Does it include emulators?</strong>
 No. Aion launches emulators you install and helps with cores and BIOS files.</p>
 <p><strong>Where do I get it?</strong>
-There is no public release yet. Build it from source (<a href="#getting-started">Getting started</a>) and follow the <a href="https://github.com/Promethean-Works/aion">GitHub repository</a>.</p>
+There is no public release yet. Build it from source (<a href="#getting-started">Getting started</a>) and follow the <a href="https://github.com/PrometheanForgeStudio/aion">GitHub repository</a>.</p>
 <p><strong>Does it need internet?</strong>
 Only for scraping, RetroAchievements and save sync. Playing and browsing work offline.</p>
 <p><strong>Does it work on a phone or TV?</strong>
@@ -702,8 +752,8 @@ In Greek myth, Aion is the god of unbounded, cyclical time, drawn as a youth ins
 </div>
 </main>
 <footer><div class="wrap">
-  <span>Aion, by <a href="https://promethean-works.github.io/website/">Promethean Works</a>.</span>
-  <span><a href="docs.html">Docs</a> · <a href="https://github.com/Promethean-Works/aion">GitHub</a> · <a href="https://promethean-works.github.io/athena/">Athena</a> · <a href="https://promethean-works.github.io/website/">Promethean Works</a></span>
+  <span>Aion, by <a href="https://prometheanforge.dev/">Promethean Forge</a>.</span>
+  <span><a href="docs.html">Docs</a> · <a href="https://github.com/PrometheanForgeStudio/aion">GitHub</a> · <a href="https://athena.prometheanforge.dev/">Athena</a> · <a href="https://prometheanforge.dev/">Promethean Forge</a></span>
 </div></footer>
 </body>
 </html>
